@@ -7,14 +7,12 @@ import Link from "next/link";
 import config from "@/config";
 import Icon from "./Icons";
 import logo from "@/app/icon.png";
-import { docs, external } from "@/libs/content";
+import { docs, external } from "@/app/js/_assets/content";
 
 const Sidebar = () => {
     const [isOpen, setIsOpen] = useState(true);
     const searchParams = useSearchParams();
     const pathname = usePathname();
-
-    console.log(pathname);
 
     const toggleSidebar = () => {
         setIsOpen(!isOpen);
@@ -47,12 +45,6 @@ const Sidebar = () => {
                                 style={{ color: "transparent" }}
                             />
                         </Link>
-                    </div>
-                    <div>
-                        <NavLink href="/" isActive={pathname === "/"}>
-                            <Icon name="Play" />
-                            <span className="text-sm font-semibold">Introduction</span>
-                        </NavLink>
                     </div>
                     {docs.map((item, index) => (
                         <div key={index}>

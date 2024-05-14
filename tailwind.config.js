@@ -61,7 +61,16 @@ module.exports = {
   daisyui: {
 
     themes: [
-      "light", "dark", "halloween"
+      "light",
+      "dark",
+      {
+        "halloween": {
+          primary: "#ffbe1a",
+          "base-100": "#212121",
+          "base-200": "#0f0f0f",
+          "text-base-content": "#cfcfcf",
+        }
+      }
     ],
   },
 };

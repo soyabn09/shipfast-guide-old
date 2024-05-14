@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/app/ts/_assets/components/Sidebar";
 
 export default async function DocsLayout({ children }) {
 
