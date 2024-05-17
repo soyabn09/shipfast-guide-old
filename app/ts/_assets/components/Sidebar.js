@@ -5,9 +5,9 @@ import { usePathname, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import config from "@/config";
-import Icon from "./Icons";
+import Icon from "@/components/Icons";
 import logo from "@/app/icon.png";
-import { docs, external } from "@/app/ts/_assets/content";
+import { docs, external } from "../content";
 
 const Sidebar = () => {
     const [isOpen, setIsOpen] = useState(true);

@@ -1,4 +1,5 @@
 import Icon from "@/app/js/_assets/components/Icons";
+import SearchComponent from "@/components/Test";
 
 export default function Page() {
   return (
@@ -27,6 +28,7 @@ export default function Page() {
               <Icon name="ArrowRight" />
             </a>
           </div>
+          <SearchComponent />
         </div>
       </main >
     </>

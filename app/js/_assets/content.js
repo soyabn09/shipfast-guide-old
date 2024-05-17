@@ -28,32 +28,153 @@ export const docs = [
       icon: "Play",
     },
     content: (
-      <>
-        <h2 className={styles.h2}>Prerequisites</h2>
-        <p className={styles.p}>
-          To use ShipFast you will first need to have the following installed on your machine.
-        </p>
-        <ul className={styles.ul}>
-          <li className={styles.li}>
-            <span className="text-sm font-medium">Node.js 20+</span>
-            <p className={styles.p}>
-              To run ShipFast you will need to have Node.js installed on your machine. You can download it from the <a href="https://nodejs.org/en/download/" target="_blank" rel="noreferrer">Node.js website</a>.
-            </p>
-          </li>
-          <li className={styles.li}>
-            <span className="text-sm font-medium">Git</span>
-            <p className={styles.p}>
-              Git is a version control system that allows you to track changes to your code and collaborate with others and you will need it to get the code from the repository. You can download it from the <a href="https://git-scm.com/downloads" target="_blank" rel="noreferrer">Git website</a>.
-            </p>
-          </li>
-          <li className={styles.li}>
-            <span className="text-sm font-medium">Stripe CLI</span>
-            <p className={styles.p}>
-              Stripe CLI is a command-line tool that allows you to manage your Stripe account and subscriptions and test the webhook process. You can download it from the <a href="https://stripe.com/docs/stripe-cli" target="_blank" rel="noreferrer">Stripe CLI documentation</a>.
-            </p>
-          </li>
-        </ul>
-      </>
+      <></>
     ),
   },
+  {
+    slug: "tutorials",
+    title: "Tutorials",
+    author: "Soyab Nandhla",
+    edited: "2024-05-06",
+    keywords: ["shipfast", "tutorials", "javascript"],
+    sidebar: {
+      href: "/js/tutorials",
+      title: "Tutorials",
+      icon: "Play",
+    },
+    content: (
+      <></>
+    ),
+    sub: [
+      {
+        slug: "ship-in-5-minutes",
+        title: "Ship In 5 Minutes",
+        author: "Soyab Nandhla",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "tutorials", "javascript"],
+        sidebar: {
+          href: "/js/tutorials/ship-in-5-minutes",
+          title: "Ship In 5 Minutes",
+        },
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "staic-page",
+        title: "Static Page",
+        author: "Soyab Nandhla",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "tutorials", "javascript"],
+        sidebar: {
+          href: "/js/tutorials/staic-page",
+          title: "Static Page",
+        },
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "user-auth",
+        title: "User Authentication",
+        author: "Soyab Nandhla",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "tutorials", "javascript"],
+        sidebar: {
+          href: "/js/tutorials/user-auth",
+          title: "User Authentication",
+        },
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "api-call",
+        title: "API Call",
+        author: "Soyab Nandhla",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "tutorials", "javascript"],
+        sidebar: {
+          href: "/js/tutorials/api-call",
+          title: "API Call",
+        },
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "private-page",
+        title: "Private Page",
+        author: "Soyab Nandhla",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "tutorials", "javascript"],
+        sidebar: {
+          href: "/js/tutorials/private-page",
+          title: "Private Page",
+        },
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "stripe-subscription",
+        title: "Stripe Subscription",
+        author: "Soyab Nandhla",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "tutorials", "javascript"],
+        sidebar: {
+          href: "/js/tutorials/stripe-subscription",
+          title: "Stripe Subscription",
+        },
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "privacy-policy-gpt",
+        title: "Privacy Policy with GPT",
+        author: "Soyab Nandhla",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "tutorials", "javascript"],
+        sidebar: {
+          href: "/js/tutorials/privacy-policy-gpt",
+          title: "Privacy Policy with GPT",
+        },
+        content: (
+          <></>
+        )
+      }
+    ]
+  },
+  {
+    slug: "features",
+    title: "Features",
+    author: "Soyab Nandhla",
+    edited: "2024-05-06",
+    keywords: ["shipfast", "features", "javascript"],
+    sidebar: {
+      href: "/js/features",
+      title: "Features",
+      icon: "Play",
+    },
+    content: (
+      <></>
+    ),
+    sub: [
+      {
+        slug: "seo",
+        title: "SEO",
+        author: "Soyab Nandhla",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "features", "javascript"],
+        sidebar: {
+          href: "/js/features/seo",
+          title: "SEO",
+        },
+        content: (
+          <></>
+        )
+      },
+    ]
+  }
 ];
