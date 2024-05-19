@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import config from "@/config";
@@ -11,7 +11,6 @@ import { docs, external } from "../content";
 
 const Sidebar = () => {
     const [isOpen, setIsOpen] = useState(true);
-    const searchParams = useSearchParams();
     const pathname = usePathname();
 
     const toggleSidebar = () => {
@@ -20,7 +19,7 @@ const Sidebar = () => {
 
     useEffect(() => {
         setIsOpen(true);
-    }, [searchParams]);
+    }, [pathname]);
 
     return (
         <>
