@@ -41,7 +41,7 @@ const Search = () => {
 
     const handleSelectionChange = (change) => {
         const selected = options.find((option) => option.slug == change);
-        push(selected.sidebar.href);
+        push(selected.href);
     };
 
     return (

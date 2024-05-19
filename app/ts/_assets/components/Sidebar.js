@@ -48,15 +48,15 @@ const Sidebar = () => {
                     </div>
                     {docs.map((item, index) => (
                         <div key={index}>
-                            <NavLink href={item.sidebar.href} isActive={pathname === item.sidebar.href}>
-                                <Icon name={item.sidebar.icon} />
-                                <span className="text-sm font-semibold">{item.sidebar.title}</span>
+                            <NavLink href={item.href} isActive={pathname === item.href}>
+                                <Icon name={item.icon} />
+                                <span className="text-sm font-semibold">{item.title}</span>
                             </NavLink>
                             {item.sub && (
                                 <div className="my-1">
                                     {item.sub.map((subItem, subIndex) => (
-                                        <SubLink key={subIndex} href={subItem.sidebar.href} isActive={pathname === subItem.sidebar.href}>
-                                            <span>{subItem.sidebar.title}</span>
+                                        <SubLink key={subIndex} href={subItem.href} isActive={pathname === subItem.href}>
+                                            <span>{subItem.title}</span>
                                         </SubLink>
                                     ))}
                                 </div>

@@ -48,39 +48,3 @@ export const getSEOTags = ({
     ...extraTags,
   };
 };
-
-export const renderSchemaTags = () => {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "http://schema.org",
-          "@type": "SoftwareApplication",
-          name: config.appName,
-          description: config.appDescription,
-          image: `https://${config.domainName}/icon.png`,
-          url: `https://${config.domainName}/`,
-          author: {
-            "@type": "Person",
-            name: "Soyab Nandhla",
-          },
-          datePublished: "2024-05-07",
-          applicationCategory: "EducationalApplication",
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "4.8",
-            ratingCount: "12",
-          },
-          offers: [
-            {
-              "@type": "Offer",
-              price: "29.00",
-              priceCurrency: "GBP",
-            },
-          ],
-        }),
-      }}
-    ></script>
-  );
-};

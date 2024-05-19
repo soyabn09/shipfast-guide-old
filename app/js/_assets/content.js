@@ -19,29 +19,21 @@ export const docs = [
   {
     slug: "get-started",
     title: "Get Started",
-    author: "Soyab Nandhla",
+    href: "/js/get-started",
+    icon: "Play",
     edited: "2024-05-06",
     keywords: ["shipfast", "get started", "javascript"],
-    sidebar: {
-      href: "/js/get-started",
-      title: "Get Started",
-      icon: "Play",
-    },
     content: (
       <></>
     ),
   },
   {
-    slug: "tutorials",
-    title: "Tutorials",
-    author: "Soyab Nandhla",
+    slug: "guides",
+    title: "Guides",
+    href: "/js/tutorials",
+    icon: "Play",
     edited: "2024-05-06",
-    keywords: ["shipfast", "tutorials", "javascript"],
-    sidebar: {
-      href: "/js/tutorials",
-      title: "Tutorials",
-      icon: "Play",
-    },
+    keywords: ["shipfast", "guides", "javascript"],
     content: (
       <></>
     ),
@@ -49,27 +41,19 @@ export const docs = [
       {
         slug: "ship-in-5-minutes",
         title: "Ship In 5 Minutes",
-        author: "Soyab Nandhla",
+        href: "/js/guides/ship-in-5-minutes",
         edited: "2024-05-06",
-        keywords: ["shipfast", "tutorials", "javascript"],
-        sidebar: {
-          href: "/js/tutorials/ship-in-5-minutes",
-          title: "Ship In 5 Minutes",
-        },
+        keywords: ["shipfast", "guides", "shipin5minutes", "javascript"],
         content: (
           <></>
         )
       },
       {
-        slug: "staic-page",
-        title: "Static Page",
-        author: "Soyab Nandhla",
+        slug: "page-types",
+        title: "Page Types",
+        href: "/js/guides/page-types",
         edited: "2024-05-06",
-        keywords: ["shipfast", "tutorials", "javascript"],
-        sidebar: {
-          href: "/js/tutorials/staic-page",
-          title: "Static Page",
-        },
+        keywords: ["shipfast", "guides", "page types", "javascript"],
         content: (
           <></>
         )
@@ -77,13 +61,9 @@ export const docs = [
       {
         slug: "user-auth",
         title: "User Authentication",
-        author: "Soyab Nandhla",
+        href: "/js/guides/user-auth",
         edited: "2024-05-06",
-        keywords: ["shipfast", "tutorials", "javascript"],
-        sidebar: {
-          href: "/js/tutorials/user-auth",
-          title: "User Authentication",
-        },
+        keywords: ["shipfast", "guides", "user auth", "javascript"],
         content: (
           <></>
         )
@@ -91,41 +71,9 @@ export const docs = [
       {
         slug: "api-call",
         title: "API Call",
-        author: "Soyab Nandhla",
+        href: "/js/guides/api-call",
         edited: "2024-05-06",
-        keywords: ["shipfast", "tutorials", "javascript"],
-        sidebar: {
-          href: "/js/tutorials/api-call",
-          title: "API Call",
-        },
-        content: (
-          <></>
-        )
-      },
-      {
-        slug: "private-page",
-        title: "Private Page",
-        author: "Soyab Nandhla",
-        edited: "2024-05-06",
-        keywords: ["shipfast", "tutorials", "javascript"],
-        sidebar: {
-          href: "/js/tutorials/private-page",
-          title: "Private Page",
-        },
-        content: (
-          <></>
-        )
-      },
-      {
-        slug: "stripe-subscription",
-        title: "Stripe Subscription",
-        author: "Soyab Nandhla",
-        edited: "2024-05-06",
-        keywords: ["shipfast", "tutorials", "javascript"],
-        sidebar: {
-          href: "/js/tutorials/stripe-subscription",
-          title: "Stripe Subscription",
-        },
+        keywords: ["shipfast", "guides", "api call", "javascript"],
         content: (
           <></>
         )
@@ -133,13 +81,79 @@ export const docs = [
       {
         slug: "privacy-policy-gpt",
         title: "Privacy Policy with GPT",
-        author: "Soyab Nandhla",
+        href: "/js/guides/privacy-policy-gpt",
         edited: "2024-05-06",
-        keywords: ["shipfast", "tutorials", "javascript"],
-        sidebar: {
-          href: "/js/tutorials/privacy-policy-gpt",
-          title: "Privacy Policy with GPT",
-        },
+        keywords: ["shipfast", "guides", "privacy policy with gpt", "javascript"],
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "seo",
+        title: "SEO",
+        href: "/js/guides/seo",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "guides", "seo", "javascript"],
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "database",
+        title: "Database",
+        href: "/js/guides/database",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "guides", "database", "javascript"],
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "emails",
+        title: "Emails",
+        href: "/js/guides/emails",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "guides", "emails", "javascript"],
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "payments",
+        title: "Payments",
+        href: "/js/guides/payments",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "guides", "payments", "javascript"],
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "customer-support",
+        title: "Customer Support",
+        href: "/js/guides/customer-support",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "guides", "customer support", "javascript"],
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "error-handling",
+        title: "Error Handling",
+        href: "/js/guides/error-handling",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "guides", "error handling", "javascript"],
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "analytics",
+        title: "Analytics",
+        href: "/js/guides/analytics",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "guides", "analytics", "javascript"],
         content: (
           <></>
         )
@@ -147,33 +161,35 @@ export const docs = [
     ]
   },
   {
-    slug: "features",
-    title: "Features",
-    author: "Soyab Nandhla",
+    slug: "components",
+    title: "Components",
+    href: "/js/components",
+    icon: "Blocks",
     edited: "2024-05-06",
-    keywords: ["shipfast", "features", "javascript"],
-    sidebar: {
-      href: "/js/features",
-      title: "Features",
-      icon: "Play",
-    },
+    keywords: ["shipfast", "components", "javascript"],
     content: (
       <></>
     ),
     sub: [
       {
-        slug: "seo",
-        title: "SEO",
-        author: "Soyab Nandhla",
+        slug: "header",
+        title: "Header",
+        href: "/js/components/header",
         edited: "2024-05-06",
-        keywords: ["shipfast", "features", "javascript"],
-        sidebar: {
-          href: "/js/features/seo",
-          title: "SEO",
-        },
+        keywords: ["shipfast", "components", "header", "javascript"],
         content: (
           <></>
-        )
+        ),
+      },
+      {
+        slug: "hero",
+        title: "Hero",
+        href: "/js/components/hero",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "hero", "javascript"],
+        content: (
+          <></>
+        ),
       },
     ]
   }
