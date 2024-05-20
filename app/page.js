@@ -1,4 +1,5 @@
 import Icon from "@/components/Icons";
+import Link from "next/link";
 
 export default function Page() {
   return (
@@ -14,20 +15,20 @@ export default function Page() {
           </p>
 
           <div className="px-8 py-8">
-            <a
+            <Link
               className="btn btn-primary bg-[#FFD600] hover:bg-[#FFD600] m-10 border-none"
               href="/js/get-started"
             >
               JavaScript Docs
               <Icon name="ArrowRight" />
-            </a>
-            <a
+            </Link>
+            <Link
               className="btn btn-primary bg-[#1976D2] hover:bg-[#1976D2] m-10 border-none"
               href="#"
             >
               TypeScript Docs
               <Icon name="ArrowRight" />
-            </a>
+            </Link>
           </div>
         </div>
       </main >

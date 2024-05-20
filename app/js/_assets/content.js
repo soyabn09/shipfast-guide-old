@@ -29,8 +29,8 @@ export const docs = [
       <>
         <div className="space-y-2 leading-relaxed">
           <div className="mb-12">
-            <h2 className={styles.h2}>Prerequisites</h2>
-            <p className="text-base-content">
+            <h2 id="prerequisites" className={styles.h2}>Prerequisites</h2>
+            <p className="text-base-content my-8">
               To use ShipFast you will first need to have the following installed:
             </p>
             <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
@@ -55,7 +55,7 @@ export const docs = [
             </ul>
           </div>
           <div>
-            <h2 className={styles.h2}>Installation</h2>
+            <h2 id="installation" className={styles.h2}>Installation</h2>
             <div>
               <h3 className={styles.h3}>JS with Next Auth & Mongo</h3>
               <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
@@ -75,7 +75,7 @@ npm run dev`}</CodeBlock>
               <p className="text-base-content font-medium mt-8 mb-4">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
               <p className="text-base-content font-bold mt-8 mb-4">.env file</p>
               <p className="text-base-content font-medium mt-8 mb-4">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
-              <CodeBlock lang="plaintext" title="Terminal">{`NEXTAUTH_URL=http://localhost:3000
+              <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=uhf3874y7fh387u87653947u4rh9394hf
 GOOGLE_ID=
 GOOGLE_SECRET=
@@ -110,7 +110,7 @@ npm run dev`}</CodeBlock>
               <p className="text-base-content font-medium mt-8 mb-4">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
               <p className="text-base-content font-bold mt-8 mb-4">.env file</p>
               <p className="text-base-content font-medium mt-8 mb-4">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
-              <CodeBlock lang="plaintext" title="Terminal">{`EMAIL_SERVER=
+              <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=
 MAILGUN_API_KEY=
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
