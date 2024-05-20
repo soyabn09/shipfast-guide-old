@@ -70,12 +70,13 @@ npm run dev`}</CodeBlock>
               <p className="text-base-content font-medium mt-8 mb-4">
                 Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
               </p>
-              <Image src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
-              <p className="text-base-content font-bold mt-8 mb-4">config.js file</p>
-              <p className="text-base-content font-medium mt-8 mb-4">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
-              <p className="text-base-content font-bold mt-8 mb-4">.env file</p>
-              <p className="text-base-content font-medium mt-8 mb-4">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
-              <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
+              <Image className="rounded-lg my-8" src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
+              <div className="space-y-4">
+                <p className="text-base-content font-semibold">config.js file</p>
+                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
+                <p className="text-base-content font-semibold">.env file</p>
+                <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
+                <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=uhf3874y7fh387u87653947u4rh9394hf
 GOOGLE_ID=
 GOOGLE_SECRET=
@@ -85,6 +86,7 @@ MONGODB_URI=
 STRIPE_PUBLIC_KEY=
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
+              </div>
             </div>
             <div className="divider"></div>
             <div>
@@ -105,12 +107,13 @@ npm run dev`}</CodeBlock>
               <p className="text-base-content font-medium mt-8 mb-4">
                 Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
               </p>
-              <Image src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
-              <p className="text-base-content font-bold mt-8 mb-4">config.js file</p>
-              <p className="text-base-content font-medium mt-8 mb-4">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
-              <p className="text-base-content font-bold mt-8 mb-4">.env file</p>
-              <p className="text-base-content font-medium mt-8 mb-4">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
-              <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=
+              <Image className="rounded-lg my-8" src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
+              <div className="space-y-4">
+                <p className="text-base-content font-semibold">config.js file</p>
+                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
+                <p className="text-base-content font-semibold">.env file</p>
+                <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
+                <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=
 MAILGUN_API_KEY=
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
@@ -118,6 +121,7 @@ SUPABASE_SERVICE_ROLE_KEY=
 STRIPE_PUBLIC_KEY=
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
+              </div>
             </div>
           </div>
         </div>

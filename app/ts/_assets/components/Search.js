@@ -14,7 +14,6 @@ const Search = () => {
     };
 
     const filterOptions = (query) => {
-        console.log(query);
         if (query == undefined || query == "") {
             setOptions([]); // Clear options if query is empty or undefined
             return;
@@ -40,6 +39,7 @@ const Search = () => {
     };
 
     const handleSelectionChange = (change) => {
+        if (change == undefined || change == "") return;
         const selected = options.find((option) => option.slug == change);
         push(selected.href);
     };
