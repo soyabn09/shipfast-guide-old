@@ -191,6 +191,106 @@ export const docs = [
           <></>
         ),
       },
+      {
+        slug: "problem",
+        title: "Problem",
+        href: "/js/components/problem",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "problem", "javascript"],
+        content: (
+          <></>
+        ),
+      },
+      {
+        slug: "withwithout",
+        title: "WithWithout",
+        href: "/js/components/withwithout",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "withwithout", "javascript"],
+        content: (
+          <></>
+        ),
+      },
+      {
+        slug: "features-listicle",
+        title: "Features Listicle",
+        href: "/js/components/features-listicle",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "features listicle", "javascript"],
+        content: (
+          <></>
+        ),
+      },
+      {
+        slug: "features-accordion",
+        title: "Features Accordion",
+        href: "/js/components/features-accordion",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "features accordion", "javascript"],
+        content: (
+          <></>
+        ),
+      },
+      {
+        slug: "features-grid",
+        title: "Features Grid",
+        href: "/js/components/features-grid",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "features grid", "javascript"],
+        content: (
+          <></>
+        ),
+      },
+      {
+        slug: "cta",
+        title: "CTA",
+        href: "/js/components/cta",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "cta", "javascript"],
+        content: (
+          <></>
+        ),
+      },
+      {
+        slug: "pricing",
+        title: "Pricing",
+        href: "/js/components/pricing",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "pricing", "javascript"],
+        content: (
+          <></>
+        ),
+      },
+      {
+        slug: "blog",
+        title: "Blog",
+        href: "/js/components/blog",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "blog", "javascript"],
+        content: (
+          <></>
+        ),
+      },
+      {
+        slug: "faq",
+        title: "FAQ",
+        href: "/js/components/faq",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "faq", "javascript"],
+        content: (
+          <></>
+        ),
+      },
+      {
+        slug: "testimonial-small",
+        title: "Testimonial Small",
+        href: "/js/components/testimonial-small",
+        edited: "2024-05-06",
+        keywords: ["shipfast", "components", "testimonial small", "javascript"],
+        content: (
+          <></>
+        ),
+      },
     ]
   }
 ];
