@@ -73,7 +73,7 @@ npm run dev`}</CodeBlock>
               <Image className="rounded-lg my-8" src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
               <div className="space-y-4">
                 <p className="text-base-content font-semibold">config.js file</p>
-                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
+                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
                 <p className="text-base-content font-semibold">.env file</p>
                 <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
                 <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
@@ -110,7 +110,7 @@ npm run dev`}</CodeBlock>
               <Image className="rounded-lg my-8" src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
               <div className="space-y-4">
                 <p className="text-base-content font-semibold">config.js file</p>
-                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
+                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
                 <p className="text-base-content font-semibold">.env file</p>
                 <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
                 <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=
@@ -139,7 +139,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
       <>
         <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
           <Callout type="warning">
-            <p>This page is a work in progress. I&rsquo;m still working on it.</p>
+            <p>This page is a work in progress. I&apos;m still working on it.</p>
           </Callout>
           <h2 className={styles.h2}>Alternative Tutorials</h2>
           <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://billnalen.beehiiv.com">
@@ -154,7 +154,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
           <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.youtube.com/@marc-lou/streams">
             <div className="relative z-20 px-16 py-16  space-y-6 text-center">
               <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                Marc Lou&rsquo;s Streams
+                Marc Lou&apos;s Streams
               </p>
             </div>
             <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
@@ -175,7 +175,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
       <>
         <div className="space-y-2 leading-relaxed">
           <p className="text-base-content font-medium mt-8 mb-4">
-            This is a collection of guides to help you with certain parts of ShipFast. If you&rsquo;re looking for a tutorial, check out the <Link className="link" href="/js/tutorials">Tutorials</Link> page.
+            This is a collection of guides to help you with certain parts of ShipFast. If you&apos;re looking for a tutorial, check out the <Link className="link" href="/js/tutorials">Tutorials</Link> page.
           </p>
         </div>
       </>
