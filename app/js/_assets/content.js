@@ -1,7 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 import CodeBlock from "@/components/CodeBlock";
 import Callout from "@/components/Callout";
-// import Link from "next/link";
+import Link from "next/link";
 import CodeInline from "@/components/CodeInline";
+import Image from "next/image";
 
 export const styles = {
   h2: "font-bold text-3xl mb-6 text-base-content",
@@ -12,7 +14,7 @@ export const styles = {
 };
 
 export const external = [
-  { href: "https://shipfa.st/?via=soyab", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
+  { href: "https://shipfa.st/?via=shipfast-guide&ref=shipfast_guide", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
 ];
 
 export const docs = [
@@ -32,41 +34,91 @@ export const docs = [
               To use ShipFast you will first need to have the following installed:
             </p>
             <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
-              {[
-                <><span key={1}>
-                  Node.js 18.17+
-                </span><Callout type="info">
-                    <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <a className="link" href="https://nodejs.org/en/download/" target="_blank">Node.js website</a>.</p>
-                  </Callout></>,
-                <><span key={1}>
-                  Git
-                </span><Callout type="info">
-                    <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <a className="link" href="https://git-scm.com/downloads" target="_blank">Git website</a>.</p>
-                  </Callout></>,
-                <><span key={1}>
-                  Stripe CLI
-                </span><Callout type="info">
-                    <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <a className="link" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</a>.</p>
-                  </Callout></>,
-              ].map((step, i) => (
-                <li key={i} className="list-item">
-                  {step}
-                </li>
-              ))}
+              <li className="list-item">
+                Node.js 18.17+
+              </li>
+              <Callout type="info">
+                <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <Link className="link" href="https://nodejs.org/en/download/" target="_blank">Node.js website</Link>.</p>
+              </Callout>
+              <li className="list-item">
+                Git
+              </li>
+              <Callout type="info">
+                <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <Link className="link" href="https://git-scm.com/downloads" target="_blank">Git website</Link>.</p>
+              </Callout>
+              <li className="list-item">
+                Stripe CLI
+              </li>
+              <Callout type="info">
+                <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <Link className="link" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</Link>.</p>
+              </Callout>
             </ul>
           </div>
           <div>
             <h2 className={styles.h2}>Installation</h2>
-            <h3 className={styles.h3}>JS with Next Auth & Mongo</h3>
-            <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
+            <div>
+              <h3 className={styles.h3}>JS with Next Auth & Mongo</h3>
+              <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
 cd [YOUR_APP_NAME]
 npm install
 git remote remove origin
 npm run dev`}</CodeBlock>
-            <p className="text-base-content font-medium mt-8 mb-4">
-              Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
-            </p>
-            <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
+              <p className="text-base-content font-medium mt-8 mb-4">
+                Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
+              </p>
+              <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
+              <p className="text-base-content font-medium mt-8 mb-4">
+                Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
+              </p>
+              <Image src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
+              <p className="text-base-content font-bold mt-8 mb-4">config.js file</p>
+              <p className="text-base-content font-medium mt-8 mb-4">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
+              <p className="text-base-content font-bold mt-8 mb-4">.env file</p>
+              <p className="text-base-content font-medium mt-8 mb-4">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
+              <CodeBlock lang="plaintext" title="Terminal">{`NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=uhf3874y7fh387u87653947u4rh9394hf
+GOOGLE_ID=
+GOOGLE_SECRET=
+EMAIL_SERVER=
+MAILGUN_API_KEY=
+MONGODB_URI=
+STRIPE_PUBLIC_KEY=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
+            </div>
+            <div className="divider"></div>
+            <div>
+              <h3 className={styles.h3}>JS with Supabase</h3>
+              <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
+cd [YOUR_APP_NAME]
+git checkout supabase
+npm install
+git remote remove origin
+npm run dev`}</CodeBlock>
+              <p className="text-base-content font-medium mt-8 mb-4">
+                Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
+              </p>
+              <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
+              <p className="text-base-content font-medium mt-8 mb-4">
+                Go to the Supabase dashboard, create a new project and paste your 2 Supabase environment variables <CodeInline>NEXT_PUBLIC_SUPABASE_URL</CodeInline> & <CodeInline>NEXT_PUBLIC_SUPABASE_ANON_KEY</CodeInline> in <CodeInline>.env.local</CodeInline>.
+              </p>
+              <p className="text-base-content font-medium mt-8 mb-4">
+                Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
+              </p>
+              <Image src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
+              <p className="text-base-content font-bold mt-8 mb-4">config.js file</p>
+              <p className="text-base-content font-medium mt-8 mb-4">It is where you configure your app. Each key is documented to know how and why it&rsquo;s used. Have a thorough look at it: it is the backbone of the app.</p>
+              <p className="text-base-content font-bold mt-8 mb-4">.env file</p>
+              <p className="text-base-content font-medium mt-8 mb-4">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
+              <CodeBlock lang="plaintext" title="Terminal">{`EMAIL_SERVER=
+MAILGUN_API_KEY=
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+STRIPE_PUBLIC_KEY=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
+            </div>
           </div>
         </div>
       </>
@@ -81,10 +133,29 @@ npm run dev`}</CodeBlock>
     keywords: ["shipfast guide", "tutorials", "javascript"],
     content: (
       <>
-        <div className="space-y-2 leading-relaxed">
+        <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
           <Callout type="warning">
             <p>This page is a work in progress. I&rsquo;m still working on it.</p>
           </Callout>
+          <h2 className={styles.h2}>Alternative Tutorials</h2>
+          <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://billnalen.beehiiv.com">
+            <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+              <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                ShipFast Tutorials & Guides
+              </p>
+            </div>
+            <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
+            <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/bill-nalen-newsletter.png" alt="Bill Nalen's Newsletter" fill={true} />
+          </Link>
+          <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.youtube.com/@marc-lou/streams">
+            <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+              <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                Marc Lou&rsquo;s Streams
+              </p>
+            </div>
+            <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
+            <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/marc-lou-streams.jpg" alt="Marc Lou's Streams" fill={true} />
+          </Link>
         </div>
       </>
     ),
@@ -92,12 +163,18 @@ npm run dev`}</CodeBlock>
   {
     slug: "guides",
     title: "Guides",
-    href: "/js/tutorials",
+    href: "/js/guides",
     icon: "Book",
     edited: "2024-05-06",
     keywords: ["shipfast guide", "guides", "javascript"],
     content: (
-      <></>
+      <>
+        <div className="space-y-2 leading-relaxed">
+          <p className="text-base-content font-medium mt-8 mb-4">
+            This is a collection of guides to help you with certain parts of ShipFast. If you&rsquo;re looking for a tutorial, check out the <Link className="link" href="/js/tutorials">Tutorials</Link> page.
+          </p>
+        </div>
+      </>
     ),
     sub: [
       {
@@ -107,7 +184,11 @@ npm run dev`}</CodeBlock>
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "shipin5minutes", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-2 leading-relaxed">
+
+            </div>
+          </>
         )
       },
       {
