@@ -1,5 +1,5 @@
 module.exports = {
-  siteUrl: process.env.SITE_URL || "http://localhost:3000/",
+  siteUrl: "https://shipfast.guide/",
   generateRobotsTxt: true,
   exclude: ["/twitter-image.*", "/opengraph-image.*", "/icon.*", "apple-icon.*"],
 };

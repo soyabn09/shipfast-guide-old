@@ -323,7 +323,7 @@ export const docs = [
       },
       {
         slug: "testimonial-triple",
-        title: "Testimonial Tripe",
+        title: "Testimonial Triple",
         href: "/ts/components/testimonial-triple",
         edited: "2024-05-06",
         keywords: ["shipfast guide", "components", "testimonial triple", "typescript"],

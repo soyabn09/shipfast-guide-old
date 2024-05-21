@@ -568,7 +568,7 @@ export default function Landing() {
       },
       {
         slug: "testimonial-triple",
-        title: "Testimonial Tripe",
+        title: "Testimonial Triple",
         href: "/js/components/testimonial-triple",
         edited: "2024-05-06",
         keywords: ["shipfast guide", "components", "testimonial triple", "javascript"],
