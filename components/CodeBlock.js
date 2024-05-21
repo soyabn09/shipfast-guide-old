@@ -3,7 +3,7 @@
 import { default as SyntaxHighlighter } from "react-syntax-highlighter";
 import { a11yDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import { copy } from "@stianlarsen/copy-to-clipboard";
-import Icon from "./Icons";
+import Icons from "./Icons";
 import toast from "react-hot-toast";
 
 const CodeBlock = ({ children, lang, title }) => {
@@ -12,10 +12,10 @@ const CodeBlock = ({ children, lang, title }) => {
             <div className="px-4 py-2 flex justify-between items-center border-b border-base-content/20">
                 <p className="text-base-content/60">{title}</p>
                 <button
-                    className="btn btn-sm btn-ghost"
+                    className="btn btn-sm btn-square text-base-content btn-ghost"
                     onClick={() => copy(children, toast.success("Copied to clipboard!"))}
                 >
-                    <Icon name="Copy" />
+                    <Icons name="Copy" />
                 </button>
             </div>
             <SyntaxHighlighter

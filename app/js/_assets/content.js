@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import CodeBlock from "@/components/CodeBlock";
 import Callout from "@/components/Callout";
 import Link from "next/link";
@@ -58,20 +57,20 @@ export const docs = [
             <h2 id="installation" className={styles.h2}>Installation</h2>
             <div>
               <h3 className={styles.h3}>JS with Next Auth & Mongo</h3>
-              <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
+              <div className="space-y-6">
+                <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
 cd [YOUR_APP_NAME]
 npm install
 git remote remove origin
 npm run dev`}</CodeBlock>
-              <p className="text-base-content font-medium mt-8 mb-4">
-                Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
-              </p>
-              <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
-              <p className="text-base-content font-medium mt-8 mb-4">
-                Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
-              </p>
-              <Image className="rounded-lg my-8" src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
-              <div className="space-y-4">
+                <p className="text-base-content font-medium">
+                  Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
+                </p>
+                <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
+                <p className="text-base-content font-medium">
+                  Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
+                </p>
+                <Image className="rounded-lg my-8" src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
                 <p className="text-base-content font-semibold">config.js file</p>
                 <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
                 <p className="text-base-content font-semibold">.env file</p>
@@ -91,24 +90,24 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
             <div className="divider"></div>
             <div>
               <h3 className={styles.h3}>JS with Supabase</h3>
-              <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
+              <div className="space-y-6">
+                <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
 cd [YOUR_APP_NAME]
 git checkout supabase
 npm install
 git remote remove origin
 npm run dev`}</CodeBlock>
-              <p className="text-base-content font-medium mt-8 mb-4">
-                Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
-              </p>
-              <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
-              <p className="text-base-content font-medium mt-8 mb-4">
-                Go to the Supabase dashboard, create a new project and paste your 2 Supabase environment variables <CodeInline>NEXT_PUBLIC_SUPABASE_URL</CodeInline> & <CodeInline>NEXT_PUBLIC_SUPABASE_ANON_KEY</CodeInline> in <CodeInline>.env.local</CodeInline>.
-              </p>
-              <p className="text-base-content font-medium mt-8 mb-4">
-                Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
-              </p>
-              <Image className="rounded-lg my-8" src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
-              <div className="space-y-4">
+                <p className="text-base-content font-medium">
+                  Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
+                </p>
+                <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
+                <p className="text-base-content font-medium">
+                  Go to the Supabase dashboard, create a new project and paste your 2 Supabase environment variables <CodeInline>NEXT_PUBLIC_SUPABASE_URL</CodeInline> & <CodeInline>NEXT_PUBLIC_SUPABASE_ANON_KEY</CodeInline> in <CodeInline>.env.local</CodeInline>.
+                </p>
+                <p className="text-base-content font-medium">
+                  Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
+                </p>
+                <Image className="rounded-lg my-8" src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
                 <p className="text-base-content font-semibold">config.js file</p>
                 <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
                 <p className="text-base-content font-semibold">.env file</p>
@@ -138,15 +137,12 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     content: (
       <>
         <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
-          <Callout type="warning">
-            <p>This page is a work in progress. I&apos;m still working on it.</p>
-          </Callout>
-          <h2 className={styles.h2}>Alternative Tutorials</h2>
           <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://billnalen.beehiiv.com">
             <div className="relative z-20 px-16 py-16  space-y-6 text-center">
               <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                ShipFast Tutorials & Guides
+                Bill Nalen&apos;s Newsletter
               </p>
+              <p className="text-gray-300 drop-shadow">Detailed ShipFast Tutorials & Guides</p>
             </div>
             <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
             <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/bill-nalen-newsletter.png" alt="Bill Nalen's Newsletter" fill={true} />
@@ -156,6 +152,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
               <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
                 Marc Lou&apos;s Streams
               </p>
+              <p className="text-gray-300 drop-shadow">ShipFast Streams with Marc Lou</p>
             </div>
             <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
             <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/marc-lou-streams.jpg" alt="Marc Lou's Streams" fill={true} />
@@ -174,7 +171,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     content: (
       <>
         <div className="space-y-2 leading-relaxed">
-          <p className="text-base-content font-medium mt-8 mb-4">
+          <p className="text-base-content font-medium">
             This is a collection of guides to help you with certain parts of ShipFast. If you&apos;re looking for a tutorial, check out the <Link className="link" href="/js/tutorials">Tutorials</Link> page.
           </p>
         </div>
@@ -189,8 +186,77 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
         keywords: ["shipfast guide", "guides", "shipin5minutes", "javascript"],
         content: (
           <>
-            <div className="space-y-2 leading-relaxed">
+            <div className="space-y-4 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Now that you have setup ShipFast, you can follow this simple tutorial to create a landing page and add forms to collect emails for a waitlist.
+              </p>
+              <div className="space-y-4">
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                  <li className="list-item">
+                    Delete everything in <CodeInline>/app/page.js</CodeInline>, and paste this:
+                  </li>
+                  <CodeBlock lang="javascript" title="/app/page.js">{`import { Suspense } from "react";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import Problem from "@/components/Problem";
+import FeaturesAccordion from "@/components/FeaturesAccordion";
+import Pricing from "@/components/Pricing";
+import FAQ from "@/components/FAQ";
+import CTA from "@/components/CTA";
+import Footer from "@/components/Footer";
 
+export default function Home() {
+  return (
+    <>
+      <Suspense>
+        <Header />
+      </Suspense>
+      <main>
+        <Hero />
+        <Problem />
+        <FeaturesAccordion />
+        <Pricing />
+        <FAQ />
+        <CTA />
+      </main>
+      <Footer />
+    </>
+  );
+}`}</CodeBlock>
+                  <li className="list-item">
+                    Edit the copy to fit your business logic. Each component has tips to help you write copy that sells. Congrats you have a beautiful landing page to show!
+                  </li>
+                  <Callout type="info">
+                    <div className="space-y-4">
+                      <p className="text-base-content font-semibold">OPTIONAL</p>
+                      <ul className="list-inside list-disc space-y-2 leading-relaxed mb-4">
+                        <li className="list-item">
+                          To collect emails for a waitlist, set up a <Link className="link link-primary" href="/js/guides/database">database</Link>.
+                        </li>
+                        <li className="list-item">
+                          Replace the main call-to-action button in <CodeInline>Hero</CodeInline>, <CodeInline>Pricing</CodeInline>, and <CodeInline>CTA</CodeInline> with this:
+                        </li>
+                        <CodeBlock lang="javascript" title="/componets/Hero.js">{`import ButtonLead from "@/components/ButtonLead";
+
+  ...
+  </div>
+
+  {/* For the Hero & CTA use this 👇 */}
+  <ButtonLead />
+
+  {/* For the Pricing use this instead 👇 */}
+  <ButtonLead extraStyle="!max-w-none !w-full" />
+
+  <div>
+  ...`}</CodeBlock>
+                      </ul>
+                    </div>
+                  </Callout>
+                  <li className="list-item">
+                    It&apos;s time to deploy! If you require help here&apos;s a <Link className="link link-primary" href="/js/deployment">simple tutorial</Link>.
+                  </li>
+                </ul>
+              </div>
             </div>
           </>
         )
@@ -202,7 +268,59 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "page types", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <h2 id="installation" className={styles.h2}>Static Page</h2>
+              <p className="text-base-content font-medium">
+                ShipFast comes with many components to help you build SEO-optimized pages (like a landing page) in no time.
+              </p>
+              <div className="space-y-4">
+                <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                  <li className="list-item">
+                    The <CodeInline>/components</CodeInline> folder contains all you need (hero, pricing, FAQ sections). Checkout each component docs.
+                  </li>
+                  <li className="list-item">
+                    The <CodeInline>/libs/seo.js</CodeInline> file helps you set SEO tags to better rank on Google. Make sure to <Link className="link link-primary" href="/js/guides/seo">customize SEO tags</Link>.
+                  </li>
+                </ul>
+                <p className="text-base-content font-medium">
+                  A simple landing page can done like this in the <CodeInline>pages.js</CodeInline> file:
+                </p>
+                <CodeBlock lang="javascript" title="/pages.js">{`import { getSEOTags } from "@/libs/seo";
+
+export const metadata = getSEOTags({ canonicalUrlRelative: "/" });
+
+export default function Landing() {
+  return (
+    <>
+      <main className="min-h-screen p-12 pb-24 text-center" data-theme="dark">
+        <section className="max-w-xl mx-auto space-y-8">
+          <h1 className="text-3xl md:text-4xl font-extrabold">
+            Food recipes you&apos;ll love 🥦
+          </h1>
+
+          <p className="text-lg leading-relaxed text-base-content/80">
+            Our AI will generate recipes based on your preferences. New recipes
+            will be added every week!
+          </p>
+
+          <img
+            src="https://images.unsplash.com/photo-1518843875459-f738682238a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3484&q=80"
+            alt="Vegetables"
+            width={500}
+            height={250}
+            className="rounded-lg mx-auto"
+          />
+
+          <button className="btn btn-primary btn-wide">Get started</button>
+        </section>
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              </div>
+            </div>
+          </>
         )
       },
       {

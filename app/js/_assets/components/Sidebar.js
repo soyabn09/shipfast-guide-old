@@ -5,13 +5,13 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import config from "@/config";
-import Icon from "@/components/Icons";
+import Icons from "@/components/Icons";
 import logo from "@/app/icon.png";
 import { docs, external } from "../content";
 
 const Sidebar = () => {
     const [isOpen, setIsOpen] = useState(true);
-    const pathname = usePathname();
+    const pathname = usePathname() ?? '/';
 
     const toggleSidebar = () => {
         setIsOpen(!isOpen);
@@ -25,7 +25,7 @@ const Sidebar = () => {
         <>
             <div className={`fixed z-50 sm:hidden ${isOpen ? "left-5 top-5" : "right-5 top-5"}`}>
                 <button onClick={toggleSidebar} className="btn btn-sm btn-ghost btn-square bg-base-100">
-                    <Icon name="Menu" width="20" />
+                    <Icons name="Menu" width="20" />
                 </button>
             </div>
             <div className={`overflow-y-auto overflow-x-visible pb-12 transform ${isOpen ? "-translate-x-full" : "w-full translate-x-0"} fixed z-40 flex h-full flex-col  border-r border-base-content/10 bg-base-100 p-4 transition-all sm:w-64 sm:translate-x-0`}>
@@ -48,7 +48,7 @@ const Sidebar = () => {
                     {docs.map((item, index) => (
                         <div key={index}>
                             <NavLink href={item.href} isActive={pathname === item.href}>
-                                <Icon name={item.icon} />
+                                <Icons name={item.icon} />
                                 <span className="text-sm font-semibold">{item.title}</span>
                             </NavLink>
                             {item.sub && (
@@ -72,23 +72,23 @@ const Sidebar = () => {
 
 const NavLink = ({ href, isActive, children }) => {
     return (
-        <a
+        <Link
             className={`flex items-center space-x-3 ${isActive ? "text-base-content" : "text-base-content/50"} rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content`}
             href={href}
         >
             {children}
-        </a>
+        </Link>
     );
 };
 
 const SubLink = ({ href, isActive, children }) => {
     return (
-        <a
+        <Link
             className={`ml-[17px] pl-[21px] flex items-center border-l text-sm ${isActive ? "text-base-content border-base-content" : "text-base-content/50 border-l-base-content/10 hover:border-l-base-content/50"} py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content active:border-l-base-content space-x-3`}
             href={href}
         >
             {children}
-        </a>
+        </Link>
     );
 };
 
@@ -103,7 +103,7 @@ const ExternalLinks = () => {
                     className="flex items-center justify-between rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out text-base-content/60 hover:bg-hover hover:text-base-content active:bg-active active:text-base-content"
                 >
                     <div className="flex items-center space-x-3">
-                        <Icon name={link.icon} />
+                        <Icons name={link.icon} />
                         <span className="text-sm font-medium">{link.text}</span>
                     </div>
                     <p>↗</p>
