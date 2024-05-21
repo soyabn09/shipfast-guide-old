@@ -137,7 +137,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     content: (
       <>
         <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
-          <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://billnalen.beehiiv.com">
+          <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://billnalen.beehiiv.com" target="_blank">
             <div className="relative z-20 px-16 py-16  space-y-6 text-center">
               <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
                 Bill Nalen&apos;s Newsletter
@@ -147,7 +147,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
             <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
             <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/bill-nalen-newsletter.png" alt="Bill Nalen's Newsletter" fill={true} />
           </Link>
-          <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.youtube.com/@marc-lou/streams">
+          <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.youtube.com/@marc-lou/streams" target="_blank">
             <div className="relative z-20 px-16 py-16  space-y-6 text-center">
               <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
                 Marc Lou&apos;s Streams
