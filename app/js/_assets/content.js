@@ -172,7 +172,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
       <>
         <div className="space-y-2 leading-relaxed">
           <p className="text-base-content font-medium">
-            This is a collection of guides to help you with certain parts of ShipFast. If you&apos;re looking for a tutorial, check out the <Link className="link" href="/js/tutorials">Tutorials</Link> page.
+            This is a collection of guides to help you with certain parts of ShipFast. If you&apos;re looking for a tutorial, check out the <Link className="link link-primary" href="/js/tutorials">Tutorials</Link> page.
           </p>
         </div>
       </>

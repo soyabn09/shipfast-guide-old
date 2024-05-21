@@ -65,6 +65,7 @@ module.exports = {
       "dark",
       {
         "halloween": {
+          "color-scheme": "dark",
           primary: "#ffbe1a",
           "base-100": "#212121",
           "base-200": "#0f0f0f",
