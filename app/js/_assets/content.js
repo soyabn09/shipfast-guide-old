@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export const styles = {
   h2: "font-bold text-3xl mb-6 text-base-content",
-  h3: "text-xl font-bold mb-4 text-base-content",
+  h3: "text-2xl font-bold mb-4 text-base-content",
   p: "text-base-content font-medium",
   ul: "list-inside list-decimal space-y-6 leading-relaxed mb-4",
   li: "list-item"
@@ -270,7 +270,7 @@ export default function Home() {
         content: (
           <>
             <div className="space-y-4 leading-relaxed">
-              <h2 id="installation" className={styles.h2}>Static Page</h2>
+              <h2 id="static-page" className={styles.h2}>Static Page</h2>
               <p className="text-base-content font-medium">
                 ShipFast comes with many components to help you build SEO-optimized pages (like a landing page) in no time.
               </p>
@@ -286,7 +286,7 @@ export default function Home() {
                 <p className="text-base-content font-medium">
                   A simple landing page can done like this in the <CodeInline>pages.js</CodeInline> file:
                 </p>
-                <CodeBlock lang="javascript" title="/pages.js">{`import { getSEOTags } from "@/libs/seo";
+                <CodeBlock lang="javascript" title="/app/page.js">{`import { getSEOTags } from "@/libs/seo";
 
 export const metadata = getSEOTags({ canonicalUrlRelative: "/" });
 
@@ -319,6 +319,73 @@ export default function Landing() {
   );
 }`}</CodeBlock>
               </div>
+              <h2 id="private-page" className={styles.h2}>Private Page</h2>
+              <p className="text-base-content font-medium">
+                Once <Link className="link link-primary" href="/js/guides/user-auth">user is authenticated</Link>, you can build private routes like a user dashboard, account, etc.
+              </p>
+              <Callout type="info">
+                <p>If you want to make protected API calls, follow <Link className="link link-primary" href="/js/guides/api-call">this tutorial</Link>.</p>
+              </Callout>
+              <div className="space-y-4">
+                <p className="text-base-content font-medium">
+                  The <CodeInline>layout.js</CodeInline> in <CodeInline>/dashboard</CodeInline> ensures any pages & subpages are private. If the user is not authenticated, he&apos;ll be redirected to the login page (see <CodeInline>auth</CodeInline> in <CodeInline>config.js</CodeInline>).
+                </p>
+                <h3 id="nextauth-mongo" className={styles.h3}>NextAuth &amp; Mongo</h3>
+                <p className="text-base-content font-medium">
+                  Here&apos;s an example of a simple user dashboard showing private user data in a server component:
+                </p>
+                <CodeBlock lang="javascript" title="/app/dashboard/page.js">{`import { getServerSession } from "next-auth";
+import { authOptions } from "@/libs/next-auth";
+import connectMongo from "@/libs/mongoose";
+import User from "@/models/User";
+
+export default async function Dashboard() {
+  await connectMongo();
+  const session = await getServerSession(authOptions);
+  const user = await User.findById(session.user.id);
+
+  return (
+    <>
+      <main className="min-h-screen p-8 pb-24">
+        <section className="max-w-xl mx-auto space-y-8">
+          <h1 className="text-3xl md:text-4xl font-extrabold">
+            User Dashboard
+          </h1>
+          <p>Welcome {user.name} 👋</p>
+          <p>Your email is {user.email}</p>
+        </section>
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+                <div className="divider"></div>
+                <h3 id="supabase" className={styles.h3}>Supabase</h3>
+                <p className="text-base-content font-medium">
+                  Here&apos;s an example of a simple user dashboard showing private user data in a server component:
+                </p>
+                <CodeBlock lang="javascript" title="/app/dashboard/page.js">{`import { cookies } from "next/headers";
+import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+
+export const dynamic = "force-dynamic";
+
+// This is a private page: It's protected by the layout.js component which ensures the user is authenticated.
+// It's a server compoment which means you can fetch data (like the user profile) before the page is rendered.
+export default async function Dashboard() {
+  const supabase = createServerComponentClient({ cookies });
+  const { data } = await supabase.from("todos").select();
+
+  return (
+    <main className="min-h-screen p-8 pb-24">
+      <section className="max-w-xl mx-auto space-y-8">
+        <h1 className="text-3xl md:text-4xl font-extrabold">Private Page</h1>
+
+        {/* You will only see something if you create an SQL table called todos with at least 1 row */}
+        <pre>{JSON.stringify(data, null, 2)}</pre>
+      </section>
+    </main>
+  );
+}`}</CodeBlock>
+              </div>
             </div>
           </>
         )
@@ -330,7 +397,57 @@ export default function Landing() {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "user auth", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <h2 id="google-oauth" className={styles.h2}>Google Oauth</h2>
+              <h3 id="google-nextauth-mongo" className={styles.h3}>Next Auth &amp; Mongo</h3>
+              <p className="text-base-content font-medium">
+                ShipFast uses <Link className="link link-primary" href="https://next-auth.js.org/">NextAuth</Link> by default to authenticate users. You can configure it in the <CodeInline>/libs/next-auth.js</CodeInline> file.
+              </p>
+              <div className="space-y-4">
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                  <li className="list-item">
+                    If you haven&apos;t done it yet, add this to your <CodeInline>.env.local</CodeInline>:
+                  </li>
+                  <li className="list-item">
+                    The <CodeInline>/libs/seo.js</CodeInline> file helps you set SEO tags to better rank on Google. Make sure to <Link className="link link-primary" href="/js/guides/seo">customize SEO tags</Link>.
+                  </li>
+                  <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
+                  <Callout type="warning"><CodeInline>NEXTAUTH_SECRET</CodeInline> is a random string that you&apos;ll need to generate. You can use <Link className="link" href="https://generate-secret.now.sh/">this tool</Link> to generate one.</Callout>
+                  <li className="list-item">
+                    Create a new project on <Link className="link link-primary" href="https://console.cloud.google.com/">Google Cloud</Link>.
+                  </li>
+                  <li className="list-item">
+                    Go to APIs & Services then Credentials
+                  </li>
+                  <li className="list-item">
+                    Click [Configure Consent Screen]
+                  </li>
+                  <li className="list-item">
+                    Fill info. Use the ChatGPT prompts in <CodeInline>/tos/page.js</CodeInline>& <CodeInline>/privacy-policy/page.js</CodeInline>to generate yours automatically.
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Add <CodeInline>userinfo.email</CodeInline> & <CodeInline>userinfo.profile</CodeInline> to scope
+                    </li>
+                    <li className="list-item">
+                      Add yourself as a test user
+                    </li>
+                    <li className="list-item">
+                      Submit
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    Go to Credentials and click [+ Create Credentials] then [Oauth Client ID]
+                  </li>
+                  <li className="list-item">
+                    Choose [Web Application].
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </>
         )
       },
       {
