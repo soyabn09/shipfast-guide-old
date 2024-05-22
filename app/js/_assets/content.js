@@ -22,7 +22,7 @@ export const jsdocs = [
     title: "Get Started",
     href: "/js/get-started",
     icon: "Play",
-    edited: "2024-05-06",
+    edited: "2024-05-22",
     keywords: ["shipfast guide", "get started", "javascript"],
     content: (
       <>
@@ -132,7 +132,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     title: "Tutorials",
     href: "/js/tutorials",
     icon: "GraduationCap",
-    edited: "2024-05-06",
+    edited: "2024-05-22",
     keywords: ["shipfast guide", "tutorials", "javascript"],
     content: (
       <>
@@ -166,7 +166,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     title: "Guides",
     href: "/js/guides",
     icon: "Book",
-    edited: "2024-05-06",
+    edited: "2024-05-22",
     keywords: ["shipfast guide", "guides", "javascript"],
     content: (
       <>
@@ -182,7 +182,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
         slug: "ship-in-5-minutes",
         title: "Ship In 5 Minutes",
         href: "/js/guides/ship-in-5-minutes",
-        edited: "2024-05-06",
+        edited: "2024-05-22",
         keywords: ["shipfast guide", "guides", "shipin5minutes", "javascript"],
         content: (
           <>
@@ -265,7 +265,7 @@ export default function Home() {
         slug: "page-types",
         title: "Page Types",
         href: "/js/guides/page-types",
-        edited: "2024-05-06",
+        edited: "2024-05-22",
         keywords: ["shipfast guide", "guides", "page types", "javascript"],
         content: (
           <>

@@ -24,7 +24,7 @@ export default function Page() {
             </Link>
             <Link
               className="btn btn-primary bg-[#1976D2] hover:bg-[#1976D2] m-10 border-none"
-              href="#"
+              href="/ts/get-started"
             >
               TypeScript Docs
               <Icon name="ArrowRight" />
