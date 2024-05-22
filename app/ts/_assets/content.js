@@ -19,7 +19,7 @@ export const external = [
   { href: "https://shipfa.st/?via=soyab", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
 ];
 
-export const docs = [
+export const tsdocs = [
   {
     slug: "get-started",
     title: "Get Started",

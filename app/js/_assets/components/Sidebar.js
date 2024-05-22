@@ -7,7 +7,7 @@ import Link from "next/link";
 import config from "@/config";
 import Icons from "@/components/Icons";
 import logo from "@/app/icon.png";
-import { docs, external } from "../content";
+import { jsdocs, external } from "../content";
 
 const Sidebar = () => {
     const [isOpen, setIsOpen] = useState(true);
@@ -45,7 +45,7 @@ const Sidebar = () => {
                             />
                         </Link>
                     </div>
-                    {docs.map((item, index) => (
+                    {jsdocs.map((item, index) => (
                         <div key={index}>
                             <NavLink href={item.href} isActive={pathname === item.href}>
                                 <Icons name={item.icon} />

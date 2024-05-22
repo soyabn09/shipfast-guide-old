@@ -16,7 +16,7 @@ export const external = [
   { href: "https://shipfa.st/?via=shipfast-guide&ref=shipfast_guide", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
 ];
 
-export const docs = [
+export const jsdocs = [
   {
     slug: "get-started",
     title: "Get Started",

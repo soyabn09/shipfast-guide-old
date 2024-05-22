@@ -1,11 +1,11 @@
-import { docs } from "@/app/ts/_assets/content"
+import { tsdocs } from "@/app/ts/_assets/content"
 import { getSEOTags } from "@/libs/seo";
 import { notFound } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
-  const current = docs.find((doc) => doc.slug === params.first);
+  const current = tsdocs.find((doc) => doc.slug === params.first);
   if (!current) return null;
 
   return getSEOTags({
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function Docs({ params }) {
-  const current = docs.find((doc) => doc.slug === params.first);
+  const current = tsdocs.find((doc) => doc.slug === params.first);
   if (!current) return notFound();
 
   return (

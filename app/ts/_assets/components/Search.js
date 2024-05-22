@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Combobox, ComboboxInput, ComboboxButton, ComboboxOptions, ComboboxOption } from "@headlessui/react";
-import { docs } from "../content";
+import { tsdocs } from "../content";
 
 const Search = () => {
     const { push } = useRouter();
@@ -33,7 +33,7 @@ const Search = () => {
             });
         };
 
-        filterRecursively(docs);
+        filterRecursively(tsdocs);
 
         setOptions(filteredOptions);
     };
