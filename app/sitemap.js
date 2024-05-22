@@ -8,7 +8,7 @@ export default function sitemap() {
         url: `https://shipfast.guide${route}`,
         lastModified: new Date().toISOString(),
         ChangeFrequency: "daily",
-        priority: 0.5,
+        priority: 1,
     }));
 
     const filterRecursively = (docsArray) => {
@@ -18,7 +18,7 @@ export default function sitemap() {
                     url: `https://shipfast.guide${option.href}`,
                     lastModified: new Date().toISOString(),
                     ChangeFrequency: "daily",
-                    priority: 0.5,
+                    priority: 0.8,
                 }
             );
             if (option.sub) {
