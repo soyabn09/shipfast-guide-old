@@ -7,7 +7,7 @@ export default function sitemap() {
     const main = [""].map((route) => ({
         url: `https://shipfast.guide${route}`,
         lastModified: new Date().toISOString(),
-        ChangeFrequency: "daily",
+        changeFrequency: "daily",
         priority: 1,
     }));
 
@@ -17,7 +17,7 @@ export default function sitemap() {
                 {
                     url: `https://shipfast.guide${option.href}`,
                     lastModified: new Date().toISOString(),
-                    ChangeFrequency: "daily",
+                    changeFrequency: "daily",
                     priority: 0.8,
                 }
             );
