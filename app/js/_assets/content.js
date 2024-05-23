@@ -409,9 +409,6 @@ export default async function Dashboard() {
                   <li className="list-item">
                     If you haven&apos;t done it yet, add this to your <CodeInline>.env.local</CodeInline>:
                   </li>
-                  <li className="list-item">
-                    The <CodeInline>/libs/seo.js</CodeInline> file helps you set SEO tags to better rank on Google. Make sure to <Link className="link link-primary" href="/js/guides/seo">customize SEO tags</Link>.
-                  </li>
                   <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
                   <Callout type="warning"><CodeInline>NEXTAUTH_SECRET</CodeInline> is a random string that you&apos;ll need to generate. You can use <Link className="link" href="https://generate-secret.now.sh/">this tool</Link> to generate one.</Callout>
@@ -444,8 +441,143 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
                   <li className="list-item">
                     Choose [Web Application].
                   </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Add <CodeInline>http://localhost:3000</CodeInline> & <CodeInline>https://your-site.com</CodeInline> to Authorized JavaScript origins
+                    </li>
+                    <li className="list-item">
+                      Add <CodeInline>http://localhost:3000/api/auth/callback/google</CodeInline> & <CodeInline>https://your-site.com/api/auth/callback/google</CodeInline> to Authorized redirect URIs (if you&apos;re using a subdomain like www, make sure to add it too).
+                    </li>
+                    <li className="list-item">
+                      Click [Create]
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    Copy paste the Client ID in <CodeInline>GOOGLE_ID</CodeInline> and Client Secret in <CodeInline>GOOGLE_SECRET</CodeInline> to <CodeInline>.env.local</CodeInline>.
+                  </li>
+                  <li className="list-item">
+                    Go to [Oauth Consent Screen] and click [Publish App] then submit for verification.
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Click [Prepare for verification] and fill the missing information.
+                    </li>
+                    <li className="list-item">
+                      Google will email you and you will have to reply to start the process. You&apos;ll need to have your domain verified with <Link className="link link-primary" href="https://search.google.com/search-console">Google Search Console</Link>. You can go ahead and do that now.
+                    </li>
+                    <li className="list-item">
+                      You can already login with Google on localhost. On production, it will work too but show a warning until you&apos;re verified (takes a few days).
+                    </li>
+                  </ul>
                 </ul>
+                <Callout type="info">
+                  <p>The mongoDB adapter saves new users in the database when they successfully log in with Google. You have to <Link className="link link-primary" href="/js/guides/database">configure the database</Link> first.</p>
+                </Callout>
               </div>
+              <h3 id="google-supabase" className={styles.h3}>Supabase</h3>
+              <div className="space-y-4">
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                  <li className="list-item">
+                    Create a new project on <Link className="link link-primary" href="https://console.cloud.google.com/">Google Cloud</Link>.
+                  </li>
+                  <li className="list-item">
+                    Go to APIs & Services then Credentials
+                  </li>
+                  <li className="list-item">
+                    Click [Configure Consent Screen]
+                  </li>
+                  <li className="list-item">
+                    Fill info. Use the ChatGPT prompts in <CodeInline>/tos/page.js</CodeInline>& <CodeInline>/privacy-policy/page.js</CodeInline>to generate yours automatically.
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Add <CodeInline>userinfo.email</CodeInline> & <CodeInline>userinfo.profile</CodeInline> to scope
+                    </li>
+                    <li className="list-item">
+                      Add yourself as a test user
+                    </li>
+                    <li className="list-item">
+                      Submit
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    Go to Credentials and click [+ Create Credentials] then [Oauth Client ID]
+                  </li>
+                  <li className="list-item">
+                    Choose [Web Application].
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Add <CodeInline>http://localhost:3000</CodeInline> & <CodeInline>https://your-project.supabase.co</CodeInline> to Authorized JavaScript origins
+                    </li>
+                    <li className="list-item">
+                      Add <CodeInline>https://your-project.supabase.co/auth/v1/callback</CodeInline> to Authorized redirect URIs (if you&apos;re using a subdomain like www, make sure to add it too).
+                    </li>
+                    <li className="list-item">
+                      Click [Create]
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    Copy paste the Client ID in <CodeInline>GOOGLE_ID</CodeInline> and Client Secret in <CodeInline>GOOGLE_SECRET</CodeInline> to your Supabase dashboard (Authentication &gt; Providers &gt; Google).
+                  </li>
+                  <li className="list-item">
+                    In Supabase, go to [Authentication] then [URL Configuration] and add <CodeInline>http://localhost:3000</CodeInline> to [Site URL]. Then add <CodeInline>http://localhost:3000/*</CodeInline> to [Redirect URLs].
+                  </li>
+                  <li className="list-item">
+                    Go to [Oauth Consent Screen] and click [Publish App] then submit for verification.
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Click [Prepare for verification] and fill the missing information.
+                    </li>
+                    <li className="list-item">
+                      Google will email you and you will have to reply to start the process. You&apos;ll need to have your domain verified with <Link className="link link-primary" href="https://search.google.com/search-console">Google Search Console</Link>. You can go ahead and do that now.
+                    </li>
+                    <li className="list-item">
+                      You can already login with Google on localhost. On production, it will work too but show a warning until you&apos;re verified (takes a few days).
+                    </li>
+                  </ul>
+                </ul>
+                <Callout type="info">
+                  <p>Going to production? In Supabase dashboard, go to [Authentication] then [URL Configuration] and add <CodeInline>https://your-domain.com</CodeInline> to [Site URL]. Then add <CodeInline>https://your-domain.com/*</CodeInline> to [Redirect URLs].</p>
+                </Callout>
+              </div>
+              <div className="divider"></div>
+              <h2 id="magic-links" className={styles.h2}>Magic Links</h2>
+              <h3 id="magic-links-nextauth-mongo" className={styles.h3}>Next Auth &amp; Mongo</h3>
+              <p className="text-base-content font-medium">
+                ShipFast uses <Link className="link link-primary" href="https://next-auth.js.org/">NextAuth</Link> by default to authenticate users. You can configure it in the <CodeInline>/libs/next-auth.js</CodeInline> file.
+              </p>
+              <div className="space-y-4">
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                  <li className="list-item">
+                    If you haven&apos;t done it yet, add this to your <CodeInline>.env.local</CodeInline>:
+                  </li>
+                  <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
+                  <Callout type="warning"><CodeInline>NEXTAUTH_SECRET</CodeInline> is a random string that you&apos;ll need to generate. You can use <Link className="link" href="https://generate-secret.now.sh/">this tool</Link> to generate one.</Callout>
+                  <li className="list-item">
+                    If you haven&apos;t set up sending/receiving emails, <Link className="link link-primary" href="/js/guides/emails">do it first</Link>.
+                  </li>
+                  <li className="list-item">
+                    In config.js file, add an <CodeInline>from</CodeInline> field to <CodeInline>mailgun.fromNoReply</CodeInline> (usually noreply@mail.yourdomain.com).
+                  </li>
+                </ul>
+                <Callout type="info">
+                  <p>The mongoDB adapter saves new users in the database when they click the login link they receive by email. You have to <Link className="link link-primary" href="/js/guides/database">configure the database</Link> first.</p>
+                </Callout>
+              </div>
+              <h3 id="magic-links-supabase" className={styles.h3}>Supabase</h3>
+              <p className="text-base-content font-medium">
+                Supabase handles Magic Links automatically for you.
+              </p>
+              <div className="divider"></div>
+              <p className="text-base-content font-medium">
+                Once you&apos;ve setup either Magic Links or Google Oauth, you can login users with the <Link className="link link-primary" href="/js/components/button-sign-in">Button Sign In</Link> component.
+              </p>
+              <Callout type="info">
+                <p>The <CodeInline>callbackUrl</CodeInline> variable in the <CodeInline>config.js</CodeInline> file is used across the app to redirect the user at the right place after a successful sign-up/login. It&apos;s usually a private page like <CodeInline>/dashboard</CodeInline>.</p>
+              </Callout>
             </div>
           </>
         )
@@ -457,7 +589,201 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "api call", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Any file named <CodeInline>route.js</CodeInline> in the <CodeInline>/app/api</CodeInline> folder is an API endpoint. Use the helper <CodeInline>/libs/api.js</CodeInline> (axios instance with interceptors) to simplify API calls:
+              </p>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Automatically display error messages
+                </li>
+                <li className="list-item">
+                  Redirect to login page upon error 401
+                </li>
+                <li className="list-item">
+                  Add <CodeInline>/api</CodeInline> as a base URL: /api/user/posts → /user/posts
+                </li>
+              </ul>
+              <h2 id="protected-api-calls" className={styles.h2}>Protected API Calls</h2>
+              <h3 id="nextauth-mongo" className={styles.h3}>NextAuth &amp; Mongo</h3>
+              <div className="space-y-4">
+                <p className="text-base-content font-medium">
+                  NextAuth automatically handles the authentication with cookies. Just make a normal API call on the front-end like this:
+                </p>
+                <CodeBlock lang="javascript" title="/components/UserProfile.js">{`"use client";
+
+import { useState } from "react";
+import apiClient from "@/libs/api";
+
+const UserProfile = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const saveUser = async () => {
+    setIsLoading(true);
+
+    try {
+      const { data } = await apiClient.post("/user", {
+        email: "new@gmail.com",
+      });
+
+      console.log(data);
+    } catch (e) {
+      console.error(e?.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <button className="btn btn-primary" onClick={() => saveUser()}>
+      {isLoading && (
+        <span className="loading loading-spinner loading-sm"></span>
+      )}
+      Save
+    </button>
+  );
+};
+
+export default UserProfile;`}</CodeBlock>
+                <p className="text-base-content font-medium">
+                  In the backend, we get the session and we can use it to retrieve the user from the database. You have to <Link className="link link-primary" href="/js/guides/database">configure the database</Link> first.
+                </p>
+                <p className="text-base-content font-medium">
+                  The API file should look like this:
+                </p>
+                <CodeBlock lang="javascript" title="/app/api/user/route.js">{`import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/libs/next-auth";
+import connectMongo from "@/libs/mongoose";
+import User from "@/models/User";
+
+export async function POST(req) {
+  const session = await getServerSession(authOptions);
+
+  if (session) {
+    await connectMongo();
+
+    const { id } = session.user;
+
+    const body = await req.json();
+
+    if (!body.email) {
+      return NextResponse.json({ error: "Email is required" }, { status: 400 });
+    }
+
+    try {
+      const user = await User.findById(id);
+
+      if (!user) {
+        return NextResponse.json({ error: "User not found" }, { status: 404 });
+      }
+
+      user.email = body.email;
+      await user.save();
+
+      return NextResponse.json({ data: user }, { status: 200 });
+    } catch (e) {
+      console.error(e);
+      return NextResponse.json(
+        { error: "Something went wrong" },
+        { status: 500 }
+      );
+    }
+  } else {
+    // Not Signed in
+    NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  }
+}`}</CodeBlock>
+              </div>
+              <div className="divider"></div>
+              <h3 id="supabase" className={styles.h3}>Supabase</h3>
+              <div className="space-y-4">
+                <p className="text-base-content font-medium">
+                  Supabase automatically handles the authentication with cookies. Just make a normal API call on the front-end like this:
+                </p>
+                <CodeBlock lang="javascript" title="/components/UserProfile.js">{`"use client";
+
+import { useState } from "react";
+import apiClient from "@/libs/api";
+
+const UserProfile = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const saveUser = async () => {
+    setIsLoading(true);
+
+    try {
+      const { data } = await apiClient.post("/user", {
+        email: "new@gmail.com",
+      });
+
+      console.log(data);
+    } catch (e) {
+      console.error(e?.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <button className="btn btn-primary" onClick={() => saveUser()}>
+      {isLoading && (
+        <span className="loading loading-spinner loading-sm"></span>
+      )}
+      Save
+    </button>
+  );
+};
+
+export default UserProfile;`}</CodeBlock>
+                <p className="text-base-content font-medium">
+                  In the backend, we get the session and we can use it to retrieve the user from the database. You have to <Link className="link link-primary" href="/js/guides/database">configure the database</Link> first.
+                </p>
+                <p className="text-base-content font-medium">
+                  The API file should look like this:
+                </p>
+                <CodeBlock lang="javascript" title="/app/api/user/route.js">{`import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(req) {
+  const supabase = createRouteHandlerClient({ cookies });
+  const { data } = await supabase.auth.getSession();
+  const { session } = data;
+
+  if (session) {
+    const body = await req.json();
+
+    if (!body.email) {
+      return NextResponse.json({ error: "Email is required" }, { status: 400 });
+    }
+
+    try {
+      // This call will fail if you haven't created a table named "users" in your database
+      const { data } = await supabase
+        .from("users")
+        .insert({ email: body.email })
+        .select();
+
+      return NextResponse.json({ data }, { status: 200 });
+    } catch (e) {
+      console.error(e);
+      return NextResponse.json(
+        { error: "Something went wrong" },
+        { status: 500 }
+      );
+    }
+  } else {
+    // Not Signed in
+    NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  }
+}`}</CodeBlock>
+              </div>
+            </div>
+          </>
         )
       },
       {
@@ -467,7 +793,19 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "privacy policy with gpt", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Privacy policy & terms of service are mandatory when you set a Stripe account or apply for Google Oauth consent screen.
+              </p>
+              <p className="text-base-content font-medium">
+                ShipFast boilerplate includes ChatGPT prompts to help you generate these boring documents in minutes.
+              </p>
+              <p className="text-base-content font-medium">
+                Go the the <CodeInline>/app/tos/page.js</CodeInline> & <CodeInline>/app/privacy-policy/page.js</CodeInline> files in the repo to get the prompts. Add your business details, prompt ChatGPT, and you&apos;re up & running!
+              </p>
+            </div>
+          </>
         )
       },
       {

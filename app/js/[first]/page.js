@@ -11,6 +11,7 @@ export async function generateMetadata({ params }) {
   return getSEOTags({
     title: `${current.title} | ShipFast Guide JS`,
     keywords: current.keywords,
+    canonicalUrlRelative: current.href,
   });
 }
 
