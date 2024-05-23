@@ -813,7 +813,7 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
           <>
             <div className="space-y-4 leading-relaxed">
               <Callout type="info">
-                <p>Purchase the <Link className="link" href="https://shipfast.guide?msopen=/member/plans/uugn1aby4z">Templates</Link> plan to get access to the full documentation template.</p>
+                <p>Purchase the <Link className="link" href="https://shipfast.guide?msopen=/member/plans/wsuv6idwri">Templates</Link> plan to get access to the full documentation template.</p>
               </Callout>
             </div>
           </>
