@@ -69,8 +69,7 @@ module.exports = {
           primary: "#ffbe1a",
           "base-100": "#212121",
           "base-200": "#0f0f0f",
-          "text-base-content": "#cfcfcf",
-          "bg-hover": "#4a4949"
+          "text-base-content": "#cfcfcf"
         }
       }
     ],
