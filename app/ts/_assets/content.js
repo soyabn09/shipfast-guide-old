@@ -5,18 +5,16 @@ import CodeInline from "@/components/CodeInline";
 import Image from "next/image";
 
 export const styles = {
-  h1: "flex items-center gap-2 font-bold text-3xl lg:text-5xl tracking-tight text-base-content flex-wrap",
-  h2: "font-bold text-xl mb-6 text-base-content",
-  h3: "text-xl lg:text-2xl font-bold tracking-tight mb-2 text-base-content",
+  h2: "font-bold text-3xl mb-6 text-base-content",
+  h3: "text-2xl font-bold mb-4 text-base-content",
   p: "text-base-content font-medium",
   ul: "list-inside list-decimal space-y-6 leading-relaxed mb-4",
-  li: "list-item",
-  codeInline:
-    "text-sm bg-base-100 font-mono rounded px-1.5 py-1 text-base-content select-all",
+  li: "list-item"
 };
 
 export const external = [
-  { href: "https://shipfa.st/?via=soyab", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
+  { href: "https://shipfa.st/?via=shipfast-guide&ref=shipfast_guide", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
+  { href: "https://shipfast.guide?msopen=/member/sign_in", text: "Member Login", icon: "UserRoundCog" },
 ];
 
 export const tsdocs = [
@@ -40,19 +38,19 @@ export const tsdocs = [
                 Node.js 18.17+
               </li>
               <Callout type="info">
-                <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <Link className="link" href="https://nodejs.org/en/download/" target="_blank">Node.js website</Link>.</p>
+                <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <Link className="link link-primary" href="https://nodejs.org/en/download/" target="_blank">Node.js website</Link>.</p>
               </Callout>
               <li className="list-item">
                 Git
               </li>
               <Callout type="info">
-                <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <Link className="link" href="https://git-scm.com/downloads" target="_blank">Git website</Link>.</p>
+                <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <Link className="link link-primary" href="https://git-scm.com/downloads" target="_blank">Git website</Link>.</p>
               </Callout>
               <li className="list-item">
                 Stripe CLI
               </li>
               <Callout type="info">
-                <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <Link className="link" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</Link>.</p>
+                <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <Link className="link link-primary" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</Link>.</p>
               </Callout>
             </ul>
           </div>
@@ -272,6 +270,124 @@ export default function Home() {
         keywords: ["shipfast guide", "guides", "page types", "typescript"],
         content: (
           <>
+            <div className="space-y-4 leading-relaxed">
+              <h2 id="static-page" className={styles.h2}>Static Page</h2>
+              <p className="text-base-content font-medium">
+                ShipFast comes with many components to help you build SEO-optimized pages (like a landing page) in no time.
+              </p>
+              <div className="space-y-4">
+                <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                  <li className="list-item">
+                    The <CodeInline>/components</CodeInline> folder contains all you need (hero, pricing, FAQ sections). Checkout each component docs.
+                  </li>
+                  <li className="list-item">
+                    The <CodeInline>/libs/seo.tsx</CodeInline> file helps you set SEO tags to better rank on Google. Make sure to <Link className="link link-primary" href="/ts/guides/seo">customize SEO tags</Link>.
+                  </li>
+                </ul>
+                <p className="text-base-content font-medium">
+                  A simple landing page can done like this in the <CodeInline>pages.tsx</CodeInline> file:
+                </p>
+                <CodeBlock lang="typescript" title="/app/page.tsx">{`import { getSEOTags } from "@/libs/seo";
+
+export const metadata = getSEOTags({ canonicalUrlRelative: "/" });
+
+export default function Landing() {
+  return (
+    <>
+      <main className="min-h-screen p-12 pb-24 text-center" data-theme="dark">
+        <section className="max-w-xl mx-auto space-y-8">
+          <h1 className="text-3xl md:text-4xl font-extrabold">
+            Food recipes you&apos;ll love 🥦
+          </h1>
+
+          <p className="text-lg leading-relaxed text-base-content/80">
+            Our AI will generate recipes based on your preferences. New recipes
+            will be added every week!
+          </p>
+
+          <img
+            src="https://images.unsplash.com/photo-1518843875459-f738682238a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3484&q=80"
+            alt="Vegetables"
+            width={500}
+            height={250}
+            className="rounded-lg mx-auto"
+          />
+
+          <button className="btn btn-primary btn-wide">Get started</button>
+        </section>
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              </div>
+              <h2 id="private-page" className={styles.h2}>Private Page</h2>
+              <p className="text-base-content font-medium">
+                Once <Link className="link link-primary" href="/ts/guides/user-auth">user is authenticated</Link>, you can build private routes like a user dashboard, account, etc.
+              </p>
+              <Callout type="info">
+                <p>If you want to make protected API calls, follow <Link className="link link-primary" href="/ts/guides/api-call">this tutorial</Link>.</p>
+              </Callout>
+              <div className="space-y-4">
+                <p className="text-base-content font-medium">
+                  The <CodeInline>layout.tsx</CodeInline> in <CodeInline>/dashboard</CodeInline> ensures any pages & subpages are private. If the user is not authenticated, he&apos;ll be redirected to the login page (see <CodeInline>auth</CodeInline> in <CodeInline>config.ts</CodeInline>).
+                </p>
+                <h3 id="nextauth-mongo" className={styles.h3}>NextAuth &amp; Mongo</h3>
+                <p className="text-base-content font-medium">
+                  Here&apos;s an example of a simple user dashboard showing private user data in a server component:
+                </p>
+                <CodeBlock lang="typescript" title="/app/dashboard/page.tsx">{`import { getServerSession } from "next-auth";
+import { authOptions } from "@/libs/next-auth";
+import connectMongo from "@/libs/mongoose";
+import User from "@/models/User";
+
+export default async function Dashboard() {
+  await connectMongo();
+  const session = await getServerSession(authOptions);
+  const user = await User.findById(session.user.id);
+
+  return (
+    <>
+      <main className="min-h-screen p-8 pb-24">
+        <section className="max-w-xl mx-auto space-y-8">
+          <h1 className="text-3xl md:text-4xl font-extrabold">
+            User Dashboard
+          </h1>
+          <p>Welcome {user.name} 👋</p>
+          <p>Your email is {user.email}</p>
+        </section>
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+                <div className="divider"></div>
+                <h3 id="supabase" className={styles.h3}>Supabase</h3>
+                <p className="text-base-content font-medium">
+                  Here&apos;s an example of a simple user dashboard showing private user data in a server component:
+                </p>
+                <CodeBlock lang="typescript" title="/app/dashboard/page.tsx">{`import { cookies } from "next/headers";
+import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+
+export const dynamic = "force-dynamic";
+
+// This is a private page: It's protected by the layout.js component which ensures the user is authenticated.
+// It's a server compoment which means you can fetch data (like the user profile) before the page is rendered.
+export default async function Dashboard() {
+  const supabase = createServerComponentClient({ cookies });
+  const { data } = await supabase.from("todos").select();
+
+  return (
+    <main className="min-h-screen p-8 pb-24">
+      <section className="max-w-xl mx-auto space-y-8">
+        <h1 className="text-3xl md:text-4xl font-extrabold">Private Page</h1>
+
+        {/* You will only see something if you create an SQL table called todos with at least 1 row */}
+        <pre>{JSON.stringify(data, null, 2)}</pre>
+      </section>
+    </main>
+  );
+}`}</CodeBlock>
+              </div>
+            </div>
           </>
         )
       },

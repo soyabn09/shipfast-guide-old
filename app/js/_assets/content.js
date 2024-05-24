@@ -14,7 +14,7 @@ export const styles = {
 
 export const external = [
   { href: "https://shipfa.st/?via=shipfast-guide&ref=shipfast_guide", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
-  { href: "https://shipfast.guide?msopen=/member/sign_in", text: "Member Login", icon: "UserRoundCog"},
+  { href: "https://shipfast.guide?msopen=/member/sign_in", text: "Member Login", icon: "UserRoundCog" },
 ];
 
 export const jsdocs = [
@@ -38,19 +38,19 @@ export const jsdocs = [
                 Node.js 18.17+
               </li>
               <Callout type="info">
-                <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <Link className="link" href="https://nodejs.org/en/download/" target="_blank">Node.js website</Link>.</p>
+                <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <Link className="link link-primary" href="https://nodejs.org/en/download/" target="_blank">Node.js website</Link>.</p>
               </Callout>
               <li className="list-item">
                 Git
               </li>
               <Callout type="info">
-                <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <Link className="link" href="https://git-scm.com/downloads" target="_blank">Git website</Link>.</p>
+                <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <Link className="link link-primary" href="https://git-scm.com/downloads" target="_blank">Git website</Link>.</p>
               </Callout>
               <li className="list-item">
                 Stripe CLI
               </li>
               <Callout type="info">
-                <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <Link className="link" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</Link>.</p>
+                <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <Link className="link link-primary" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</Link>.</p>
               </Callout>
             </ul>
           </div>
@@ -816,7 +816,99 @@ export async function POST(req) {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "seo", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <h2 id="setup" className={styles.h2}>Setup</h2>
+              <ul className="list-inside list-deimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Open <CodeInline>config.js</CodeInline> ile and add values for <CodeInline>appName</CodeInline>, <CodeInline>appDescription</CodeInline>, and <CodeInline>domainName</CodeInline>. These values will be used as default SEO tags. The helper <CodeInline>/libs/seo.js</CodeInline> adds all the important SEO tags (with your default values) to all pages thanks to the main <CodeInline>/app/layout.js</CodeInline> file.
+                </li>
+                <li className="list-item">
+                  To add custom SEO tags to a page without rewriting all the tags, do this:
+                </li>
+                <CodeBlock lang="javascript" title="/app/tos/page.js">{`
+import { getSEOTags } from "@/libs/seo";
+...
+
+export const metadata = getSEOTags({
+  title: "Terms and Conditions | ShipFast",
+  canonicalUrlRelative: "/tos",
+});
+
+export default async function TermsAndConditions() {
+...`}</CodeBlock>
+                <Callout type="info">
+                  <p>Marc Lou recommends setting <CodeInline>title</CodeInline> & <CodeInline>andcanonicalUrlRelative</CodeInline>for each pages.</p>
+                </Callout>
+                <li className="list-item">
+                  When relevant, add Structured Data to a page using the <CodeInline>renderSchemaTags()</CodeInline> function in <CodeInline>/libs/seo.js</CodeInline>. It helps Google understand better your website and can get you a rich snippet. Open the component for more documentation. Here&apos;s an example:
+                </li>
+                <CodeBlock lang="javascript" title="/app/page.js">{`import { renderSchemaTags } from "@/libs/seo";
+
+export default function Page() {
+  return (
+    <>
+      {renderSchemaTags()}
+
+      <main className="flex min-h-screen flex-col items-center justify-center text-center gap-12 p-8">
+        <h1 className="text-3xl font-extrabold">Ship Fast</h1>
+        ...
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+                <li className="list-item">
+                  There are 2 way to get a <CodeInline>sitemap.xml</CodeInline> & <CodeInline>robotx.txt</CodeInline> file.
+                </li>
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                  <li className="list-item">
+                    Add your root URL to siteUrl (i.e. https://yourdomain.com) in the <CodeInline>next-sitemap.config.js</CodeInline> file, in the root folder. It will generate a <CodeInline>sitemap.xml</CodeInline> & <CodeInline>robotx.txt</CodeInline> file for all your pages (at build time).
+                  </li>
+                  <li className="list-item">
+                    Create a <CodeInline>robots.js</CodeInline> & <CodeInline>sitemap.js</CodeInline> file in the root folder and it will generate when people visit <CodeInline>/robots.txt</CodeInline> & <CodeInline>/sitemap.xml</CodeInline>.
+                  </li>
+                </ul>
+              </ul>
+              <CodeBlock lang="javascript" title="/app/robots.js">{`export default function robots() {
+    return {
+        rules: {
+            userAgent: '*',
+            allow: '/',
+        },
+        sitemap: 'https://example.com/sitemap.xml',
+    }
+}`}</CodeBlock>
+              <CodeBlock lang="javascript" title="/app/sitemap.js">{`import { articles } from "./blog/_assets/content";
+
+export default function sitemap() {
+  const routes = ["", "/blog"].map((route) => ({
+    url: \`https://example.com\${route}\`,
+    lastModified: new Date().toISOString(),
+    changeFrequency: "daily",
+    priority: 1,
+  }));
+
+  const blog = articles.map((article) => ({
+    url: \`https://example.com/blog/\${article.slug}\`,
+    lastModified: new Date().toISOString(),
+    changeFrequency: "daily",
+    priority: 0.5,
+  }));
+
+  return [...routes, ...blog];
+}`}</CodeBlock>
+
+
+              <Callout type="info">
+                <p>Claim your domain ownership on <Link className="link link-primary" href="https://search.google.com/search-console" target="_blank">Google Search Console</Link> to help indexing.</p>
+              </Callout>
+              <div className="divider"></div>
+              <h2 id="make-a-blog-in-minutes" className={styles.h2}>Make a Blog in minutes</h2>
+              <p className="text-base-content font-medium">
+                In the <CodeInline>/app/blog/_assets</CodeInline> folder, you have a <CodeInline>content.js</CodeInline> file that contains all your blog posts, authors, categories and style. Simply add your content there and ShipFast will generate a blog for you. See the <Link className="link link-primary" href="/js/guides/blog">blog section</Link> for more details.
+              </p>
+            </div>
+          </>
         )
       },
       {
