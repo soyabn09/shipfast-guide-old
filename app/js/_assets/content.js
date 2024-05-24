@@ -1,4 +1,5 @@
 import CodeBlock from "@/components/CodeBlock";
+import DiffBlock from "@/components/DiffBlock";
 import Callout from "@/components/Callout";
 import Link from "next/link";
 import CodeInline from "@/components/CodeInline";
@@ -57,7 +58,7 @@ export const jsdocs = [
           <div>
             <h2 id="installation" className={styles.h2}>Installation</h2>
             <div>
-              <h3 className={styles.h3}>JS with Next Auth & Mongo</h3>
+              <h3 id="nextauth-mongo" className={styles.h3}>JS with Next Auth & Mongo</h3>
               <div className="space-y-6">
                 <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
 cd [YOUR_APP_NAME]
@@ -90,7 +91,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
             </div>
             <div className="divider"></div>
             <div>
-              <h3 className={styles.h3}>JS with Supabase</h3>
+              <h3 id="supabase" className={styles.h3}>JS with Supabase</h3>
               <div className="space-y-6">
                 <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
 cd [YOUR_APP_NAME]
@@ -819,7 +820,7 @@ export async function POST(req) {
           <>
             <div className="space-y-4 leading-relaxed">
               <h2 id="setup" className={styles.h2}>Setup</h2>
-              <ul className="list-inside list-deimal space-y-6 leading-relaxed mb-4">
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
                 <li className="list-item">
                   Open <CodeInline>config.js</CodeInline> ile and add values for <CodeInline>appName</CodeInline>, <CodeInline>appDescription</CodeInline>, and <CodeInline>domainName</CodeInline>. These values will be used as default SEO tags. The helper <CodeInline>/libs/seo.js</CodeInline> adds all the important SEO tags (with your default values) to all pages thanks to the main <CodeInline>/app/layout.js</CodeInline> file.
                 </li>
@@ -918,7 +919,80 @@ export default function sitemap() {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "database", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <h2 id="nextauth-mongodb" className={styles.h2}>Next Auth &amp; Mongo</h2>
+              <h3 id="nextauth-mongodb-setup" className={styles.h3}>Setup</h3>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new project and deploy a cluster on <Link className="link link-primary" href="https://cloud.mongodb.com/" target="_blank">MongoDB Atlas</Link>
+                </li>
+                <Callout type="info">
+                  <p>Run a local database for your dev setup so you can work offline and it&apos;s faster. You can read more <Link className="link link-primary" href="https://www.mongodb.com/docs/compass/current/">here</Link>.</p>
+                </Callout>
+                <li className="list-item">
+                  In your project on MongoDB Altas, click [Network Access] then [+ Add IP Address]. Enter <CodeInline>0.0.0.0/0</CodeInline> in [Access List Entry]. This allows connections from your computer and your production deployment(s) (Vercel for instance).
+                </li>
+                <li className="list-item">
+                  If you haven&apos;t done it yet, rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>. Then add your connection string to <CodeInline>MONGODB_URI</CodeInline> in <CodeInline>.env.local</CodeInline>.
+                </li>
+              </ul>
+              <h3 id="mongoose" className={styles.h3}>Mongoose (Optional)</h3>
+              <p className="text-base-content font-medium">
+                Mongoose makes it easier to deal with MongoDB and has some cool features.
+              </p>
+              <p className="text-base-content font-medium">
+                Models are defined in the folder <CodeInline>/models</CodeInline>. Add any new models there.
+              </p>
+              <p className="text-base-content font-medium">
+                The plugin toJSON is added to all models to remove the <CodeInline>_id</CodeInline> and <CodeInline>__v</CodeInline> (easier on front-end). Also if you add <CodeInline>private: true</CodeInline> to any field it will be removed from the response. I.e. make email private so it&apos;s not sent to the front-end.
+              </p>
+              <div className="divider"></div>
+              <h2 id="supabase" className={styles.h2}>Supabase</h2>
+              <h3 id="supabase-setup" className={styles.h3}>Setup</h3>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  In Supabase SQL Editor, run this query to add a <CodeInline>profiles</CodeInline> table (an extension of the authenticated user to store data like Stripe <CodeInline>customer_id</CodeInline>, subscription access, etc...):
+                </li>
+                <CodeBlock lang="sql" title="Supabase SQL Editor">{`create table public.profiles (
+  id uuid not null references auth.users on delete cascade,
+  customer_id text,
+  price_id text,
+  has_access boolean,
+  email text,
+
+  primary key (id)
+);
+
+alter table public.profiles enable row level security;`}</CodeBlock>
+                <li className="list-item">
+                  Go to the new <CodeInline>profiles</CodeInline> table and add 2 RLS policies:
+                </li>
+                <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4 ml-6">
+                  <li className="list-item">
+                    Enable read access for authenticated users only
+                  </li>
+                  <li className="list-item">
+                    Enable insert access for authenticated users only
+                  </li>
+                </ul>
+                <Image className="rounded-lg my-8" src="/supabase-rls1.png" alt="Supabase RLS - Enable read access for authenticated users only" width={1000} height={500} />
+                <Image className="rounded-lg my-8" src="/supabase-rls2.png" alt="Supabase RLS - Enable insert access for authenticated users only" width={1000} height={500} />
+                <li className="list-item">
+                  (Optional) If you want to collect leads with <Link className="link link-primary" href="/js/guides/button-lead">ButtonLead</Link>, create a new table called <CodeInline>leads</CodeInline> and add a RLS policy with insert access for anyone:
+                </li>
+                <CodeBlock lang="sql" title="Supabase SQL Editor">{`create table public.leads (
+  id uuid default gen_random_uuid(),
+  email text,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+
+  primary key (id)
+);
+
+alter table public.leads enable row level security;`}</CodeBlock>
+              </ul>
+            </div>
+          </>
         )
       },
       {
@@ -928,7 +1002,16 @@ export default function sitemap() {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "emails", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <Callout type="warning">
+                <div className="space-y-4">
+                  <p>Mailgun silently removed their &quot;pay-as-you-go&quot; flex tier from their pricing page, but it&apos;s still there.</p>
+                  <p>Start a free trial for the $35 tier, then cancel it. You&apos;ll be downgraded to the &quot;pay-as-you-go&quot; free tier. If you send &lt;1000 emails/mo you&apos;ll pay $1/mo.</p>
+                </div>
+              </Callout>
+            </div>
+          </>
         )
       },
       {

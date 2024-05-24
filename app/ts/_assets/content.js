@@ -1,4 +1,5 @@
 import CodeBlock from "@/components/CodeBlock";
+import DiffBlock from "@/components/DiffBlock";
 import Callout from "@/components/Callout";
 import Link from "next/link";
 import CodeInline from "@/components/CodeInline";
