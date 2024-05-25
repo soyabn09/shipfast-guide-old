@@ -8,6 +8,7 @@ import Image from "next/image";
 export const styles = {
   h2: "font-bold text-3xl mb-6 text-base-content",
   h3: "text-2xl font-bold mb-4 text-base-content",
+  toc: "text-xl font-medium mb-4 text-base-content",
   p: "text-base-content font-medium",
   ul: "list-inside list-decimal space-y-6 leading-relaxed mb-4",
   li: "list-item"
@@ -29,55 +30,73 @@ export const jsdocs = [
     content: (
       <>
         <div className="space-y-2 leading-relaxed">
-          <div className="mb-12">
-            <h2 id="prerequisites" className={styles.h2}>Prerequisites</h2>
-            <p className="text-base-content my-8">
-              To use ShipFast you will first need to have the following installed:
-            </p>
-            <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+          <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+            <h3 className={styles.toc}>Table of Contents:</h3>
+            <ul className="space-y-2 leading-relaxed">
               <li className="list-item">
-                Node.js 18.17+
+                <Link href="#prerequisites">Prerequisites</Link>
               </li>
-              <Callout type="info">
-                <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <Link className="link link-primary" href="https://nodejs.org/en/download/" target="_blank">Node.js website</Link>.</p>
-              </Callout>
               <li className="list-item">
-                Git
+                <Link href="#installation">Installation</Link>
               </li>
-              <Callout type="info">
-                <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <Link className="link link-primary" href="https://git-scm.com/downloads" target="_blank">Git website</Link>.</p>
-              </Callout>
-              <li className="list-item">
-                Stripe CLI
-              </li>
-              <Callout type="info">
-                <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <Link className="link link-primary" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</Link>.</p>
-              </Callout>
+              <ul className="space-y-2 leading-relaxed ml-6">
+                <li className="list-item">
+                  <Link href="#nextauth-mongo">NextAuth &amp; Mongo</Link>
+                </li>
+                <li className="list-item">
+                  <Link href="#supabase">Supabase</Link>
+                </li>
+              </ul>
             </ul>
           </div>
+          <h2 id="prerequisites" className={styles.h2}>Prerequisites</h2>
+          <p className="text-base-content my-8">
+            To use ShipFast you will first need to have the following installed:
+          </p>
+          <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+            <li className="list-item">
+              Node.js 18.17+
+            </li>
+            <Callout type="info">
+              <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <Link className="link link-primary" href="https://nodejs.org/en/download/" target="_blank">Node.js website</Link>.</p>
+            </Callout>
+            <li className="list-item">
+              Git
+            </li>
+            <Callout type="info">
+              <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <Link className="link link-primary" href="https://git-scm.com/downloads" target="_blank">Git website</Link>.</p>
+            </Callout>
+            <li className="list-item">
+              Stripe CLI
+            </li>
+            <Callout type="info">
+              <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <Link className="link link-primary" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</Link>.</p>
+            </Callout>
+          </ul>
+        </div>
+        <div>
+          <h2 id="installation" className={styles.h2}>Installation</h2>
           <div>
-            <h2 id="installation" className={styles.h2}>Installation</h2>
-            <div>
-              <h3 id="nextauth-mongo" className={styles.h3}>JS with Next Auth & Mongo</h3>
-              <div className="space-y-6">
-                <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
+            <h3 id="nextauth-mongo" className={styles.h3}>JS with Next Auth & Mongo</h3>
+            <div className="space-y-6">
+              <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
 cd [YOUR_APP_NAME]
 npm install
 git remote remove origin
 npm run dev`}</CodeBlock>
-                <p className="text-base-content font-medium">
-                  Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
-                </p>
-                <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
-                <p className="text-base-content font-medium">
-                  Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
-                </p>
-                <Image className="rounded-lg my-8" src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
-                <p className="text-base-content font-semibold">config.js file</p>
-                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
-                <p className="text-base-content font-semibold">.env file</p>
-                <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
-                <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
+              <p className="text-base-content font-medium">
+                Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
+              </p>
+              <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
+              <p className="text-base-content font-medium">
+                Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
+              </p>
+              <Image className="rounded-lg my-8" src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
+              <p className="text-base-content font-semibold">config.js file</p>
+              <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
+              <p className="text-base-content font-semibold">.env file</p>
+              <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
+              <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=uhf3874y7fh387u87653947u4rh9394hf
 GOOGLE_ID=
 GOOGLE_SECRET=
@@ -87,34 +106,34 @@ MONGODB_URI=
 STRIPE_PUBLIC_KEY=
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
-              </div>
             </div>
-            <div className="divider"></div>
-            <div>
-              <h3 id="supabase" className={styles.h3}>JS with Supabase</h3>
-              <div className="space-y-6">
-                <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
+          </div>
+          <div className="divider"></div>
+          <div>
+            <h3 id="supabase" className={styles.h3}>JS with Supabase</h3>
+            <div className="space-y-6">
+              <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast.git [YOUR_APP_NAME]
 cd [YOUR_APP_NAME]
 git checkout supabase
 npm install
 git remote remove origin
 npm run dev`}</CodeBlock>
-                <p className="text-base-content font-medium">
-                  Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
-                </p>
-                <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
-                <p className="text-base-content font-medium">
-                  Go to the Supabase dashboard, create a new project and paste your 2 Supabase environment variables <CodeInline>NEXT_PUBLIC_SUPABASE_URL</CodeInline> & <CodeInline>NEXT_PUBLIC_SUPABASE_ANON_KEY</CodeInline> in <CodeInline>.env.local</CodeInline>.
-                </p>
-                <p className="text-base-content font-medium">
-                  Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
-                </p>
-                <Image className="rounded-lg my-8" src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
-                <p className="text-base-content font-semibold">config.js file</p>
-                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
-                <p className="text-base-content font-semibold">.env file</p>
-                <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
-                <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=
+              <p className="text-base-content font-medium">
+                Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
+              </p>
+              <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
+              <p className="text-base-content font-medium">
+                Go to the Supabase dashboard, create a new project and paste your 2 Supabase environment variables <CodeInline>NEXT_PUBLIC_SUPABASE_URL</CodeInline> & <CodeInline>NEXT_PUBLIC_SUPABASE_ANON_KEY</CodeInline> in <CodeInline>.env.local</CodeInline>.
+              </p>
+              <p className="text-base-content font-medium">
+                Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
+              </p>
+              <Image className="rounded-lg my-8" src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
+              <p className="text-base-content font-semibold">config.js file</p>
+              <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
+              <p className="text-base-content font-semibold">.env file</p>
+              <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
+              <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=
 MAILGUN_API_KEY=
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
@@ -122,7 +141,6 @@ SUPABASE_SERVICE_ROLE_KEY=
 STRIPE_PUBLIC_KEY=
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
-              </div>
             </div>
           </div>
         </div>
@@ -272,6 +290,25 @@ export default function Home() {
         content: (
           <>
             <div className="space-y-4 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#static-page">Static Page</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#private-page">Private Page</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#nextauth-mongo">NextAuth &amp; Mongo</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#supabase">Supabase</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
               <h2 id="static-page" className={styles.h2}>Static Page</h2>
               <p className="text-base-content font-medium">
                 ShipFast comes with many components to help you build SEO-optimized pages (like a landing page) in no time.
@@ -401,8 +438,35 @@ export default async function Dashboard() {
         content: (
           <>
             <div className="space-y-4 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#google-oauth">Google Oauth</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#google-nextauth-mongo">NextAuth &amp; Mongo</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#google-supabase">Supabase</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#magic-links">Magic Links</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#magic-links-nextauth-mongo">NextAuth &amp; Mongo</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#magic-links-supabase">Supabase</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
               <h2 id="google-oauth" className={styles.h2}>Google Oauth</h2>
-              <h3 id="google-nextauth-mongo" className={styles.h3}>Next Auth &amp; Mongo</h3>
+              <h3 id="google-nextauth-mongo" className={styles.h3}>NextAuth &amp; Mongo</h3>
               <p className="text-base-content font-medium">
                 ShipFast uses <Link className="link link-primary" href="https://next-auth.js.org/">NextAuth</Link> by default to authenticate users. You can configure it in the <CodeInline>/libs/next-auth.js</CodeInline> file.
               </p>
@@ -546,7 +610,7 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
               </div>
               <div className="divider"></div>
               <h2 id="magic-links" className={styles.h2}>Magic Links</h2>
-              <h3 id="magic-links-nextauth-mongo" className={styles.h3}>Next Auth &amp; Mongo</h3>
+              <h3 id="magic-links-nextauth-mongo" className={styles.h3}>NextAuth &amp; Mongo</h3>
               <p className="text-base-content font-medium">
                 ShipFast uses <Link className="link link-primary" href="https://next-auth.js.org/">NextAuth</Link> by default to authenticate users. You can configure it in the <CodeInline>/libs/next-auth.js</CodeInline> file.
               </p>
@@ -593,6 +657,22 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
         content: (
           <>
             <div className="space-y-4 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#protected-api-calls">Protected API Calls</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#nextauth-mongo">NextAuth &amp; Mongo</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#supabase">Supabase</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
               <p className="text-base-content font-medium">
                 Any file named <CodeInline>route.js</CodeInline> in the <CodeInline>/app/api</CodeInline> folder is an API endpoint. Use the helper <CodeInline>/libs/api.js</CodeInline> (axios instance with interceptors) to simplify API calls:
               </p>
@@ -819,10 +899,21 @@ export async function POST(req) {
         content: (
           <>
             <div className="space-y-4 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#setup">Setup</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#make-a-blog-in-minutes">Make a Blog in minutes</Link>
+                  </li>
+                </ul>
+              </div>
               <h2 id="setup" className={styles.h2}>Setup</h2>
               <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
                 <li className="list-item">
-                  Open <CodeInline>config.js</CodeInline> ile and add values for <CodeInline>appName</CodeInline>, <CodeInline>appDescription</CodeInline>, and <CodeInline>domainName</CodeInline>. These values will be used as default SEO tags. The helper <CodeInline>/libs/seo.js</CodeInline> adds all the important SEO tags (with your default values) to all pages thanks to the main <CodeInline>/app/layout.js</CodeInline> file.
+                  Open <CodeInline>config.js</CodeInline> file and add values for <CodeInline>appName</CodeInline>, <CodeInline>appDescription</CodeInline>, and <CodeInline>domainName</CodeInline>. These values will be used as default SEO tags. The helper <CodeInline>/libs/seo.js</CodeInline> adds all the important SEO tags (with your default values) to all pages thanks to the main <CodeInline>/app/layout.js</CodeInline> file.
                 </li>
                 <li className="list-item">
                   To add custom SEO tags to a page without rewriting all the tags, do this:
@@ -906,7 +997,7 @@ export default function sitemap() {
               <div className="divider"></div>
               <h2 id="make-a-blog-in-minutes" className={styles.h2}>Make a Blog in minutes</h2>
               <p className="text-base-content font-medium">
-                In the <CodeInline>/app/blog/_assets</CodeInline> folder, you have a <CodeInline>content.js</CodeInline> file that contains all your blog posts, authors, categories and style. Simply add your content there and ShipFast will generate a blog for you. See the <Link className="link link-primary" href="/js/guides/blog">blog section</Link> for more details.
+                In the <CodeInline>/app/blog/_assets</CodeInline> folder, you have a <CodeInline>content.js</CodeInline> file that contains all your blog posts, authors, categories and style. Simply add your content there and ShipFast will generate a blog for you. See the <Link className="link link-primary" href="/js/components/blog">blog section</Link> for more details.
               </p>
             </div>
           </>
@@ -921,8 +1012,32 @@ export default function sitemap() {
         content: (
           <>
             <div className="space-y-4 leading-relaxed">
-              <h2 id="nextauth-mongodb" className={styles.h2}>Next Auth &amp; Mongo</h2>
-              <h3 id="nextauth-mongodb-setup" className={styles.h3}>Setup</h3>
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#mongodb">MongoDB</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#mongodb-setup">Setup</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#mongoose">Mongoose (Optional)</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#supabase">Supabase</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#supabase-setup">Setup</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <h2 id="mongodb" className={styles.h2}>MongoDB</h2>
+              <h3 id="mongodb-setup" className={styles.h3}>Setup</h3>
               <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
                 <li className="list-item">
                   Create a new project and deploy a cluster on <Link className="link link-primary" href="https://cloud.mongodb.com/" target="_blank">MongoDB Atlas</Link>
@@ -1008,8 +1123,22 @@ alter table public.leads enable row level security;`}</CodeBlock>
                 <div className="space-y-4">
                   <p>Mailgun silently removed their &quot;pay-as-you-go&quot; flex tier from their pricing page, but it&apos;s still there.</p>
                   <p>Start a free trial for the $35 tier, then cancel it. You&apos;ll be downgraded to the &quot;pay-as-you-go&quot; free tier. If you send &lt;1000 emails/mo you&apos;ll pay $1/mo.</p>
+                  <p>Prefer to use Resend? Here&apos;s a <Link className="link link-primary" href="https://billnalen.beehiiv.com/p/replacing-mailgun-with-resend?ref=shipfast_guide">tutorial</Link> made by <Link className="link link-primary" href="https://x.com/nalenb">Bill Nalen</Link>.</p>
                 </div>
               </Callout>
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#setup">Setup</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#avoid-spam-folder-checklist">Avoid Spam Folder Checklist</Link>
+                  </li>
+                </ul>
+              </div>
+              <h2 id="setup" className={styles.h2}>Setup</h2>
+              <h2 id="avoid-spam-folder-checklist" className={styles.h2}>Avoid Spam Folder Checklist</h2>
             </div>
           </>
         )

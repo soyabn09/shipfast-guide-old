@@ -8,6 +8,7 @@ import Image from "next/image";
 export const styles = {
   h2: "font-bold text-3xl mb-6 text-base-content",
   h3: "text-2xl font-bold mb-4 text-base-content",
+  toc: "text-xl font-medium mb-4 text-base-content",
   p: "text-base-content font-medium",
   ul: "list-inside list-decimal space-y-6 leading-relaxed mb-4",
   li: "list-item"
@@ -29,55 +30,73 @@ export const tsdocs = [
     content: (
       <>
         <div className="space-y-2 leading-relaxed">
-          <div className="mb-12">
-            <h2 id="prerequisites" className={styles.h2}>Prerequisites</h2>
-            <p className="text-base-content my-8">
-              To use ShipFast you will first need to have the following installed:
-            </p>
-            <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+          <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+            <h3 className={styles.toc}>Table of Contents:</h3>
+            <ul className="space-y-2 leading-relaxed">
               <li className="list-item">
-                Node.js 18.17+
+                <Link href="#prerequisites">Prerequisites</Link>
               </li>
-              <Callout type="info">
-                <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <Link className="link link-primary" href="https://nodejs.org/en/download/" target="_blank">Node.js website</Link>.</p>
-              </Callout>
               <li className="list-item">
-                Git
+                <Link href="#installation">Installation</Link>
               </li>
-              <Callout type="info">
-                <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <Link className="link link-primary" href="https://git-scm.com/downloads" target="_blank">Git website</Link>.</p>
-              </Callout>
-              <li className="list-item">
-                Stripe CLI
-              </li>
-              <Callout type="info">
-                <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <Link className="link link-primary" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</Link>.</p>
-              </Callout>
+              <ul className="space-y-2 leading-relaxed ml-6">
+                <li className="list-item">
+                  <Link href="#nextauth-mongo">NextAuth &amp; Mongo</Link>
+                </li>
+                <li className="list-item">
+                  <Link href="#supabase">Supabase</Link>
+                </li>
+              </ul>
             </ul>
           </div>
+          <h2 id="prerequisites" className={styles.h2}>Prerequisites</h2>
+          <p className="text-base-content my-8">
+            To use ShipFast you will first need to have the following installed:
+          </p>
+          <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+            <li className="list-item">
+              Node.js 18.17+
+            </li>
+            <Callout type="info">
+              <p>To run ShipFast you will need to have Node.js and NPM installed on your machine. You can download it from the <Link className="link link-primary" href="https://nodejs.org/en/download/" target="_blank">Node.js website</Link>.</p>
+            </Callout>
+            <li className="list-item">
+              Git
+            </li>
+            <Callout type="info">
+              <p>Git is a version control system and you will need it to get the code from the repository. You can download it from the <Link className="link link-primary" href="https://git-scm.com/downloads" target="_blank">Git website</Link>.</p>
+            </Callout>
+            <li className="list-item">
+              Stripe CLI
+            </li>
+            <Callout type="info">
+              <p>Stripe CLI is a command-line tool that will allow you to test the webhook process. You can download it from the <Link className="link link-primary" href="https://stripe.com/docs/stripe-cli" target="_blank">Stripe CLI documentation</Link>.</p>
+            </Callout>
+          </ul>
+        </div>
+        <div>
+          <h2 id="installation" className={styles.h2}>Installation</h2>
           <div>
-            <h2 id="installation" className={styles.h2}>Installation</h2>
-            <div>
-              <h3 className={styles.h3}>TS with Next Auth & Mongo</h3>
-              <div className="space-y-6">
-                <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast-ts.git [YOUR_APP_NAME]
+            <h3 className={styles.h3}>TS with Next Auth & Mongo</h3>
+            <div className="space-y-6">
+              <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast-ts.git [YOUR_APP_NAME]
 cd [YOUR_APP_NAME]
 npm install
 git remote remove origin
 npm run dev`}</CodeBlock>
-                <p className="text-base-content font-medium">
-                  Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
-                </p>
-                <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
-                <p className="text-base-content font-medium">
-                  Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
-                </p>
-                <Image className="rounded-lg my-8" src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
-                <p className="text-base-content font-semibold">config.ts file</p>
-                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
-                <p className="text-base-content font-semibold">.env file</p>
-                <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
-                <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
+              <p className="text-base-content font-medium">
+                Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
+              </p>
+              <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
+              <p className="text-base-content font-medium">
+                Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
+              </p>
+              <Image className="rounded-lg my-8" src="/mongo-project-structure.png" alt="Next Auth & Mongo Project Structure" width={1000} height={500} />
+              <p className="text-base-content font-semibold">config.ts file</p>
+              <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
+              <p className="text-base-content font-semibold">.env file</p>
+              <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
+              <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=uhf3874y7fh387u87653947u4rh9394hf
 GOOGLE_ID=
 GOOGLE_SECRET=
@@ -87,34 +106,34 @@ MONGODB_URI=
 STRIPE_PUBLIC_KEY=
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
-              </div>
             </div>
-            <div className="divider"></div>
-            <div>
-              <h3 className={styles.h3}>TS with Supabase</h3>
-              <div className="space-y-6">
-                <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast-ts.git [YOUR_APP_NAME]
+          </div>
+          <div className="divider"></div>
+          <div>
+            <h3 className={styles.h3}>TS with Supabase</h3>
+            <div className="space-y-6">
+              <CodeBlock lang="shell" title="Terminal">{`git clone https://github.com/Marc-Lou-Org/ship-fast-ts.git [YOUR_APP_NAME]
 cd [YOUR_APP_NAME]
 git checkout supabase
 npm install
 git remote remove origin
 npm run dev`}</CodeBlock>
-                <p className="text-base-content font-medium">
-                  Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
-                </p>
-                <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
-                <p className="text-base-content font-medium">
-                  Go to the Supabase dashboard, create a new project and paste your 2 Supabase environment variables <CodeInline>NEXT_PUBLIC_SUPABASE_URL</CodeInline> & <CodeInline>NEXT_PUBLIC_SUPABASE_ANON_KEY</CodeInline> in <CodeInline>.env.local</CodeInline>.
-                </p>
-                <p className="text-base-content font-medium">
-                  Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
-                </p>
-                <Image className="rounded-lg my-8" src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
-                <p className="text-base-content font-semibold">config.ts file</p>
-                <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
-                <p className="text-base-content font-semibold">.env file</p>
-                <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
-                <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=
+              <p className="text-base-content font-medium">
+                Rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>
+              </p>
+              <CodeBlock lang="shell" title="Terminal">{`mv .env.example .env.local`}</CodeBlock>
+              <p className="text-base-content font-medium">
+                Go to the Supabase dashboard, create a new project and paste your 2 Supabase environment variables <CodeInline>NEXT_PUBLIC_SUPABASE_URL</CodeInline> & <CodeInline>NEXT_PUBLIC_SUPABASE_ANON_KEY</CodeInline> in <CodeInline>.env.local</CodeInline>.
+              </p>
+              <p className="text-base-content font-medium">
+                Open <CodeInline>http://localhost:3000</CodeInline> to see your site.
+              </p>
+              <Image className="rounded-lg my-8" src="/supabase-project-structure.png" alt="Supabase Project Structure" width={1000} height={500} />
+              <p className="text-base-content font-semibold">config.ts file</p>
+              <p className="text-base-content font-medium">It is where you configure your app. Each key is documented to know how and why it&apos;s used. Have a thorough look at it: it is the backbone of the app.</p>
+              <p className="text-base-content font-semibold">.env file</p>
+              <p className="text-base-content font-medium">Rename the <CodeInline>.env.example</CodeInline> file to <CodeInline>.env.local</CodeInline>. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else. The file content should look like this:</p>
+              <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=
 MAILGUN_API_KEY=
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
@@ -122,7 +141,6 @@ SUPABASE_SERVICE_ROLE_KEY=
 STRIPE_PUBLIC_KEY=
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
-              </div>
             </div>
           </div>
         </div>
@@ -272,6 +290,25 @@ export default function Home() {
         content: (
           <>
             <div className="space-y-4 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#static-page">Static Page</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#private-page">Private Page</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#nextauth-mongo">NextAuth &amp; Mongo</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#supabase">Supabase</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
               <h2 id="static-page" className={styles.h2}>Static Page</h2>
               <p className="text-base-content font-medium">
                 ShipFast comes with many components to help you build SEO-optimized pages (like a landing page) in no time.
@@ -399,7 +436,216 @@ export default async function Dashboard() {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "user auth", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#google-oauth">Google Oauth</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#google-nextauth-mongo">NextAuth &amp; Mongo</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#google-supabase">Supabase</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#magic-links">Magic Links</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#magic-links-nextauth-mongo">NextAuth &amp; Mongo</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#magic-links-supabase">Supabase</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <h2 id="google-oauth" className={styles.h2}>Google Oauth</h2>
+              <h3 id="google-nextauth-mongo" className={styles.h3}>NextAuth &amp; Mongo</h3>
+              <p className="text-base-content font-medium">
+                ShipFast uses <Link className="link link-primary" href="https://next-auth.js.org/">NextAuth</Link> by default to authenticate users. You can configure it in the <CodeInline>/libs/next-auth.ts</CodeInline> file.
+              </p>
+              <div className="space-y-4">
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                  <li className="list-item">
+                    If you haven&apos;t done it yet, add this to your <CodeInline>.env.local</CodeInline>:
+                  </li>
+                  <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
+                  <Callout type="warning"><CodeInline>NEXTAUTH_SECRET</CodeInline> is a random string that you&apos;ll need to generate. You can use <Link className="link" href="https://generate-secret.now.sh/">this tool</Link> to generate one.</Callout>
+                  <li className="list-item">
+                    Create a new project on <Link className="link link-primary" href="https://console.cloud.google.com/">Google Cloud</Link>.
+                  </li>
+                  <li className="list-item">
+                    Go to APIs & Services then Credentials
+                  </li>
+                  <li className="list-item">
+                    Click [Configure Consent Screen]
+                  </li>
+                  <li className="list-item">
+                    Fill info. Use the ChatGPT prompts in <CodeInline>/app/tos/page.tsx</CodeInline>& <CodeInline>/app/privacy-policy/page.tsx</CodeInline>to generate yours automatically.
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Add <CodeInline>userinfo.email</CodeInline> & <CodeInline>userinfo.profile</CodeInline> to scope
+                    </li>
+                    <li className="list-item">
+                      Add yourself as a test user
+                    </li>
+                    <li className="list-item">
+                      Submit
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    Go to Credentials and click [+ Create Credentials] then [Oauth Client ID]
+                  </li>
+                  <li className="list-item">
+                    Choose [Web Application].
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Add <CodeInline>http://localhost:3000</CodeInline> & <CodeInline>https://your-site.com</CodeInline> to Authorized typescript origins
+                    </li>
+                    <li className="list-item">
+                      Add <CodeInline>http://localhost:3000/api/auth/callback/google</CodeInline> & <CodeInline>https://your-site.com/api/auth/callback/google</CodeInline> to Authorized redirect URIs (if you&apos;re using a subdomain like www, make sure to add it too).
+                    </li>
+                    <li className="list-item">
+                      Click [Create]
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    Copy paste the Client ID in <CodeInline>GOOGLE_ID</CodeInline> and Client Secret in <CodeInline>GOOGLE_SECRET</CodeInline> to <CodeInline>.env.local</CodeInline>.
+                  </li>
+                  <li className="list-item">
+                    Go to [Oauth Consent Screen] and click [Publish App] then submit for verification.
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Click [Prepare for verification] and fill the missing information.
+                    </li>
+                    <li className="list-item">
+                      Google will email you and you will have to reply to start the process. You&apos;ll need to have your domain verified with <Link className="link link-primary" href="https://search.google.com/search-console">Google Search Console</Link>. You can go ahead and do that now.
+                    </li>
+                    <li className="list-item">
+                      You can already login with Google on localhost. On production, it will work too but show a warning until you&apos;re verified (takes a few days).
+                    </li>
+                  </ul>
+                </ul>
+                <Callout type="info">
+                  <p>The mongoDB adapter saves new users in the database when they successfully log in with Google. You have to <Link className="link link-primary" href="/ts/guides/database">configure the database</Link> first.</p>
+                </Callout>
+              </div>
+              <h3 id="google-supabase" className={styles.h3}>Supabase</h3>
+              <div className="space-y-4">
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                  <li className="list-item">
+                    Create a new project on <Link className="link link-primary" href="https://console.cloud.google.com/">Google Cloud</Link>.
+                  </li>
+                  <li className="list-item">
+                    Go to APIs & Services then Credentials
+                  </li>
+                  <li className="list-item">
+                    Click [Configure Consent Screen]
+                  </li>
+                  <li className="list-item">
+                    Fill info. Use the ChatGPT prompts in <CodeInline>/app/tos/page.tsx</CodeInline>& <CodeInline>/app/privacy-policy/page.tsx</CodeInline>to generate yours automatically.
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Add <CodeInline>userinfo.email</CodeInline> & <CodeInline>userinfo.profile</CodeInline> to scope
+                    </li>
+                    <li className="list-item">
+                      Add yourself as a test user
+                    </li>
+                    <li className="list-item">
+                      Submit
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    Go to Credentials and click [+ Create Credentials] then [Oauth Client ID]
+                  </li>
+                  <li className="list-item">
+                    Choose [Web Application].
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Add <CodeInline>http://localhost:3000</CodeInline> & <CodeInline>https://your-project.supabase.co</CodeInline> to Authorized typescript origins
+                    </li>
+                    <li className="list-item">
+                      Add <CodeInline>https://your-project.supabase.co/auth/v1/callback</CodeInline> to Authorized redirect URIs (if you&apos;re using a subdomain like www, make sure to add it too).
+                    </li>
+                    <li className="list-item">
+                      Click [Create]
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    Copy paste the Client ID in <CodeInline>GOOGLE_ID</CodeInline> and Client Secret in <CodeInline>GOOGLE_SECRET</CodeInline> to your Supabase dashboard (Authentication &gt; Providers &gt; Google).
+                  </li>
+                  <li className="list-item">
+                    In Supabase, go to [Authentication] then [URL Configuration] and add <CodeInline>http://localhost:3000</CodeInline> to [Site URL]. Then add <CodeInline>http://localhost:3000/*</CodeInline> to [Redirect URLs].
+                  </li>
+                  <li className="list-item">
+                    Go to [Oauth Consent Screen] and click [Publish App] then submit for verification.
+                  </li>
+                  <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                    <li className="list-item">
+                      Click [Prepare for verification] and fill the missing information.
+                    </li>
+                    <li className="list-item">
+                      Google will email you and you will have to reply to start the process. You&apos;ll need to have your domain verified with <Link className="link link-primary" href="https://search.google.com/search-console">Google Search Console</Link>. You can go ahead and do that now.
+                    </li>
+                    <li className="list-item">
+                      You can already login with Google on localhost. On production, it will work too but show a warning until you&apos;re verified (takes a few days).
+                    </li>
+                  </ul>
+                </ul>
+                <Callout type="info">
+                  <p>Going to production? In Supabase dashboard, go to [Authentication] then [URL Configuration] and add <CodeInline>https://your-domain.com</CodeInline> to [Site URL]. Then add <CodeInline>https://your-domain.com/*</CodeInline> to [Redirect URLs].</p>
+                </Callout>
+              </div>
+              <div className="divider"></div>
+              <h2 id="magic-links" className={styles.h2}>Magic Links</h2>
+              <h3 id="magic-links-nextauth-mongo" className={styles.h3}>NextAuth &amp; Mongo</h3>
+              <p className="text-base-content font-medium">
+                ShipFast uses <Link className="link link-primary" href="https://next-auth.js.org/">NextAuth</Link> by default to authenticate users. You can configure it in the <CodeInline>/libs/next-auth.ts</CodeInline> file.
+              </p>
+              <div className="space-y-4">
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                  <li className="list-item">
+                    If you haven&apos;t done it yet, add this to your <CodeInline>.env.local</CodeInline>:
+                  </li>
+                  <CodeBlock lang="plaintext" title=".env.local">{`NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
+                  <Callout type="warning"><CodeInline>NEXTAUTH_SECRET</CodeInline> is a random string that you&apos;ll need to generate. You can use <Link className="link" href="https://generate-secret.now.sh/">this tool</Link> to generate one.</Callout>
+                  <li className="list-item">
+                    If you haven&apos;t set up sending/receiving emails, <Link className="link link-primary" href="/ts/guides/emails">do it first</Link>.
+                  </li>
+                  <li className="list-item">
+                    In <CodeInline>config.ts</CodeInline> file, add an <CodeInline>from</CodeInline> field to <CodeInline>mailgun.fromNoReply</CodeInline> (usually noreply@mail.yourdomain.com).
+                  </li>
+                </ul>
+                <Callout type="info">
+                  <p>The mongoDB adapter saves new users in the database when they click the login link they receive by email. You have to <Link className="link link-primary" href="/ts/guides/database">configure the database</Link> first.</p>
+                </Callout>
+              </div>
+              <h3 id="magic-links-supabase" className={styles.h3}>Supabase</h3>
+              <p className="text-base-content font-medium">
+                Supabase handles Magic Links automatically for you.
+              </p>
+              <div className="divider"></div>
+              <p className="text-base-content font-medium">
+                Once you&apos;ve setup either Magic Links or Google Oauth, you can login users with the <Link className="link link-primary" href="/ts/components/button-sign-in">Button Sign In</Link> component.
+              </p>
+              <Callout type="info">
+                <p>The <CodeInline>callbackUrl</CodeInline> variable in the <CodeInline>config.ts</CodeInline> file is used across the app to redirect the user at the right place after a successful sign-up/login. It&apos;s usually a private page like <CodeInline>/dashboard</CodeInline>.</p>
+              </Callout>
+            </div>
+          </>
         )
       },
       {
@@ -409,7 +655,217 @@ export default async function Dashboard() {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "api call", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#protected-api-calls">Protected API Calls</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#nextauth-mongo">NextAuth &amp; Mongo</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#supabase">Supabase</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <p className="text-base-content font-medium">
+                Any file named <CodeInline>route.js</CodeInline> in the <CodeInline>/app/api</CodeInline> folder is an API endpoint. Use the helper <CodeInline>/libs/api.js</CodeInline> (axios instance with interceptors) to simplify API calls:
+              </p>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Automatically display error messages
+                </li>
+                <li className="list-item">
+                  Redirect to login page upon error 401
+                </li>
+                <li className="list-item">
+                  Add <CodeInline>/api</CodeInline> as a base URL: /api/user/posts → /user/posts
+                </li>
+              </ul>
+              <h2 id="protected-api-calls" className={styles.h2}>Protected API Calls</h2>
+              <h3 id="nextauth-mongo" className={styles.h3}>NextAuth &amp; Mongo</h3>
+              <div className="space-y-4">
+                <p className="text-base-content font-medium">
+                  NextAuth automatically handles the authentication with cookies. Just make a normal API call on the front-end like this:
+                </p>
+                <CodeBlock lang="typescript" title="/components/UserProfile.tsx">{`"use client";
+
+import { useState } from "react";
+import apiClient from "@/libs/api";
+
+const UserProfile = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const saveUser = async () => {
+    setIsLoading(true);
+
+    try {
+      const { data } = await apiClient.post("/user", {
+        email: "new@gmail.com",
+      });
+
+      console.log(data);
+    } catch (e) {
+      console.error(e?.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <button className="btn btn-primary" onClick={() => saveUser()}>
+      {isLoading && (
+        <span className="loading loading-spinner loading-sm"></span>
+      )}
+      Save
+    </button>
+  );
+};
+
+export default UserProfile;`}</CodeBlock>
+                <p className="text-base-content font-medium">
+                  In the backend, we get the session and we can use it to retrieve the user from the database. You have to <Link className="link link-primary" href="/ts/guides/database">configure the database</Link> first.
+                </p>
+                <p className="text-base-content font-medium">
+                  The API file should look like this:
+                </p>
+                <CodeBlock lang="typescript" title="/app/api/user/route.ts">{`import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/libs/next-auth";
+import connectMongo from "@/libs/mongoose";
+import User from "@/models/User";
+
+export async function POST(req) {
+  const session = await getServerSession(authOptions);
+
+  if (session) {
+    await connectMongo();
+
+    const { id } = session.user;
+
+    const body = await req.json();
+
+    if (!body.email) {
+      return NextResponse.json({ error: "Email is required" }, { status: 400 });
+    }
+
+    try {
+      const user = await User.findById(id);
+
+      if (!user) {
+        return NextResponse.json({ error: "User not found" }, { status: 404 });
+      }
+
+      user.email = body.email;
+      await user.save();
+
+      return NextResponse.json({ data: user }, { status: 200 });
+    } catch (e) {
+      console.error(e);
+      return NextResponse.json(
+        { error: "Something went wrong" },
+        { status: 500 }
+      );
+    }
+  } else {
+    // Not Signed in
+    NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  }
+}`}</CodeBlock>
+              </div>
+              <div className="divider"></div>
+              <h3 id="supabase" className={styles.h3}>Supabase</h3>
+              <div className="space-y-4">
+                <p className="text-base-content font-medium">
+                  Supabase automatically handles the authentication with cookies. Just make a normal API call on the front-end like this:
+                </p>
+                <CodeBlock lang="typescript" title="/components/UserProfile.tsx">{`"use client";
+
+import { useState } from "react";
+import apiClient from "@/libs/api";
+
+const UserProfile = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const saveUser = async () => {
+    setIsLoading(true);
+
+    try {
+      const { data } = await apiClient.post("/user", {
+        email: "new@gmail.com",
+      });
+
+      console.log(data);
+    } catch (e) {
+      console.error(e?.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <button className="btn btn-primary" onClick={() => saveUser()}>
+      {isLoading && (
+        <span className="loading loading-spinner loading-sm"></span>
+      )}
+      Save
+    </button>
+  );
+};
+
+export default UserProfile;`}</CodeBlock>
+                <p className="text-base-content font-medium">
+                  In the backend, we get the session and we can use it to retrieve the user from the database. You have to <Link className="link link-primary" href="/ts/guides/database">configure the database</Link> first.
+                </p>
+                <p className="text-base-content font-medium">
+                  The API file should look like this:
+                </p>
+                <CodeBlock lang="typescript" title="/app/api/user/route.ts">{`import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(req) {
+  const supabase = createRouteHandlerClient({ cookies });
+  const { data } = await supabase.auth.getSession();
+  const { session } = data;
+
+  if (session) {
+    const body = await req.json();
+
+    if (!body.email) {
+      return NextResponse.json({ error: "Email is required" }, { status: 400 });
+    }
+
+    try {
+      // This call will fail if you haven't created a table named "users" in your database
+      const { data } = await supabase
+        .from("users")
+        .insert({ email: body.email })
+        .select();
+
+      return NextResponse.json({ data }, { status: 200 });
+    } catch (e) {
+      console.error(e);
+      return NextResponse.json(
+        { error: "Something went wrong" },
+        { status: 500 }
+      );
+    }
+  } else {
+    // Not Signed in
+    NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  }
+}`}</CodeBlock>
+              </div>
+            </div>
+          </>
         )
       },
       {
@@ -419,7 +875,19 @@ export default async function Dashboard() {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "privacy policy with gpt", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Privacy policy & terms of service are mandatory when you set a Stripe account or apply for Google Oauth consent screen.
+              </p>
+              <p className="text-base-content font-medium">
+                ShipFast boilerplate includes ChatGPT prompts to help you generate these boring documents in minutes.
+              </p>
+              <p className="text-base-content font-medium">
+                Go the the <CodeInline>/app/tos/page.tsx</CodeInline> & <CodeInline>/app/privacy-policy/page.tsx</CodeInline> files in the repo to get the prompts. Add your business details, prompt ChatGPT, and you&apos;re up & running!
+              </p>
+            </div>
+          </>
         )
       },
       {
@@ -429,7 +897,113 @@ export default async function Dashboard() {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "seo", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#setup">Setup</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#make-a-blog-in-minutes">Make a Blog in minutes</Link>
+                  </li>
+                </ul>
+              </div>
+              <h2 id="setup" className={styles.h2}>Setup</h2>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Open <CodeInline>config.ts</CodeInline> file and add values for <CodeInline>appName</CodeInline>, <CodeInline>appDescription</CodeInline>, and <CodeInline>domainName</CodeInline>. These values will be used as default SEO tags. The helper <CodeInline>/libs/seo.tsx</CodeInline> adds all the important SEO tags (with your default values) to all pages thanks to the main <CodeInline>/app/layout.tsx</CodeInline> file.
+                </li>
+                <li className="list-item">
+                  To add custom SEO tags to a page without rewriting all the tags, do this:
+                </li>
+                <CodeBlock lang="typescript" title="/app/tos/page.tsx">{`
+import { getSEOTags } from "@/libs/seo";
+...
+
+export const metadata = getSEOTags({
+  title: "Terms and Conditions | ShipFast",
+  canonicalUrlRelative: "/tos",
+});
+
+export default async function TermsAndConditions() {
+...`}</CodeBlock>
+                <Callout type="info">
+                  <p>Marc Lou recommends setting <CodeInline>title</CodeInline> & <CodeInline>andcanonicalUrlRelative</CodeInline>for each pages.</p>
+                </Callout>
+                <li className="list-item">
+                  When relevant, add Structured Data to a page using the <CodeInline>renderSchemaTags()</CodeInline> function in <CodeInline>/libs/seo.js</CodeInline>. It helps Google understand better your website and can get you a rich snippet. Open the component for more documentation. Here&apos;s an example:
+                </li>
+                <CodeBlock lang="typescript" title="/app/page.tsx">{`import { renderSchemaTags } from "@/libs/seo";
+
+export default function Page() {
+  return (
+    <>
+      {renderSchemaTags()}
+
+      <main className="flex min-h-screen flex-col items-center justify-center text-center gap-12 p-8">
+        <h1 className="text-3xl font-extrabold">Ship Fast</h1>
+        ...
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+                <li className="list-item">
+                  There are 2 way to get a <CodeInline>sitemap.xml</CodeInline> & <CodeInline>robotx.txt</CodeInline> file.
+                </li>
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                  <li className="list-item">
+                    Add your root URL to siteUrl (i.e. https://yourdomain.com) in the <CodeInline>next-sitemap.config.js</CodeInline> file, in the root folder. It will generate a <CodeInline>sitemap.xml</CodeInline> & <CodeInline>robotx.txt</CodeInline> file for all your pages (at build time).
+                  </li>
+                  <li className="list-item">
+                    Create a <CodeInline>robots.js</CodeInline> & <CodeInline>sitemap.js</CodeInline> file in the root folder and it will generate when people visit <CodeInline>/robots.txt</CodeInline> & <CodeInline>/sitemap.xml</CodeInline>.
+                  </li>
+                </ul>
+              </ul>
+              <CodeBlock lang="typescript" title="/app/robots.ts">{`import { MetadataRoute } from 'next'
+    export default function robots(): MetadataRoute.Robots {
+    return {
+        rules: {
+            userAgent: '*',
+            allow: '/',
+        },
+        sitemap: 'https://example.com/sitemap.xml',
+    }
+}`}</CodeBlock>
+              <CodeBlock lang="typescript" title="/app/sitemap.ts">{`import { MetadataRoute } from 'next'
+import { articles } from "./blog/_assets/content";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+
+    const routes = ["", "/blog"].map((route) => ({
+        url: \`https://example.com\${route}\`,
+        lastModified: new Date().toISOString(),
+        changeFrequency: "daily",
+        priority: 1,
+    }));
+
+    const blog = articles.map((article) => ({
+        url: \`https://example.com/blog/\${article.slug}\`,
+        lastModified: new Date().toISOString(),
+        changeFrequency: "daily",
+        priority: 0.5,
+    }));
+
+    return [...routes, ...blog];
+}`}</CodeBlock>
+
+
+              <Callout type="info">
+                <p>Claim your domain ownership on <Link className="link link-primary" href="https://search.google.com/search-console" target="_blank">Google Search Console</Link> to help indexing.</p>
+              </Callout>
+              <div className="divider"></div>
+              <h2 id="make-a-blog-in-minutes" className={styles.h2}>Make a Blog in minutes</h2>
+              <p className="text-base-content font-medium">
+                In the <CodeInline>/app/blog/_assets</CodeInline> folder, you have a <CodeInline>content.tsx</CodeInline> file that contains all your blog posts, authors, categories and style. Simply add your content there and ShipFast will generate a blog for you. See the <Link className="link link-primary" href="/ts/components/blog">blog section</Link> for more details.
+              </p>
+            </div>
+          </>
         )
       },
       {
@@ -439,7 +1013,104 @@ export default async function Dashboard() {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "database", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#mongodb">MongoDB</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#mongodb-setup">Setup</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#mongoose">Mongoose (Optional)</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#supabase">Supabase</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#supabase-setup">Setup</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <h2 id="mongodb" className={styles.h2}>MongoDB</h2>
+              <h3 id="mongodb-setup" className={styles.h3}>Setup</h3>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new project and deploy a cluster on <Link className="link link-primary" href="https://cloud.mongodb.com/" target="_blank">MongoDB Atlas</Link>
+                </li>
+                <Callout type="info">
+                  <p>Run a local database for your dev setup so you can work offline and it&apos;s faster. You can read more <Link className="link link-primary" href="https://www.mongodb.com/docs/compass/current/">here</Link>.</p>
+                </Callout>
+                <li className="list-item">
+                  In your project on MongoDB Altas, click [Network Access] then [+ Add IP Address]. Enter <CodeInline>0.0.0.0/0</CodeInline> in [Access List Entry]. This allows connections from your computer and your production deployment(s) (Vercel for instance).
+                </li>
+                <li className="list-item">
+                  If you haven&apos;t done it yet, rename <CodeInline>.env.example</CodeInline> to <CodeInline>.env.local</CodeInline>. Then add your connection string to <CodeInline>MONGODB_URI</CodeInline> in <CodeInline>.env.local</CodeInline>.
+                </li>
+              </ul>
+              <h3 id="mongoose" className={styles.h3}>Mongoose (Optional)</h3>
+              <p className="text-base-content font-medium">
+                Mongoose makes it easier to deal with MongoDB and has some cool features.
+              </p>
+              <p className="text-base-content font-medium">
+                Models are defined in the folder <CodeInline>/models</CodeInline>. Add any new models there.
+              </p>
+              <p className="text-base-content font-medium">
+                The plugin toJSON is added to all models to remove the <CodeInline>_id</CodeInline> and <CodeInline>__v</CodeInline> (easier on front-end). Also if you add <CodeInline>private: true</CodeInline> to any field it will be removed from the response. I.e. make email private so it&apos;s not sent to the front-end.
+              </p>
+              <div className="divider"></div>
+              <h2 id="supabase" className={styles.h2}>Supabase</h2>
+              <h3 id="supabase-setup" className={styles.h3}>Setup</h3>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  In Supabase SQL Editor, run this query to add a <CodeInline>profiles</CodeInline> table (an extension of the authenticated user to store data like Stripe <CodeInline>customer_id</CodeInline>, subscription access, etc...):
+                </li>
+                <CodeBlock lang="sql" title="Supabase SQL Editor">{`create table public.profiles (
+  id uuid not null references auth.users on delete cascade,
+  customer_id text,
+  price_id text,
+  has_access boolean,
+  email text,
+
+  primary key (id)
+);
+
+alter table public.profiles enable row level security;`}</CodeBlock>
+                <li className="list-item">
+                  Go to the new <CodeInline>profiles</CodeInline> table and add 2 RLS policies:
+                </li>
+                <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4 ml-6">
+                  <li className="list-item">
+                    Enable read access for authenticated users only
+                  </li>
+                  <li className="list-item">
+                    Enable insert access for authenticated users only
+                  </li>
+                </ul>
+                <Image className="rounded-lg my-8" src="/supabase-rls1.png" alt="Supabase RLS - Enable read access for authenticated users only" width={1000} height={500} />
+                <Image className="rounded-lg my-8" src="/supabase-rls2.png" alt="Supabase RLS - Enable insert access for authenticated users only" width={1000} height={500} />
+                <li className="list-item">
+                  (Optional) If you want to collect leads with <Link className="link link-primary" href="/ts/guides/button-lead">ButtonLead</Link>, create a new table called <CodeInline>leads</CodeInline> and add a RLS policy with insert access for anyone:
+                </li>
+                <CodeBlock lang="sql" title="Supabase SQL Editor">{`create table public.leads (
+  id uuid default gen_random_uuid(),
+  email text,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+
+  primary key (id)
+);
+
+alter table public.leads enable row level security;`}</CodeBlock>
+              </ul>
+            </div>
+          </>
         )
       },
       {
@@ -449,7 +1120,30 @@ export default async function Dashboard() {
         edited: "2024-05-06",
         keywords: ["shipfast guide", "guides", "emails", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <Callout type="warning">
+                <div className="space-y-4">
+                  <p>Mailgun silently removed their &quot;pay-as-you-go&quot; flex tier from their pricing page, but it&apos;s still there.</p>
+                  <p>Start a free trial for the $35 tier, then cancel it. You&apos;ll be downgraded to the &quot;pay-as-you-go&quot; free tier. If you send &lt;1000 emails/mo you&apos;ll pay $1/mo.</p>
+                  <p>Prefer to use Resend? Here&apos;s a <Link className="link link-primary" href="https://billnalen.beehiiv.com/p/replacing-mailgun-with-resend?ref=shipfast_guide">tutorial</Link> made by <Link className="link link-primary" href="https://x.com/nalenb">Bill Nalen</Link>.</p>
+                </div>
+              </Callout>
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#setup">Setup</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#avoid-spam-folder-checklist">Avoid Spam Folder Checklist</Link>
+                  </li>
+                </ul>
+              </div>
+              <h2 id="setup" className={styles.h2}>Setup</h2>
+              <h2 id="avoid-spam-folder-checklist" className={styles.h2}>Avoid Spam Folder Checklist</h2>
+            </div>
+          </>
         )
       },
       {
