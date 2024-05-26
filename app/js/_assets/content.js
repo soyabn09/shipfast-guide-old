@@ -4,6 +4,7 @@ import Callout from "@/components/Callout";
 import Link from "next/link";
 import CodeInline from "@/components/CodeInline";
 import Image from "next/image";
+import Icons from "@/components/Icons";
 
 export const styles = {
   h2: "font-bold text-3xl mb-6 text-base-content",
@@ -16,7 +17,6 @@ export const styles = {
 
 export const external = [
   { href: "https://shipfa.st/?via=shipfast-guide&ref=shipfast_guide", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
-  { href: "https://shipfast.guide?msopen=/member/sign_in", text: "Member Login", icon: "UserRoundCog" },
   { href: "https://soyabnandhla.beehiiv.com/subscribe?ref=shipfast_guide", text: "Newsletter", icon: "Newspaper", target: "_blank" },
 ];
 
@@ -30,7 +30,7 @@ export const jsdocs = [
     keywords: ["shipfast guide", "get started", "javascript"],
     content: (
       <>
-        <div className="space-y-2 leading-relaxed">
+        <div className="space-y-8 leading-relaxed">
           <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
             <h3 className={styles.toc}>Table of Contents:</h3>
             <ul className="space-y-2 leading-relaxed">
@@ -191,7 +191,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     keywords: ["shipfast guide", "guides", "javascript"],
     content: (
       <>
-        <div className="space-y-2 leading-relaxed">
+        <div className="space-y-8 leading-relaxed">
           <p className="text-base-content font-medium">
             This is a collection of guides to help you with certain parts of ShipFast. If you&apos;re looking for a tutorial, check out the <Link className="link link-primary" href="/js/tutorials">Tutorials</Link> page.
           </p>
@@ -207,7 +207,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
         keywords: ["shipfast guide", "guides", "shipin5minutes", "javascript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <p className="text-base-content font-medium">
                 Now that you have setup ShipFast, you can follow this simple tutorial to create a landing page and add forms to collect emails for a waitlist.
               </p>
@@ -290,7 +290,7 @@ export default function Home() {
         keywords: ["shipfast guide", "guides", "page types", "javascript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -438,7 +438,7 @@ export default async function Dashboard() {
         keywords: ["shipfast guide", "guides", "user auth", "javascript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -657,7 +657,7 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
         keywords: ["shipfast guide", "guides", "api call", "javascript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -899,7 +899,7 @@ export async function POST(req) {
         keywords: ["shipfast guide", "guides", "seo", "javascript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -1012,7 +1012,7 @@ export default function sitemap() {
         keywords: ["shipfast guide", "guides", "database", "javascript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -1119,7 +1119,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         keywords: ["shipfast guide", "guides", "emails", "javascript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <Callout type="warning">
                 <div className="space-y-4">
                   <p>Mailgun silently removed their &quot;pay-as-you-go&quot; flex tier from their pricing page, but it&apos;s still there.</p>
@@ -1134,22 +1134,174 @@ alter table public.leads enable row level security;`}</CodeBlock>
                     <Link href="#setup">Setup</Link>
                   </li>
                   <li className="list-item">
+                    <Link href="#sending-emails">Sending Emails</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#receiving-emails">Receiving Emails</Link>
+                  </li>
+                  <li className="list-item">
                     <Link href="#avoid-spam-folder-checklist">Avoid Spam Folder Checklist</Link>
                   </li>
                 </ul>
               </div>
               <h2 id="setup" className={styles.h2}>Setup</h2>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new account on <Link className="link link-primary" href="https://www.mailgun.com/">Mailgun</Link>
+                </li>
+                <li className="list-item">
+                  In [Sending] click [Domains] then [Add New Domain]. It&apos;s recommended to add a subdomain like <CodeInline>mail.yourdomain.com</CodeInline>
+                </li>
+                <Callout type="info">
+                  <div className="space-y-4">
+                    <p>If you pick the EU region, add the URL below to the Mailgun client setup in <CodeInline>/libs/mailgun.js</CodeInline> right under <CodeInline>username: &quot;api&quot;:</CodeInline> like this:</p>
+                    <CodeBlock lang="javascript" title="/libs/mailgun.js" >{`url: "https://api.eu.mailgun.net/"`}</CodeBlock>
+                  </div>
+                </Callout>
+                <li className="list-item">
+                  Do all the DNS verification steps. If you use a subdomain, make sure it&apos;s reflected in your DNS records.
+                </li>
+                <li className="list-item">
+                  Add extra DMARC for better deliverability: <CodeInline>TXT</CodeInline> | <CodeInline>_dmarc.mail.yourdomain.com</CodeInline> | <CodeInline>v=DMARC1; p=none</CodeInline>
+                </li>
+                <li className="list-item">
+                  Go to [Domain Settings] then [SMTP Credentials] then [Reset Password], choose [Automatic] and then [Create Password]
+                </li>
+                <li className="list-item">
+                  Click [Copy] at the bottom right of the modal. In <CodeInline>.env.local</CodeInline>, set <CodeInline>EMAIL_SERVER</CodeInline> without the brackets to:
+                </li>
+                <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=smtp://postmaster@[mail.yourdomain.com]:[copied_password]@smtp.mailgun.org:587`}</CodeBlock>
+                <p>
+                  or if you picked EU region then set <CodeInline>EMAIL_SERVER</CodeInline> without the brackets to:
+                </p>
+                <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=smtp://postmaster@[mail.yourdomain.com]:[copied_password]@smtp.eu.mailgun.org:587`}</CodeBlock>
+                <li className="list-item">
+                  In [Sending API Keys] click [Create sending key] and add it to <CodeInline>.env.local</CodeInline> as <CodeInline>MAILGUN_API_KEY</CodeInline>
+                </li>
+                <li className="list-item">
+                  (skip if do not need to receive emails)
+                </li>
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                  <li className="list-item">
+                    In [Receiving] click [Create Route].
+                  </li>
+                  <li className="list-item">
+                    Select [Match Recipient] and add the email you want to send from. (i.e. name@mail.yourdomain.com). Make sure to match the email you set up at <CodeInline>mailgun.supportEmail</CodeInline> in the <CodeInline>config.js</CodeInline> file.
+                  </li>
+                  <li className="list-item">
+                    Forward to <CodeInline>https://[your-domain].com/api/webhook/mailgun</CodeInline>.
+                  </li>
+                  <li className="list-item">
+                    Click [Create Route].
+                  </li>
+                  <li className="list-item">
+                    Then add your receiving email (I use my Gmail for instance) in <CodeInline>mailgun.forwardREpliesTo</CodeInline> in the <CodeInline>config.js</CodeInline> file.
+                  </li>
+                </ul>
+              </ul>
+              <Callout type="info">
+                <p>Check your records are valid on <Link className="link" href="https://mxtoolbox.com/SuperTool.aspx">MxToolbox</Link> (enter your subdomain if you used one)</p>
+              </Callout>
+              <h2 id="sending-emails" className={styles.h2}>Sending Emails</h2>
+              <p className="text-base-content font-medium">
+                There are 2 ways to send emails:
+              </p>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  SMTP - Emails sent for magic login links will be sent using SMTP, for instance.
+                </li>
+                <li className="list-item">
+                  Mailgun API - To send any other emails, use the <CodeInline>sendEmail()</CodeInline> function in <CodeInline>/libs/mailgun.js</CodeInline>.
+                </li>
+              </ul>
+              <h2 id="receiving-emails" className={styles.h2}>Receiving Emails</h2>
+              <p className="text-base-content font-medium">
+                Mailgun doesn&apos;t forward emails automatically, nor store them.
+              </p>
+              <p className="text-base-content font-medium">
+                So we created a route that match emails sent to our support email (<CodeInline>mailgun.supportEmail</CodeInline> in <CodeInline>config.js</CodeInline>) and forward them to our API (your-domain.com/api/webhook/mailgun) which forwards them to our <CodeInline>forwardRepliesTo</CodeInline> email in <CodeInline>config.js</CodeInline> file.
+              </p>
+              <p className="text-base-content font-medium">
+                It automatically adds the sender in reply-to so you can reply directly from your inbox.
+              </p>
+              <div className="divider"></div>
               <h2 id="avoid-spam-folder-checklist" className={styles.h2}>Avoid Spam Folder Checklist</h2>
+              <ul className="space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Send for a subdomain (mail.example.com)</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Add a SPF Record (in subdomain)</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Add a DKIM Record (in subdomain)</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Add a DMARC Record (in subdomain)</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Add an unsubscribe link at the bottom</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Personalise email with recipient name</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="X" width="24" className="text-red-500" />
+                    <p>Avoid spam trigger words like free or earn money</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="X" width="24" className="text-red-500" />
+                    <p>Avoid uncommon fonts, weird layout or extreme punctuation</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="X" width="24" className="text-red-500" />
+                    <p>Avoid links to non-reputable websites</p>
+                  </div>
+                </li>
+              </ul>
             </div>
           </>
         )
       },
       {
-        slug: "payments",
-        title: "Payments",
-        href: "/js/guides/payments",
+        slug: "stripe-payments",
+        title: "Stripe Payments",
+        href: "/js/guides/stripe-payments",
         edited: "2024-05-06",
-        keywords: ["shipfast guide", "guides", "payments", "javascript"],
+        keywords: ["shipfast guide", "guides", "stripe payments", "javascript"],
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "lemonsqueezy-payments",
+        title: "Lemon Squeezy Payments",
+        href: "/js/guides/lemonsqueezy-payments",
+        edited: "2024-05-06",
+        keywords: ["shipfast guide", "guides", "lemonsqueezy payments", "javascript"],
         content: (
           <></>
         )
