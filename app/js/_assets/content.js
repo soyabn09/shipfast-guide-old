@@ -1457,7 +1457,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
           <>
             <div className="space-y-4 leading-relaxed">
               <Callout type="info">
-                <p>Purchase the <Link className="link" href="https://shipfast.guide?msopen=/member/plans/wsuv6idwri">Templates</Link> plan to get access to <Link className="link" href="https://shipfast.guide/?msopen=/content/shipfast-guide-js-zip">ShipFast Guide - JS</Link>.</p>
+                <p>Purchase the <Link className="link" href="https://shipfast.guide?msopen=/content/shipfast-guide-js-zip">ShipFast Guide - JS</Link> template.</p>
               </Callout>
             </div>
           </>

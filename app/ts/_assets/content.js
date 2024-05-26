@@ -1457,7 +1457,13 @@ alter table public.leads enable row level security;`}</CodeBlock>
         edited: "2024-05-06",
         keywords: ["shipfast guide", "components", "docs", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-4 leading-relaxed">
+              <Callout type="info">
+                <p>Purchase the <Link className="link" href="https://shipfast.guide?msopen=/content/shipfast-guide-ts-zip">ShipFast Guide - TS</Link> template.</p>
+              </Callout>
+            </div>
+          </>
         ),
       },
       {
