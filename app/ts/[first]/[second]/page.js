@@ -1,4 +1,4 @@
-import { tsdocs } from "@/app/ts/_assets/content"
+import { tsdocs } from "../../_assets/content"
 import { getSEOTags } from "@/libs/seo";
 import { notFound } from "next/navigation";
 

@@ -17,7 +17,7 @@ export const styles = {
 export const external = [
   { href: "https://shipfa.st/?via=shipfast-guide&ref=shipfast_guide", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
   { href: "https://shipfast.guide?msopen=/member/sign_in", text: "Member Login", icon: "UserRoundCog" },
-  { href: "https://soyabnandhla.beehiiv.com/subscribe?ref=shipfast_guide", text: "Newsletter", icon: "Newsletter", target: "_blank" },
+  { href: "https://soyabnandhla.beehiiv.com/subscribe?ref=shipfast_guide", text: "Newsletter", icon: "Newspaper", target: "_blank" },
 ];
 
 export const tsdocs = [

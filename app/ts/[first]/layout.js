@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import Sidebar from "@/app/ts/_assets/components/Sidebar";
+import Sidebar from "../_assets/components/Sidebar";
+import Search from "../_assets/components/Search";
 
 export default async function DocsLayout({ children }) {
 
@@ -8,6 +9,7 @@ export default async function DocsLayout({ children }) {
             <div>
                 <Suspense>
                     <Sidebar />
+                    <Search />
                 </Suspense>
                 {children}
             </div>

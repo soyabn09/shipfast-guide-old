@@ -1,4 +1,4 @@
-import { jsdocs } from "@/app/js/_assets/content"
+import { jsdocs } from "../../_assets/content"
 import { getSEOTags } from "@/libs/seo";
 import { notFound } from "next/navigation";
 
