@@ -1499,7 +1499,7 @@ export default async function Dashboard() {
           <>
             <div className="space-y-8 leading-relaxed">
               <Callout type="info">
-                <p>Credit goes to <Link className="link" href="https://twitter.com/iwahabshaikh">Wahab Shaikh</Link> for <Link className="link link-primary" href="https://wahabshaikh.notion.site/Payments-with-Lemon-Squeezy-in-ShipFast-96fbf8e9e621469eba26058e8ddd151b">this guide</Link>.</p>
+                <p>Credit goes to <Link className="link link-primary" href="https://twitter.com/iwahabshaikh">Wahab Shaikh</Link> for <Link className="link link-primary" href="https://wahabshaikh.notion.site/Payments-with-Lemon-Squeezy-in-ShipFast-96fbf8e9e621469eba26058e8ddd151b">this guide</Link>.</p>
               </Callout>
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
@@ -2233,6 +2233,9 @@ export async function POST(req) {
 `}</CodeBlock>
               </ul>
               <h2 id="supabase-setup" className={styles.h2}>Supabase Setup</h2>
+              <p className="text-base-content font-medium">
+                Coming Soon
+              </p>
             </div>
           </>
         )
@@ -2244,7 +2247,24 @@ export async function POST(req) {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "customer support", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                ShipFast uses Crisp for the support button if it has been setup else it defaults to using the support email in <CodeInline>/config.js</CodeInline>.
+              </p>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a <Link className="link link-primary" href="https://crisp.chat/en/">Crisp account</Link>
+                </li>
+                <li className="list-item">
+                  Create a new website and copy the website ID. You can find it in the Integrations menu, in the HTML option. It’s called <CodeInline>CRISP_WEBSITE_ID</CodeInline>.
+                </li>
+                <li className="list-item">
+                  Paste your Crisp website ID in <CodeInline>crisp.id</CodeInline> in the <CodeInline>/config.js</CodeInline> file.
+                </li>
+              </ul>
+            </div>
+          </>
         )
       },
       {
@@ -2254,7 +2274,22 @@ export async function POST(req) {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "error handling", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                JavaScript errors are handled gracefully in the <CodeInline>/app/error.js</CodeInline> high-level component. Error 404 (not found) is handled gracefully in the <CodeInline>/app/not-found.js</CodeInline> high-level component.
+              </p>
+              <p className="text-base-content font-medium">
+                When an error occurs, a beautiful page is shown and users can reach out to support through the <CodeInline>{`<ButtonSupport />`}</CodeInline> component.
+              </p>
+              <p className="text-base-content font-medium">
+                By default, it will open the Crisp customer chat (if <CodeInline>crisp.id</CodeInline> is present in <CodeInline>/config.js</CodeInline>). Here&apos;s the <Link className="link link-primary" href="https://shipfast.guide/js/guides/customer-support">tutorial to set up Crisp</Link>.
+              </p>
+              <p className="text-base-content font-medium">
+                If <CodeInline>crisp.id</CodeInline> is not setup in the <CodeInline>/config.js</CodeInline> file, it will open the user&apos;s mail client (<CodeInline>mailto:</CodeInline>) and let the them send an email to your support email (<CodeInline>mailgun.supportEmail</CodeInline> in <CodeInline>/config.js</CodeInline>)
+              </p>
+            </div>
+          </>
         )
       },
       {
@@ -2264,7 +2299,41 @@ export async function POST(req) {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "analytics", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#plausible">Plausible</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#simple-analytics">Simple Analytics</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#fathom-analytics">Fathom Analytics</Link>
+                  </li>
+                </ul>
+              </div>
+              <h2 id="plausible" className={styles.h2}>Plausible</h2>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new site on <Link className="link link-primary" href="https://plausible.io/">Plausible</Link>
+                </li>
+                <li className="list-item">
+                  Plausible script is already added in the main <CodeInline>/app/layout.js</CodeInline> file.
+                </li>
+                <CodeBlock lang="javascript" title="/app/layout.js">{`<head>
+  <PlausibleProvider domain={config.domainName} />
+</head>`}</CodeBlock>
+                <li className="list-item">
+                  You have to set <CodeInline>domainName</CodeInline> in the <CodeInline>/config.js</CodeInline> file.
+                </li>
+              </ul>
+              <h2 id="simple-analytics" className={styles.h2}>Simple Analytics</h2>
+              <h2 id="fathom-analytics" className={styles.h2}>Fathom Analytics</h2>
+            </div>
+          </>
         )
       }
     ]
