@@ -2330,8 +2330,79 @@ export async function POST(req) {
                   You have to set <CodeInline>domainName</CodeInline> in the <CodeInline>/config.js</CodeInline> file.
                 </li>
               </ul>
+              <p className="text-base-content font-medium">
+                Props: <Link className="link link-primary" href="https://www.npmjs.com/package/next-plausible#plausibleprovider-props">https://www.npmjs.com/package/next-plausible#plausibleprovider-props</Link>
+              </p>
               <h2 id="simple-analytics" className={styles.h2}>Simple Analytics</h2>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new site on <Link className="link link-primary" href="https://www.simpleanalytics.com/?referral=soyab">Simple Analytics</Link> (You can get 1 month free if you accept it)
+                </li>
+                <li className="list-item">
+                  Remove the Plausible script and add this after the <CodeInline>&lt;body&gt;</CodeInline> tag in the <CodeInline>/app/layout.js</CodeInline> file.
+                </li>
+                <CodeBlock lang="javascript" title="/app/layout.js">{`<Script src="https://scripts.simpleanalyticscdn.com/latest.js" />`}</CodeBlock>
+              </ul>
+              <p className="text-base-content font-medium">
+                Docs: <Link className="link link-primary" href="https://docs.simpleanalytics.com/">https://docs.simpleanalytics.com/</Link>
+              </p>
               <h2 id="fathom-analytics" className={styles.h2}>Fathom Analytics</h2>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new site on <Link className="link link-primary" href="https://usefathom.com/ref/DKBOJB">Fathom Analytics</Link> (Get $10 when you sign up with this link)
+                </li>
+                <li className="list-item">
+                  Install fathom-client
+                </li>
+                <CodeBlock lang="shell" title="Terminal">{`npm i fathom-client`}</CodeBlock>
+                <li className="list-item">
+                  Create a Fathom component <CodeInline>/components/Fathom.js</CodeInline>
+                </li>
+                <CodeBlock lang="javascript" title="/components/Fathom.js">{`"use client";
+
+import { load, trackPageview } from "fathom-client";
+import { useEffect, Suspense } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+
+function TrackPageView() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Load the Fathom script on mount
+  useEffect(() => {
+    load("MY_FATHOM_ID", {
+      auto: false,
+    });
+  }, []);
+
+  // Record a pageview when route changes
+  useEffect(() => {
+    if (!pathname) return;
+
+    trackPageview({
+      url: pathname + searchParams.toString(),
+      referrer: document.referrer,
+    });
+  }, [pathname, searchParams]);
+
+  return null;
+}
+
+export default function Fathom() {
+  return (
+    <Suspense fallback={null}>
+      <TrackPageView />
+    </Suspense>
+  );
+}`}</CodeBlock>
+                <li className="list-item">
+                  Then use the component in the main <CodeInline>/app/layout.js</CodeInline> file replacing the Plausible script:
+                </li>
+                <CodeBlock lang="javascript" title="/app/layout.js">{`<Fathom />`}</CodeBlock>
+              </ul>
+              <p className="text-base-content font-medium">
+                Docs: <Link className="link link-primary" href="https://usefathom.com/docs">https://usefathom.com/docs</Link>
+              </p>
             </div>
           </>
         )
@@ -2346,7 +2417,11 @@ export async function POST(req) {
     edited: "2024-05-27",
     keywords: ["shipfast guide", "components", "javascript"],
     content: (
-      <></>
+      <>
+        <div className="space-y-8 leading-relaxed">
+          <p className="text-base-content font-medium">Components are the building blocks of your website. They help you create a consistent and user-friendly experience for your visitors.</p>
+        </div>
+      </>
     ),
     sub: [
       {
@@ -2356,7 +2431,38 @@ export async function POST(req) {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "header", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">A responsive header with your logo (left), links (center) and a CTA (right). Links and CTA are hidden on mobile and accessible with a burger menu. Add your own logo in the <CodeInline>/app</CodeInline> folder. Make sure to match the file name in the <CodeInline>{`<Header />`}</CodeInline> component (currently <CodeInline>icon.png</CodeInline>).</p>
+              <Image className="rounded-lg my-8" src="/header-component-desktop.png" alt="Header Component Desktop" width={1000} height={500} />
+              <Image className="rounded-lg my-8" src="/header-component-mobile-closed.png" alt="Header Component Mobile Closed" width={1000} height={500} />
+              <Image className="rounded-lg my-8" src="/header-component-mobile-open.png" alt="Header Component Mobile Open" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import { Suspense } from "react";
+import Header from "@/components/Header";
+
+export default function Home() {
+  return (
+    <>
+      <Suspense>
+        <Header />
+      </Suspense>
+      <main>
+        ...
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Unless you&apos;re Nike or Apple, visitors have no idea who you are. Keep your brand name small.
+                </li>
+                <li className="list-item">
+                  Try to always have a Pricing link in your header. No matter what you sell, people will look for it.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2366,7 +2472,44 @@ export async function POST(req) {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "hero", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">A beautiful hero section with a title, a supporting headline, image, social proof and CTA.</p>
+              <Image className="rounded-lg my-8" src="/hero-component.png" alt="Hero Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import Hero from "@/components/Hero";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Hero />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  {`Your <h1> should answer this question in less than 10 words: "Why should a random visitor stay on your site for more than 10 seconds?". Write about the pain it's relieving, the problem it's solving, or the pleasure it's giving.`}
+                </li>
+                <li className="list-item">
+                  The supporting headline explain how you deliver what your promise in the title.
+                </li>
+                <li className="list-item">
+                  Your CTA should start with a verb (i.e. Get, Discover, Learn, etc.)
+                </li>
+                <li className="list-item">
+                  Social proof = trust = more conversions. Offer the product to a few people for free in exchange for a genuine testimonial.
+                </li>
+                <li className="list-item">
+                  The image is a like YouTube thumbnail. It should be super easy to understand what your product does just by looking at it.
+                </li>
+                <li className="list-item">
+                  The <CodeInline>{`<Problem />`}</CodeInline> section should follow this Hero section.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2376,7 +2519,43 @@ export async function POST(req) {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "problem", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Your startup fixes a problem for customers. But what happens if they don&apos;t buy your product?
+              </p>
+              <p className="text-base-content font-medium">
+                This section explains the consequences of not taking care of the problem your startup promises to fix.
+              </p>
+              <p className="text-base-content font-medium">
+                It goes under your Hero section, and above your Features section. A crucial, yet overlooked, component for a landing page that sells.
+              </p>
+              <Image className="rounded-lg my-8" src="/problem-component.png" alt="Problem Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import Problem from "@/components/Problem";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Problem />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Your <CodeInline>{`<Hero />`}</CodeInline> section should make a promise to the customer: &quot;Our product helps you solve problem XYZ&quot;.
+                </li>
+                <li className="list-item">
+                  This Problem section explains what happens to the customer if the problem isn&apos;t solved.
+                </li>
+                <li className="list-item">
+                  The copy should NEVER mention your product. Instead, it should dig the emotional outcome of not fixing a problem.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2386,7 +2565,34 @@ export async function POST(req) {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "withwithout", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                This section explains how your product is better than competitors.
+              </p>
+              <p className="text-base-content font-medium">
+                It is useful if you are in a competitive market and challenge the status quo. Make sure to mention the name of your competitors for customers to understand the context.
+              </p>
+              <Image className="rounded-lg my-8" src="/withwithout-component.png" alt="WithWithout Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import WithWithout from "@/components/WithWithout";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <WithWithout />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Match each line of the &apos;With&apos; column with the &apos;Without&apos; column.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {

@@ -32,7 +32,7 @@ export default async function Docs({ params }) {
             </svg>
             <span>{current.title}</span>
           </h1>
-          <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+          <div className={`flex flex-col space-y-12 text-base-content/80 ${current.keywords.includes("components") ? "max-w-3xl" : "max-w-xl"}`}>
             {current.content}
           </div>
         </div>

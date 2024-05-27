@@ -26,7 +26,7 @@ export default async function Docs({ params }) {
           <h1 className="flex items-center gap-2 font-bold text-3xl lg:text-5xl tracking-tight text-base-content flex-wrap">
             <span>{current.title}</span>
           </h1>
-          <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+          <div className={`flex flex-col space-y-12 text-base-content/80 ${current.keywords.includes("components") ? "max-w-3xl" : "max-w-xl"}`}>
             {current.content}
           </div>
         </div>
