@@ -158,7 +158,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     content: (
       <>
         <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
-          <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://billnalen.beehiiv.com" target="_blank">
+          <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://billnalen.beehiiv.com?ref=shipfast_guide" target="_blank">
             <div className="relative z-20 px-16 py-16  space-y-6 text-center">
               <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
                 Bill Nalen&apos;s Newsletter
@@ -168,7 +168,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
             <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
             <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/bill-nalen-newsletter.png" alt="Bill Nalen's Newsletter" fill={true} />
           </Link>
-          <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.youtube.com/@marc-lou/streams" target="_blank">
+          <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.youtube.com/@marc-lou/streams?ref=shipfast_guide" target="_blank">
             <div className="relative z-20 px-16 py-16  space-y-6 text-center">
               <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
                 Marc Lou&apos;s Streams
@@ -434,7 +434,7 @@ export default async function Dashboard() {
         slug: "user-auth",
         title: "User Authentication",
         href: "/js/guides/user-auth",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "user auth", "javascript"],
         content: (
           <>
@@ -653,7 +653,7 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
         slug: "api-call",
         title: "API Call",
         href: "/js/guides/api-call",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "api call", "javascript"],
         content: (
           <>
@@ -873,7 +873,7 @@ export async function POST(req) {
         slug: "privacy-policy-gpt",
         title: "Privacy Policy with GPT",
         href: "/js/guides/privacy-policy-gpt",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "privacy policy with gpt", "javascript"],
         content: (
           <>
@@ -895,7 +895,7 @@ export async function POST(req) {
         slug: "seo",
         title: "SEO",
         href: "/js/guides/seo",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "seo", "javascript"],
         content: (
           <>
@@ -1008,7 +1008,7 @@ export default function sitemap() {
         slug: "database",
         title: "Database",
         href: "/js/guides/database",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "database", "javascript"],
         content: (
           <>
@@ -1115,7 +1115,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "emails",
         title: "Emails",
         href: "/js/guides/emails",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "emails", "javascript"],
         content: (
           <>
@@ -1288,29 +1288,789 @@ alter table public.leads enable row level security;`}</CodeBlock>
       },
       {
         slug: "stripe-payments",
-        title: "Stripe Payments",
+        title: "Stripe",
         href: "/js/guides/stripe-payments",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "stripe payments", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#setup">Setup</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#one-time-payments">One Time Payments</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#subscriptions">Subscriptions</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#create-checkout">Create Checkout</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#stripe-webhooks">Stripe Webhooks</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#production-checklist">Production Checklist</Link>
+                  </li>
+                </ul>
+              </div>
+              <h2 id="setup" className={styles.h2}>Setup</h2>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new account on <Link className="link link-primary" href="https://stripe.com/">Stripe</Link> and activate payments
+                </li>
+                <li className="list-item">
+                  In your Settings → Business → Public Details, add your website URL
+                </li>
+                <li className="list-item">
+                  In your Settings → Business → Branding, add your logo & colours
+                </li>
+                <li className="list-item">
+                  In your Settings → Business→ Customer Emails, turn on emails for successful payments & refunds
+                </li>
+                <li className="list-item">
+                  In your Settings → Billing → Customer Portal, activate link to customer portal (in case you need later)
+                </li>
+                <li className="list-item">
+                  In the search box, type &apos;rules&apos; and click [Radar &gt; Rules] , make sure the first 3DS rule is enabled. I also turn on the second one (recommended). Make sure to block payments if CVC fails.
+                </li>
+                <li className="list-item">
+                  Turn ON Test Mode
+                </li>
+              </ul>
+              <h2 id="one-time-payments" className={styles.h2}>One Time Payments</h2>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new product and copy the price ID <CodeInline>price_1ju5GD464564</CodeInline> in <CodeInline>config.stripe.plans[0].priceId</CodeInline> in to the <CodeInline>config.js</CodeInline> file.
+                </li>
+                <li className="list-item">
+                  In your Developers → API keys, copy your public & private keys and add them to the <CodeInline>STRIPE_SECRET_KEY</CodeInline> & <CodeInline>STRIPE_PUBLIC_KEY</CodeInline> in <CodeInline>.env.local</CodeInline> file.
+                </li>
+                <li className="list-item">
+                  To set up the webhook locally, follow the steps in Developers → Webhooks → Test in local environment. After login to Stripe CLI, use this command to forward webhook events to our API:
+                </li>
+              </ul>
+              <CodeBlock lang="shell" title="Terminal">{`stripe listen --forward-to localhost:3000/api/webhook/stripe`}</CodeBlock>
+              <p className="text-base-content font-medium">
+                Copy the signing secret and add it to <CodeInline>STRIPE_WEBHOOK_SECRET</CodeInline> in <CodeInline>.env.local</CodeInline> file.
+              </p>
+              <h2 id="subscriptions" className={styles.h2}>Subscriptions</h2>
+              <Callout type="info">
+                <p>The flow is the same for one-time payments.</p>
+              </Callout>
+              <p className="text-base-content font-medium">
+                Let&apos;s create a Stripe Checkout to set up a subscription and let our webhook handle the logic to provision access to the user.
+              </p>
+              <p className="text-base-content font-medium">
+                You need to have both <Link className="link link-primary" href="#setup">Stripe</Link> & <Link className="link link-primary" href="/js/guides/database">Database</Link> to complete this.
+              </p>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+
+                  In your <Link className="link link-primary" href="https://dashboard.stripe.com/">Stripe dashboard</Link>, Click [More +] → [Product Catalogue] → [+ Add Product]. Set a name and a monthly price (or anything according to your business model). Then click [Save Product].
+                </li>
+                <li className="list-item">
+                  In the [Pricing] section, copy the product price ID (starts with <CodeInline>price_</CodeInline>) and add it to the first plan in the <CodeInline>stripe.plans</CodeInline> array in the <CodeInline>config.js</CodeInline> file.
+                </li>
+                <li className="list-item">
+                  In <CodeInline>/app/dashboard/page.js</CodeInline>, paste this:
+                </li>
+                <CodeBlock lang="javascript" title="/app/dashboard/page.js">{`import ButtonAccount from "@/components/ButtonAccount";
+import ButtonCheckout from "@/components/ButtonCheckout";
+import config from "@/config";
+
+export const dynamic = "force-dynamic";
+
+export default async function Dashboard() {
+  return (
+    <main className="min-h-screen p-8 pb-24">
+      <section className="max-w-xl mx-auto space-y-8">
+        <ButtonAccount />
+
+        <h1 className="text-3xl md:text-4xl font-extrabold">
+          Subscribe to get access:
+        </h1>
+
+        <ButtonCheckout
+          mode="subscription"
+          priceId={config.stripe.plans[0].priceId}
+        />
+      </section>
+    </main>
+  );
+}`}</CodeBlock>
+                <li className="list-item">
+                  Open <CodeInline>http://localhost:3000/dashboard</CodeInline> in your browser, log-in and click the button to make a payment with the credit card number <CodeInline>4242 4242 4242 4242</CodeInline> expiry date set to a future date and a random CVV number.
+                </li>
+                <li className="list-item">
+                  Our webhook <CodeInline>/app/api/webhook/stripe/route.js</CodeInline> listens to Stripe events and will handle the logic to provision access (or not) to the user—See the Boolean <CodeInline>hasAccess</CodeInline> in the <CodeInline>User.js</CodeInline> schema (NextAuth) or <CodeInline>has_access</CodeInline> in your Supabase <CodeInline>profiles</CodeInline> table.
+                </li>
+                <Callout type="info">
+                  <p>You need to have a <Link className="link link-primary" href="https://dashboard.stripe.com/test/webhooks/create?endpoint_location=local">Stripe local endpoint</Link> running on your computer for this to work in dev mode.</p>
+                </Callout>
+                <li className="list-item">
+                  You can add your own logic in <CodeInline>/app/api/webhook/stripe/route.js</CodeInline> like sending abandoned cart emails, remove credits, etc.
+                </li>
+                <li className="list-item">
+                  Users can manage their account with:
+                </li>
+                <CodeBlock lang="javascript" title="/app/dashboard/page.js">{`<ButtonAccount /> // (cancel subscription, update credit card, etc.)`}</CodeBlock>
+              </ul>
+              <p className="text-base-content font-medium">
+                That&apos;s it. You can build your SaaS on top of this flow!
+              </p>
+              <h2 id="create-checkout" className={styles.h2}>Create Checkout</h2>
+              <p className="text-base-content font-medium">
+                From the front-end, use the<CodeInline>ButtonCheckout</CodeInline> component to automatically create a checkout session (one-time payment or subscription).
+              </p>
+              <h2 id="stripe-webhooks" className={styles.h2}>Stripe Webhooks</h2>
+              <p className="text-base-content font-medium">
+                Our API listens to Stripe selected webhooks events & update the user accordingly. It turns boolean <CodeInline>hasAccess</CodeInline> (or <CodeInline>has_access </CodeInline> in Supabase) to true/false based on whether the user should have access to a paid resource or not.
+              </p>
+              <p className="text-base-content font-medium">
+                You can add your own business logic to the <CodeInline>/app/api/webhook/stripe/route.js</CodeInline> API endpoint (add credits to a user, send email with a paid e-book etc.)
+              </p>
+              <h2 id="production-checklist" className={styles.h2}>Production Checklist</h2>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Turn OFF Test Mode in your Stripe Dashboard
+                </li>
+                <li className="list-item">
+                  In your Developers → API keys copy your public & private keys and add them to <CodeInline>STRIPE_SECRET_KEY</CodeInline> & <CodeInline>STRIPE_PUBLIC_KEY</CodeInline> in your production environment variables.
+                </li>
+                <li className="list-item">
+                  In your Developers → Webhook → Add Endpoint. Set your domain + /api/webhook/stripe (i.e <CodeInline>example.com/api/webhook/stripe</CodeInline>). Select  <CodeInline>checkout.session.completed</CodeInline> event (or more if needed). Copy the signing secret and add it to <CodeInline>STRIPE_WEBHOOK_SECRET</CodeInline> in your production environment variables.
+                </li>
+                <li className="list-item">
+                  Optional: In Settings → Business → Bank accounts and currencies, set a specific date of the month to receive your payouts (I use the 10th of each month)
+                </li>
+                <li className="list-item">
+                  Optional: In Settings → Business → Customer Emails, activate emails for successful payments & refunds
+                </li>
+              </ul>
+              <div className="divider"></div>
+              <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+                <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://byedispute.com/?via=shipfast_guide&ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      ByeDispute
+                    </p>
+                    <p className="text-gray-300 drop-shadow">Don&apos;t get banned from Stripe for 1 dispute.</p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/byedispute.png" alt="ByeDispute" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-green-500/50 hover:border-green-500 duration-100 cursor-pointer overflow-hidden" href="https://zenvoice.io/?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      ZenVoice
+                    </p>
+                    <p className="text-gray-300 drop-shadow">Save money by not giving Stripe 0.4% per invoice.</p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-green-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/zenvoice.png" alt="ZenVoice" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-red-500/50 hover:border-red-500 duration-100 cursor-pointer overflow-hidden" href="https://www.marvinbot.com/?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Marvin
+                    </p>
+                    <p className="text-gray-300 drop-shadow">Tired of filling in Stripe test cards?</p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-red-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/marvin.png" alt="Marvin" fill={true} />
+                </Link>
+              </div>
+            </div>
+          </>
         )
       },
       {
         slug: "lemonsqueezy-payments",
-        title: "Lemon Squeezy Payments",
+        title: "Lemon Squeezy",
         href: "/js/guides/lemonsqueezy-payments",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "lemonsqueezy payments", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <Callout type="info">
+                <p>Credit goes to <Link className="link" href="https://twitter.com/iwahabshaikh">Wahab Shaikh</Link> for <Link className="link link-primary" href="https://wahabshaikh.notion.site/Payments-with-Lemon-Squeezy-in-ShipFast-96fbf8e9e621469eba26058e8ddd151b">this guide</Link>.</p>
+              </Callout>
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#mongodb-setup">MongoDB Setup</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#supabase-setup">Supabase Setup</Link>
+                  </li>
+                </ul>
+              </div>
+              <h2 id="mongodb-setup" className={styles.h2}>MongoDB Setup</h2>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Install the package
+                </li>
+                <CodeBlock lang="shell" title="Terminal">{`npm install @lemonsqueezy/lemonsqueezy.js`}</CodeBlock>
+                <li className="list-item">
+                  Add the environment variables
+                </li>
+                <CodeBlock lang="plaintext" title=".env.local">{`LEMONSQUEEZY_API_KEY=
+LEMONSQUEEZY_STORE_ID=
+LEMONSQUEEZY_SIGNING_SECRET=`}</CodeBlock>
+                <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4 ml-6">
+                  <li className="list-item">
+                    Create a new API key from <Link className="link link-primary" href="https://app.lemonsqueezy.com/settings/api">Settings &gt; API</Link>
+                  </li>
+                  <li className="list-item">
+                    Find your store ID from <Link className="link link-primary" href="https://app.lemonsqueezy.com/settings/stores">Settings &gt; Stores</Link>
+                  </li>
+                  <Callout type="info">
+                    <p>Just copy the number, without the #</p>
+                  </Callout>
+                  <li className="list-item">
+                    Generate a random string for the signing secret
+                  </li>
+                </ul>
+                <li className="list-item">
+                  Create a new product from <Link className="link link-primary" href="https://app.lemonsqueezy.com/products">Settings &gt; Products</Link>. Make sure to add a variant, even if you plan to have a single price.
+                </li>
+                <callout type="info">
+                  You can get the <CodeInline>variantId</CodeInline> by selecting the variant and then copying the number from the URL. It follows the convention: <CodeInline>https://app.lemonsqueezy.com/product/[productId]/variants/[variantId]</CodeInline>.
+                </callout>
+                <li className="list-item">
+                  Update your config
+                </li>
+                <DiffBlock lang="javascript" title="/config.js" added={[2, 6, 9, 11, 28, 31, 33]} removed={[1, 5, 8, 10, 27, 30, 32]}>{`stripe: {
+lemonsqueezy: {
+    plans: [
+      {
+        priceId:
+        variantId:
+          process.env.NODE_ENV === "development"
+            ? "price_1Niyy5AxyNprDp7iZIqEyD2h"
+            ? "123456"
+            : "price_456",
+            : "456789",
+        name: "Starter",
+        description: "Perfect for small projects",
+        price: 79,
+        priceAnchor: 99,
+        features: [
+          {
+            name: "NextJS boilerplate",
+          },
+          { name: "User oauth" },
+          { name: "Database" },
+          { name: "Emails" },
+        ],
+      },
+      {
+        isFeatured: true,
+        priceId:
+        variantId:
+          process.env.NODE_ENV === "development"
+            ? "price_1Niyy5AxyNprDp7iZIqEyD2h"
+            ? "123456"
+            : "price_456",
+            : "456789",
+        name: "Advanced",
+        description: "You need more power",
+        price: 99,
+        priceAnchor: 149,
+        features: [
+          {
+            name: "NextJS boilerplate",
+          },
+          { name: "User oauth" },
+          { name: "Database" },
+          { name: "Emails" },
+          { name: "1 year of updates" },
+          { name: "24/7 support" },
+        ],
+      },
+    ],
+  },`}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/models/User.js</CodeInline> file
+                </li>
+                <DiffBlock lang="javascript" title="/models/User.js" added={[26]} removed={[20, 21, 22, 23, 25, 27, 28, 29, 30]}>{`import mongoose from "mongoose";
+import toJSON from "./plugins/toJSON";
+
+const userSchema = mongoose.Schema(
+  {
+    name: {
+      type: String,
+      trim: true,
+    },
+    email: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      private: true,
+    },
+    image: {
+      type: String,
+    },
+    customerId: {
+      type: String,
+      validate(value) {
+        return value.includes("cus_");
+      },
+    },
+    priceId:
+    variantId: {
+      type: String,
+      validate(value) {
+        return value.includes("price_");
+      },
+    },
+    hasAccess: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  {
+    timestamps: true,
+    toJSON: { virtuals: true },
+  }
+);
+
+userSchema.plugin(toJSON);
+
+export default mongoose.models.User || mongoose.model("User", userSchema);`}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/components/Pricing.js</CodeInline> file
+                </li>
+                <DiffBlock lang="javascript" title="/components/Pricing.js" added={[18, 19, 89]} removed={[16, 17, 88]} start={15}>{`<div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8">
+  {config.stripe.plans.map((plan) => (
+    <div key={plan.priceId} className="relative w-full max-w-lg">
+  {config.lemonsqueezy.plans.map((plan) => (
+    <div key={plan.variantId} className="relative w-full max-w-lg">
+      {plan.isFeatured && (
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+          <span
+            className={\`badge text-xs text-primary-content font-semibold border-0 bg-primary\`}
+          >
+                  POPULAR
+                </span>
+            </div>
+      )}
+
+            {plan.isFeatured && (
+              <div
+                className={\`absolute -inset-[1px] rounded-[9px] bg-primary z-10\`}
+              ></div>
+            )}
+
+            <div className="relative flex flex-col h-full gap-5 lg:gap-8 z-10 bg-base-100 p-8 rounded-lg">
+              <div className="flex justify-between items-center gap-4">
+                <div>
+                  <p className="text-lg lg:text-xl font-bold">{plan.name}</p>
+                  {plan.description && (
+                    <p className="text-base-content/80 mt-2">{plan.description}</p>
+                  )}
+                </div>
+              </div>
+              <div className="flex gap-2">
+                {plan.priceAnchor && (
+                  <div className="flex flex-col justify-end mb-[4px] text-lg ">
+                    <p className="relative">
+                      <span className="absolute bg-base-content h-[1.5px] inset-x-0 top-[53%]"></span>
+                      <span className="text-base-content/80">
+                        \${plan.priceAnchor}
+                      </span>
+                    </p>
+                  </div>
+                )}
+                <p className={\`text-5xl tracking-tight font-extrabold\`}>
+                  \${plan.price}
+                </p>
+                <div className="flex flex-col justify-end mb-[4px]">
+                  <p className="text-xs text-base-content/60 uppercase font-semibold">
+                    USD
+                  </p>
+                </div>
+              </div>
+              {plan.features && (
+                <ul className="space-y-2.5 leading-relaxed text-base flex-1">
+                  {plan.features.map((feature, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        className="w-[18px] h-[18px] opacity-80 shrink-0"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+
+                      <span>{feature.name} </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="space-y-2">
+                <ButtonCheckout priceId={plan.priceId} />
+                <ButtonCheckout variantId={plan.variantId} />
+
+                <p className="flex items-center justify-center gap-2 text-sm text-center text-base-content/80 font-medium relative">
+                  Pay once. Access forever.
+                </p>
+              </div>
+            </div>
+          </div>
+  ))}
+</div >; `}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/components/ButtonCheckout.js</CodeInline> file
+                </li>
+                <DiffBlock lang="javascript" title="/components/ButtonCheckout.js" added={[8, 22, 23, 24, 25, 26, 27, 28, 29]} removed={[7, 15, 16, 17, 18, 19, 20, 21]}>{`"use client";
+
+import { useState } from "react";
+import apiClient from "@/libs/api";
+import config from "@/config";
+
+const ButtonCheckout = ({ priceId, mode = "payment" }) => {
+const ButtonCheckout = ({ variantId }) => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handlePayment = async () => {
+    setIsLoading(true);
+
+    try {
+	  const res = await apiClient.post("/stripe/create-checkout", {
+        priceId,
+        mode,
+        successUrl: window.location.href,
+        cancelUrl: window.location.href,
+      });
+      window.location.href = res.url;
+      const { url } = await apiClient.post(
+        "/lemonsqueezy/create-checkout",
+        {
+          variantId,
+          redirectUrl: window.location.href,
+        }
+      );
+      window.location.href = url;
+    } catch (e) {
+      console.error(e);
+    }
+
+    setIsLoading(false);
+  };
+
+  return (
+    <button
+      className="btn btn-primary btn-block group"
+      onClick={() => handlePayment()}
+    >
+      {isLoading ? (
+        <span className="loading loading-spinner loading-xs"></span>
+      ) : (
+        <svg
+          className="w-5 h-5 fill-primary-content group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-200"
+          viewBox="0 0 375 509"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M249.685 14.125C249.685 11.5046 248.913 8.94218 247.465 6.75675C246.017 4.57133 243.957 2.85951 241.542 1.83453C239.126 0.809546 236.463 0.516683 233.882 0.992419C231.301 1.46815 228.917 2.69147 227.028 4.50999L179.466 50.1812C108.664 118.158 48.8369 196.677 2.11373 282.944C0.964078 284.975 0.367442 287.272 0.38324 289.605C0.399039 291.938 1.02672 294.226 2.20377 296.241C3.38082 298.257 5.06616 299.929 7.09195 301.092C9.11775 302.255 11.4133 302.867 13.75 302.869H129.042V494.875C129.039 497.466 129.791 500.001 131.205 502.173C132.62 504.345 134.637 506.059 137.01 507.106C139.383 508.153 142.01 508.489 144.571 508.072C147.131 507.655 149.516 506.503 151.432 504.757L172.698 485.394C247.19 417.643 310.406 338.487 359.975 250.894L373.136 227.658C374.292 225.626 374.894 223.327 374.882 220.99C374.87 218.653 374.243 216.361 373.065 214.341C371.887 212.322 370.199 210.646 368.17 209.482C366.141 208.318 363.841 207.706 361.5 207.707H249.685V14.125Z" />
+        </svg>
+      )}
+      Get {config?.appName}
+    </button>
+  );
+};
+
+export default ButtonCheckout;
+`}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/components/ButtonAccount.js</CodeInline> file
+                </li>
+                <DiffBlock lang="javascript" title="/components/ButtonAccount.js" added={[23]} removed={[20, 21, 22]}>{`/* eslint-disable @next/next/no-img-element */
+"use client";
+
+import { useState } from "react";
+import { Popover, Transition } from "@headlessui/react";
+import { useSession, signOut } from "next-auth/react";
+import apiClient from "@/libs/api";
+
+const ButtonAccount = () => {
+  const { data: session, status } = useSession();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSignOut = () => {
+    signOut({ callbackUrl: "/" });
+  };
+  const handleBilling = async () => {
+    setIsLoading(true);
+
+    try {
+      const { url } = await apiClient.post("/stripe/create-portal", {
+        returnUrl: window.location.href,
+      });
+      const { url } = await apiClient.post("/lemonsqueezy/create-portal");
+
+      window.location.href = url;
+    } catch (e) {
+      console.error(e);
+    }
+
+    setIsLoading(false);
+  };
+
+  // Don't show anything if not authenticated (we don't have any info about the user)
+  if (status === "unauthenticated") return null;
+
+  return (
+    <Popover className="relative z-10">
+      {({ open }) => (
+        <>
+          <Popover.Button className="btn">
+            {session?.user?.image ? (
+              <img
+                src={session?.user?.image}
+                alt={session?.user?.name || "Account"}
+                className="w-6 h-6 rounded-full shrink-0"
+                referrerPolicy="no-referrer"
+                width={24}
+                height={24}
+              />
+            ) : (
+              <span className="w-6 h-6 bg-base-300 flex justify-center items-center rounded-full shrink-0">
+                {session?.user?.name?.charAt(0) ||
+                  session?.user?.email?.charAt(0)}
+              </span>
+            )}
+
+            {session?.user?.name || "Account"}
+
+            {isLoading ? (
+              <span className="loading loading-spinner loading-xs"></span>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                className={\`w-5 h-5 duration-200 opacity-50 \${
+                    open ? "transform rotate-180 " : ""
+                  }\`}
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            )}
+          </Popover.Button>
+          <Transition
+            enter="transition duration-100 ease-out"
+            enterFrom="transform scale-95 opacity-0"
+            enterTo="transform scale-100 opacity-100"
+            leave="transition duration-75 ease-out"
+            leaveFrom="transform scale-100 opacity-100"
+            leaveTo="transform scale-95 opacity-0"
+          >
+            <Popover.Panel className="absolute left-0 z-10 mt-3 w-screen max-w-[16rem] transform">
+              <div className="overflow-hidden rounded-xl shadow-xl ring-1 ring-base-content ring-opacity-5 bg-base-100 p-1">
+                <div className="space-y-0.5 text-sm">
+                  <button
+                    className="flex items-center gap-2 hover:bg-base-300 duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
+                    onClick={handleBilling}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      className="w-5 h-5"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M2.5 4A1.5 1.5 0 001 5.5V6h18v-.5A1.5 1.5 0 0017.5 4h-15zM19 8.5H1v6A1.5 1.5 0 002.5 16h15a1.5 1.5 0 001.5-1.5v-6zM3 13.25a.75.75 0 01.75-.75h1.5a.75.75 0 010 1.5h-1.5a.75.75 0 01-.75-.75zm4.75-.75a.75.75 0 000 1.5h3.5a.75.75 0 000-1.5h-3.5z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    Billing
+                  </button>
+                  <button
+                    className="flex items-center gap-2 hover:bg-error/20 hover:text-error duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
+                    onClick={handleSignOut}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      className="w-5 h-5"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M3 4.25A2.25 2.25 0 015.25 2h5.5A2.25 2.25 0 0113 4.25v2a.75.75 0 01-1.5 0v-2a.75.75 0 00-.75-.75h-5.5a.75.75 0 00-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 00.75-.75v-2a.75.75 0 011.5 0v2A2.25 2.25 0 0110.75 18h-5.5A2.25 2.25 0 013 15.75V4.25z"
+                        clipRule="evenodd"
+                      />
+                      <path
+                        fillRule="evenodd"
+                        d="M6 10a.75.75 0 01.75-.75h9.546l-1.048-.943a.75.75 0 111.004-1.114l2.5 2.25a.75.75 0 010 1.114l-2.5 2.25a.75.75 0 11-1.004-1.114l1.048-.943H6.75A.75.75 0 016 10z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    Logout
+                  </button>
+                </div>
+              </div>
+            </Popover.Panel>
+          </Transition>
+        </>
+      )}
+    </Popover>
+  );
+};
+
+export default ButtonAccount;`}</DiffBlock>
+                <li className="list-item">
+                  Create a <CodeInline>/libs/lemonsqueezy.js</CodeInline> file
+                </li>
+                <CodeBlock lang="javascript" title="/libs/lemonsqueezy.js">{`import {
+  createCheckout,
+  getCustomer,
+  lemonSqueezySetup,
+} from "@lemonsqueezy/lemonsqueezy.js";
+
+// This is used to create a Lemon Squeezy Checkout for one-time payments. It's usually triggered with the <ButtonCheckout /> component. Webhooks are used to update the user's state in the database.
+export const createLemonSqueezyCheckout = async ({
+  user,
+  redirectUrl,
+  variantId,
+  discountCode,
+}) => {
+  try {
+    lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY });
+
+    const storeId = process.env.LEMONSQUEEZY_STORE_ID;
+
+    const newCheckout = {
+      productOptions: {
+        redirectUrl,
+      },
+      checkoutData: {
+        discountCode,
+        email: user?.email,
+        name: user?.name,
+        custom: {
+          userId: user?._id.toString(),
+        },
+      },
+    };
+
+    const { data, error } = await createCheckout(
+      storeId,
+      variantId,
+      newCheckout
+    );
+
+    if (error) {
+      throw error;
+    }
+
+    return data.data.attributes.url;
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+};
+
+// This is used to create Customer Portal sessions, so users can manage their subscriptions (payment methods, cancel, etc..)
+export const createCustomerPortal = async ({ customerId }) => {
+  try {
+    lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY });
+
+    const { data, error } = await getCustomer(customerId);
+
+    if (error) {
+      throw error;
+    }
+
+    return data.data.attributes.urls.customer_portal;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+};`}</CodeBlock>
+                <li className="list-none">
+                  Create an API route for creating a Checkout session
+                </li>
+                <CodeBlock lang="javascript" title="/app/api/lemonsqueezy/create-checkout/route.js">{`import { createLemonSqueezyCheckout } from "@/libs/lemonsqueezy";
+import connectMongo from "@/libs/mongoose";
+import { authOptions } from "@/libs/next-auth";
+import User from "@/models/User";
+import { getServerSession } from "next-auth/next";
+import { NextRequest, NextResponse } from "next/server";
+
+// This function is used to create a Stripe Checkout Session (one-time payment or subscription)
+// It's called by the <ButtonCheckout /> component
+// By default, it doesn't force users to be authenticated. But if they are, it will prefill the Checkout data with their email and/or credit card
+export async function POST(req) {
+  const body = await req.json();
+
+  if (!body.variantId) {
+    return NextResponse.json(
+      { error: "Variant ID is required" },
+      { status: 400 }
+    );
+  } else if (!body.redirectUrl) {
+    return NextResponse.json(
+      { error: "Redirect URL is required" },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const session = await getServerSession(authOptions);
+
+    await connectMongo();
+
+    const user = await User.findById(session?.user?.id);
+
+    const { variantId, redirectUrl } = body;
+
+    const checkoutURL = await createLemonSqueezyCheckout({
+      variantId,
+      redirectUrl,
+      // If user is logged in, this will automatically prefill Checkout data like email and/or credit card for faster checkout
+      user,
+      // If you send coupons from the frontend, you can pass it here
+      // discountCode: body.discountCode,
+    });
+
+    return NextResponse.json({ url: checkoutURL });
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json({ error: e?.message }, { status: 500 });
+  }
+}
+`}</CodeBlock>
+              </ul>
+              <h2 id="supabase-setup" className={styles.h2}>Supabase Setup</h2>
+            </div>
+          </>
         )
       },
       {
         slug: "customer-support",
         title: "Customer Support",
         href: "/js/guides/customer-support",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "customer support", "javascript"],
         content: (
           <></>
@@ -1320,7 +2080,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "error-handling",
         title: "Error Handling",
         href: "/js/guides/error-handling",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "error handling", "javascript"],
         content: (
           <></>
@@ -1330,7 +2090,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "analytics",
         title: "Analytics",
         href: "/js/guides/analytics",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "analytics", "javascript"],
         content: (
           <></>
@@ -1343,7 +2103,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
     title: "Components",
     href: "/js/components",
     icon: "Blocks",
-    edited: "2024-05-06",
+    edited: "2024-05-27",
     keywords: ["shipfast guide", "components", "javascript"],
     content: (
       <></>
@@ -1353,7 +2113,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "header",
         title: "Header",
         href: "/js/components/header",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "header", "javascript"],
         content: (
           <></>
@@ -1363,7 +2123,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "hero",
         title: "Hero",
         href: "/js/components/hero",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "hero", "javascript"],
         content: (
           <></>
@@ -1373,7 +2133,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "problem",
         title: "Problem",
         href: "/js/components/problem",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "problem", "javascript"],
         content: (
           <></>
@@ -1383,7 +2143,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "withwithout",
         title: "WithWithout",
         href: "/js/components/withwithout",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "withwithout", "javascript"],
         content: (
           <></>
@@ -1393,7 +2153,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "features-listicle",
         title: "Features Listicle",
         href: "/js/components/features-listicle",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features listicle", "javascript"],
         content: (
           <></>
@@ -1403,7 +2163,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "features-accordion",
         title: "Features Accordion",
         href: "/js/components/features-accordion",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features accordion", "javascript"],
         content: (
           <></>
@@ -1413,7 +2173,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "features-grid",
         title: "Features Grid",
         href: "/js/components/features-grid",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features grid", "javascript"],
         content: (
           <></>
@@ -1423,7 +2183,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "cta",
         title: "CTA",
         href: "/js/components/cta",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "cta", "javascript"],
         content: (
           <></>
@@ -1433,7 +2193,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "pricing",
         title: "Pricing",
         href: "/js/components/pricing",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "pricing", "javascript"],
         content: (
           <></>
@@ -1443,7 +2203,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "blog",
         title: "Blog",
         href: "/js/components/blog",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "blog", "javascript"],
         content: (
           <></>
@@ -1453,7 +2213,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "faq",
         title: "FAQ",
         href: "/js/components/faq",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "faq", "javascript"],
         content: (
           <></>
@@ -1463,7 +2223,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-small",
         title: "Testimonial Small",
         href: "/js/components/testimonial-small",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial small", "javascript"],
         content: (
           <></>
@@ -1473,7 +2233,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-single",
         title: "Testimonial Single",
         href: "/js/components/testimonial-single",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial single", "javascript"],
         content: (
           <></>
@@ -1483,7 +2243,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-triple",
         title: "Testimonial Triple",
         href: "/js/components/testimonial-triple",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial triple", "javascript"],
         content: (
           <></>
@@ -1493,7 +2253,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-grid",
         title: "Testimonial Grid",
         href: "/js/components/testimonial-grid",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial grid", "javascript"],
         content: (
           <></>
@@ -1503,7 +2263,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-avatar",
         title: "Testimonial Avatar",
         href: "/js/components/testimonial-avatar",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial avatar", "javascript"],
         content: (
           <></>
@@ -1513,7 +2273,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "footer",
         title: "Footer",
         href: "/js/components/footer",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "footer", "javascript"],
         content: (
           <></>
@@ -1523,7 +2283,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-lead",
         title: "Button Lead",
         href: "/js/components/button-lead",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button lead", "javascript"],
         content: (
           <></>
@@ -1533,7 +2293,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-checkout",
         title: "Button Checkout",
         href: "/js/components/button-checkout",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button checkout", "javascript"],
         content: (
           <></>
@@ -1543,7 +2303,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-sign-in",
         title: "Button Sign In",
         href: "/js/components/button-sign-in",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button sign in", "javascript"],
         content: (
           <></>
@@ -1553,7 +2313,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-account",
         title: "Button Account",
         href: "/js/components/button-account",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button account", "javascript"],
         content: (
           <></>
@@ -1563,7 +2323,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-gradient",
         title: "Button Gradient",
         href: "/js/components/button-gradient",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button gradient", "javascript"],
         content: (
           <></>
@@ -1573,7 +2333,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-popover",
         title: "Button Popover",
         href: "/js/components/button-popover",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button popover", "javascript"],
         content: (
           <></>
@@ -1583,7 +2343,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "better-icon",
         title: "Better Icon",
         href: "/js/components/better-icon",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "better icon", "javascript"],
         content: (
           <></>
@@ -1593,7 +2353,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "rating",
         title: "Rating",
         href: "/js/components/rating",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "rating", "javascript"],
         content: (
           <></>
@@ -1603,13 +2363,13 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "docs",
         title: "Docs",
         href: "/js/components/docs",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "docs", "javascript"],
         content: (
           <>
             <div className="space-y-4 leading-relaxed">
               <Callout type="info">
-                <p>Purchase the <Link className="link" href="https://shipfast.guide?msopen=/content/shipfast-guide-js-zip">ShipFast Guide - JS</Link> template.</p>
+                <p>Purchase the template<Link className="link" href="https://shipfast.guide/js/templates">here</Link>.</p>
               </Callout>
             </div>
           </>
@@ -1619,7 +2379,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "demo",
         title: "Demo",
         href: "/js/components/demo",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "demo", "javascript"],
         content: (
           <></>
@@ -1629,7 +2389,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "story-telling",
         title: "Story Telling",
         href: "/js/components/story-telling",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "story telling", "javascript"],
         content: (
           <></>
@@ -1639,7 +2399,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-card",
         title: "Testimonial Card",
         href: "/js/components/testimonial-card",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial card", "javascript"],
         content: (
           <></>
@@ -1649,7 +2409,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "discount-banner",
         title: "Discount Banner",
         href: "/js/components/discount-banner",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "discount banner", "javascript"],
         content: (
           <></>
@@ -1659,7 +2419,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "featured-on",
         title: "Featured On",
         href: "/js/components/featured-on",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "featured on", "javascript"],
         content: (
           <></>
@@ -1669,7 +2429,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "pain-points",
         title: "Pain Points",
         href: "/js/components/pain-points",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "pain points", "javascript"],
         content: (
           <></>
@@ -1679,7 +2439,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "countdown-timer",
         title: "Countdown Timer",
         href: "/js/components/countdown-timer",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "countdown timer", "javascript"],
         content: (
           <></>
@@ -1688,11 +2448,64 @@ alter table public.leads enable row level security;`}</CodeBlock>
     ]
   },
   {
+    slug: "templates",
+    title: "Templates",
+    href: "/js/templates",
+    icon: "LayoutTemplate",
+    edited: "2024-05-27",
+    keywords: ["shipfast guide", "templates", "javascript"],
+    content: (
+      <>
+        <div className="flex flex-col space-y-8 text-base-content/80 max-w-xl">
+          <h2 id="templates" className={styles.h2}>JS Templates</h2>
+          <div className="space-y-4 leading-relaxed">
+            <h3 id="shipfast-guide-template" className={styles.h3}>ShipFast Guide Template</h3>
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide?msopen=/content/shipfast-guide-js-zip">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Download ShipFast Guide Template
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/shipfast-guide-template.png" alt="ShipFast Guide Template" fill={true} />
+            </Link>
+            <ul className="list-inside list-disc space-y-4 leading-relaxed mb-4">
+              <li className="list-item">
+                Docs Folders and Files
+              </li>
+              <li className="list-item">
+                Free & Exlusive Components
+              </li>
+              <li className="list-item">
+                Getting Started in Content File
+              </li>
+              <li className="list-item">
+                Pre-configured sitemap.js & robots.js files
+              </li>
+            </ul>
+          </div>
+          <div className="space-y-4 leading-relaxed">
+            <h3 id="dashboard-template" className={styles.h3}>Dashboard Template (Coming Soon)</h3>
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide?msopen=/content/dashboard-js-zip">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Download Dashboard Template
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/coming-soon.png" alt="Dashboard Template" fill={true} />
+            </Link>
+          </div>
+        </div>
+      </>
+    ),
+  },
+  {
     slug: "deployment",
     title: "Deployment",
     href: "/js/deployment",
     icon: "Rocket",
-    edited: "2024-05-06",
+    edited: "2024-05-27",
     keywords: ["shipfast guide", "deployment", "javascript"],
     content: (
       <></>
@@ -1703,7 +2516,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
     title: "Extras",
     href: "/js/extras",
     icon: "Cherry",
-    edited: "2024-05-06",
+    edited: "2024-05-27",
     keywords: ["shipfast guide", "extras", "javascript"],
     content: (
       <></>

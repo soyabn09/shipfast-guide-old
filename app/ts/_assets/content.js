@@ -285,7 +285,7 @@ export default function Home() {
         slug: "page-types",
         title: "Page Types",
         href: "/ts/guides/page-types",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "page types", "typescript"],
         content: (
           <>
@@ -433,7 +433,7 @@ export default async function Dashboard() {
         slug: "user-auth",
         title: "User Authentication",
         href: "/ts/guides/user-auth",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "user auth", "typescript"],
         content: (
           <>
@@ -652,7 +652,7 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
         slug: "api-call",
         title: "API Call",
         href: "/ts/guides/api-call",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "api call", "typescript"],
         content: (
           <>
@@ -872,7 +872,7 @@ export async function POST(req) {
         slug: "privacy-policy-gpt",
         title: "Privacy Policy with GPT",
         href: "/ts/guides/privacy-policy-gpt",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "privacy policy with gpt", "typescript"],
         content: (
           <>
@@ -894,7 +894,7 @@ export async function POST(req) {
         slug: "seo",
         title: "SEO",
         href: "/ts/guides/seo",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "seo", "typescript"],
         content: (
           <>
@@ -1010,7 +1010,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         slug: "database",
         title: "Database",
         href: "/ts/guides/database",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "database", "typescript"],
         content: (
           <>
@@ -1117,7 +1117,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "emails",
         title: "Emails",
         href: "/ts/guides/emails",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "emails", "typescript"],
         content: (
           <>
@@ -1147,11 +1147,21 @@ alter table public.leads enable row level security;`}</CodeBlock>
         )
       },
       {
-        slug: "payments",
-        title: "Payments",
-        href: "/ts/guides/payments",
-        edited: "2024-05-06",
-        keywords: ["shipfast guide", "guides", "payments", "typescript"],
+        slug: "stripe-payments",
+        title: "Stripe Payments",
+        href: "/ts/guides/stripe-payments",
+        edited: "2024-05-27",
+        keywords: ["shipfast guide", "guides", "stripe payments", "typescript"],
+        content: (
+          <></>
+        )
+      },
+      {
+        slug: "lemonsqueezy-payments",
+        title: "Lemon Squeezy Payments",
+        href: "/ts/guides/lemonsqueezy-payments",
+        edited: "2024-05-27",
+        keywords: ["shipfast guide", "guides", "lemonsqueezy payments", "typescript"],
         content: (
           <></>
         )
@@ -1160,7 +1170,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "customer-support",
         title: "Customer Support",
         href: "/ts/guides/customer-support",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "customer support", "typescript"],
         content: (
           <></>
@@ -1170,7 +1180,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "error-handling",
         title: "Error Handling",
         href: "/ts/guides/error-handling",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "error handling", "typescript"],
         content: (
           <></>
@@ -1180,7 +1190,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "analytics",
         title: "Analytics",
         href: "/ts/guides/analytics",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "analytics", "typescript"],
         content: (
           <></>
@@ -1193,7 +1203,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
     title: "Components",
     href: "/ts/components",
     icon: "Blocks",
-    edited: "2024-05-06",
+    edited: "2024-05-27",
     keywords: ["shipfast guide", "components", "typescript"],
     content: (
       <></>
@@ -1203,7 +1213,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "header",
         title: "Header",
         href: "/ts/components/header",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "header", "typescript"],
         content: (
           <></>
@@ -1213,7 +1223,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "hero",
         title: "Hero",
         href: "/ts/components/hero",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "hero", "typescript"],
         content: (
           <></>
@@ -1223,7 +1233,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "problem",
         title: "Problem",
         href: "/ts/components/problem",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "problem", "typescript"],
         content: (
           <></>
@@ -1233,7 +1243,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "withwithout",
         title: "WithWithout",
         href: "/ts/components/withwithout",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "withwithout", "typescript"],
         content: (
           <></>
@@ -1243,7 +1253,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "features-listicle",
         title: "Features Listicle",
         href: "/ts/components/features-listicle",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features listicle", "typescript"],
         content: (
           <></>
@@ -1253,7 +1263,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "features-accordion",
         title: "Features Accordion",
         href: "/ts/components/features-accordion",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features accordion", "typescript"],
         content: (
           <></>
@@ -1263,7 +1273,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "features-grid",
         title: "Features Grid",
         href: "/ts/components/features-grid",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features grid", "typescript"],
         content: (
           <></>
@@ -1273,7 +1283,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "cta",
         title: "CTA",
         href: "/ts/components/cta",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "cta", "typescript"],
         content: (
           <></>
@@ -1283,7 +1293,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "pricing",
         title: "Pricing",
         href: "/ts/components/pricing",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "pricing", "typescript"],
         content: (
           <></>
@@ -1293,7 +1303,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "blog",
         title: "Blog",
         href: "/ts/components/blog",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "blog", "typescript"],
         content: (
           <></>
@@ -1303,7 +1313,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "faq",
         title: "FAQ",
         href: "/ts/components/faq",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "faq", "typescript"],
         content: (
           <></>
@@ -1313,7 +1323,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-small",
         title: "Testimonial Small",
         href: "/ts/components/testimonial-small",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial small", "typescript"],
         content: (
           <></>
@@ -1323,7 +1333,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-single",
         title: "Testimonial Single",
         href: "/ts/components/testimonial-single",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial single", "typescript"],
         content: (
           <></>
@@ -1333,7 +1343,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-triple",
         title: "Testimonial Triple",
         href: "/ts/components/testimonial-triple",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial triple", "typescript"],
         content: (
           <></>
@@ -1343,7 +1353,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-grid",
         title: "Testimonial Grid",
         href: "/ts/components/testimonial-grid",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial grid", "typescript"],
         content: (
           <></>
@@ -1353,7 +1363,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-avatar",
         title: "Testimonial Avatar",
         href: "/ts/components/testimonial-avatar",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial avatar", "typescript"],
         content: (
           <></>
@@ -1363,7 +1373,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "footer",
         title: "Footer",
         href: "/ts/components/footer",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "footer", "typescript"],
         content: (
           <></>
@@ -1373,7 +1383,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-lead",
         title: "Button Lead",
         href: "/ts/components/button-lead",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button lead", "typescript"],
         content: (
           <></>
@@ -1383,7 +1393,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-checkout",
         title: "Button Checkout",
         href: "/ts/components/button-checkout",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button checkout", "typescript"],
         content: (
           <></>
@@ -1393,7 +1403,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-sign-in",
         title: "Button Sign In",
         href: "/ts/components/button-sign-in",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button sign in", "typescript"],
         content: (
           <></>
@@ -1403,7 +1413,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-account",
         title: "Button Account",
         href: "/ts/components/button-account",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button account", "typescript"],
         content: (
           <></>
@@ -1413,7 +1423,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-gradient",
         title: "Button Gradient",
         href: "/ts/components/button-gradient",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button gradient", "typescript"],
         content: (
           <></>
@@ -1423,7 +1433,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "button-popover",
         title: "Button Popover",
         href: "/ts/components/button-popover",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button popover", "typescript"],
         content: (
           <></>
@@ -1433,7 +1443,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "better-icon",
         title: "Better Icon",
         href: "/ts/components/better-icon",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "better icon", "typescript"],
         content: (
           <></>
@@ -1443,7 +1453,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "rating",
         title: "Rating",
         href: "/ts/components/rating",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "rating", "typescript"],
         content: (
           <></>
@@ -1453,7 +1463,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "docs",
         title: "Docs",
         href: "/ts/components/docs",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "docs", "typescript"],
         content: (
           <>
@@ -1469,7 +1479,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "demo",
         title: "Demo",
         href: "/ts/components/demo",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "demo", "typescript"],
         content: (
           <></>
@@ -1479,7 +1489,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "story-telling",
         title: "Story Telling",
         href: "/ts/components/story-telling",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "story telling", "typescript"],
         content: (
           <></>
@@ -1489,7 +1499,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "testimonial-card",
         title: "Testimonial Card",
         href: "/ts/components/testimonial-card",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial card", "typescript"],
         content: (
           <></>
@@ -1499,7 +1509,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "discount-banner",
         title: "Discount Banner",
         href: "/ts/components/discount-banner",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "discount banner", "typescript"],
         content: (
           <></>
@@ -1509,7 +1519,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "featured-on",
         title: "Featured On",
         href: "/ts/components/featured-on",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "featured on", "typescript"],
         content: (
           <></>
@@ -1519,7 +1529,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "pain-points",
         title: "Pain Points",
         href: "/ts/components/pain-points",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "pain points", "typescript"],
         content: (
           <></>
@@ -1529,7 +1539,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "countdown-timer",
         title: "Countdown Timer",
         href: "/ts/components/countdown-timer",
-        edited: "2024-05-06",
+        edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "countdown timer", "typescript"],
         content: (
           <></>
@@ -1538,11 +1548,64 @@ alter table public.leads enable row level security;`}</CodeBlock>
     ]
   },
   {
+    slug: "templates",
+    title: "Templates",
+    href: "/ts/templates",
+    icon: "Rocket",
+    edited: "2024-05-27",
+    keywords: ["shipfast guide", "templates", "typescript"],
+    content: (
+      <>
+        <div className="flex flex-col space-y-8 text-base-content/80 max-w-xl">
+          <h2 id="templates" className={styles.h2}>TS Templates</h2>
+          <div className="space-y-4 leading-relaxed">
+            <h3 id="shipfast-guide-template" className={styles.h3}>ShipFast Guide Template (Coming Soon)</h3>
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide?msopen=/content/shipfast-guide-ts-zip">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Download ShipFast Guide Template
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/shipfast-guide-template.png" alt="ShipFast Guide Template" fill={true} />
+            </Link>
+            <ul className="list-inside list-disc space-y-4 leading-relaxed mb-4">
+              <li className="list-item">
+                Docs Folders and Files
+              </li>
+              <li className="list-item">
+                Free & Exlusive Components
+              </li>
+              <li className="list-item">
+                Getting Started in Content File
+              </li>
+              <li className="list-item">
+                Pre-configured sitemap.ts & robots.ts files
+              </li>
+            </ul>
+          </div>
+          <div className="space-y-4 leading-relaxed">
+            <h3 id="dashboard-template" className={styles.h3}>Dashboard Template (Coming Soon)</h3>
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide?msopen=/content/dashboard-ts-zip">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Download Dashboard Template
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/coming-soon.png" alt="Dashboard Template" fill={true} />
+            </Link>
+          </div>
+        </div>
+      </>
+    ),
+  },
+  {
     slug: "deployment",
     title: "Deployment",
     href: "/ts/deployment",
     icon: "Rocket",
-    edited: "2024-05-06",
+    edited: "2024-05-27",
     keywords: ["shipfast guide", "deployment", "typescript"],
     content: (
       <></>
@@ -1553,7 +1616,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
     title: "Extras",
     href: "/ts/extras",
     icon: "Cherry",
-    edited: "2024-05-06",
+    edited: "2024-05-27",
     keywords: ["shipfast guide", "extras", "typescript"],
     content: (
       <></>
