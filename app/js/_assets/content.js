@@ -2603,11 +2603,11 @@ export default function Home() {
         keywords: ["shipfast guide", "components", "features listicle", "javascript"],
         content: (
           <>
-<div className="space-y-8 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <p className="text-base-content font-medium">
                 A list of features with icon, title, description. Click on a feature to display its description. Features are automatically being swapped every 5 seconds (optional). Good to use when multiples features are available in your app.
               </p>
-              <Image className="rounded-lg my-8" src="/withwithout-component.png" alt="WithWithout Component" width={1000} height={500} />
+              <Image className="rounded-lg my-8" src="/features-listicle-component.png" alt="Features Listicle Component" width={1000} height={500} />
               <CodeBlock lang="javascript" title="/app/page.js">{`import FeaturesListicle from "@/components/FeaturesListicle";
 
 export default function Home() {
@@ -2622,14 +2622,14 @@ export default function Home() {
               <h3 id="tips" className={styles.h3}>Tips</h3>
               <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
                 <li className="list-item">
-                  {`Your <h2> should remind visitors about the value of your product. Why do they need it?`}
+                  {`Your <h2> should remind visitors about the value of your product. Why do they need it?`}
                 </li>
                 <li className="list-item">
-                The supporting headline should explain how your product delivers what you promise in the headline
+                  The supporting headline should explain how your product delivers what you promise in the headline
                 </li>
               </ul>
             </div>
-</>
+          </>
         ),
       },
       {
@@ -2640,18 +2640,26 @@ export default function Home() {
         keywords: ["shipfast guide", "components", "features accordion", "javascript"],
         content: (
           <>
-          <div className="space-y-8 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <p className="text-base-content font-medium">
-                A list of features with icon, title, description. Click on a feature to display its description. Features are automatically being swapped every 5 seconds (optional). Good to use when multiples features are available in your app.
+                A component to display 2 to 5 features in an accordion. By default, the first feature is selected. When a feature is clicked, the others are closed.
               </p>
-              <Image className="rounded-lg my-8" src="/withwithout-component.png" alt="WithWithout Component" width={1000} height={500} />
-              <CodeBlock lang="javascript" title="/app/page.js">{`import FeaturesListicle from "@/components/FeaturesListicle";
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  The text is clickable and displays the feature description when clicked.
+                </li>
+                <li className="list-item">
+                  The media could be a video or an image (or nothing). Videos are set to auto play for the best UX.
+                </li>
+              </ul>
+              <Image className="rounded-lg my-8" src="/features-accordion-component.png" alt="Features Accordion Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import FeaturesAccordion from "@/components/FeaturesAccordion";
 
 export default function Home() {
   return (
     <>
       <main>
-        <FeaturesListicle />
+        <FeaturesAccordion />
       </main>
     </>
   );
@@ -2659,14 +2667,14 @@ export default function Home() {
               <h3 id="tips" className={styles.h3}>Tips</h3>
               <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
                 <li className="list-item">
-                  {`Your <h2> should remind visitors about the value of your product. Why do they need it?`}
+                  Keep the title short and simple (less than 5 words).
                 </li>
                 <li className="list-item">
-                The supporting headline should explain how your product delivers what you promise in the headline
+                  You can create a video feature using <Link href="http://screen.studio/@m7pRK" target="_blank">Screen Studio</Link> (Mac only).
                 </li>
               </ul>
             </div>
-</>
+          </>
         ),
       },
       {
@@ -2676,7 +2684,43 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features grid", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A component to display features with interactive demos in a responsive grids layout. Each feature has a title, a short description, and an interactive demo.
+              </p>
+              <Image className="rounded-lg my-8" src="/features-grid-component.png" alt="Features Grid Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import FeaturesGrid from "@/components/FeaturesGrid";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <FeaturesGrid />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Keep the title short and simple (less than 5 words).
+                </li>
+                <li className="list-item">
+                  Each feature card can take up to 3 columns of width.
+                </li>
+                <li className="list-item">
+                  The interactive demo should be a simple, yet powerful example of the feature.
+                </li>
+                <li className="list-item">
+                  You can also display a video or an image instead of an interactive demo.
+                </li>
+                <li className="list-item">
+                  You can create a video feature using <Link href="http://screen.studio/@m7pRK" target="_blank">Screen Studio</Link> (Mac only).
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2686,7 +2730,35 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "cta", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A screen-size CTA section with a title, a supporting headline, background image, and CTA.
+              </p>
+              <Image className="rounded-lg my-8" src="/cta-component.png" alt="CTA Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import CTA from "@/components/CTA";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <CTA />
+      </main>
+    </>
+  );
+}
+`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  The headline should highlight the value your product/service provides. Why should a random user signup? What pain are you relieving?
+                </li>
+                <li className="list-item">
+                  Your CTA should start with a verb (i.e. Get, Discover, Learn, etc.)
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
