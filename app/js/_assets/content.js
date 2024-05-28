@@ -3032,7 +3032,7 @@ export default function Home() {
           <h2 id="templates" className={styles.h2}>JS Templates</h2>
           <div className="space-y-4 leading-relaxed">
             <h3 id="shipfast-guide-template" className={styles.h3}>ShipFast Guide Template</h3>
-            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide?msopen=/content/shipfast-guide-js-zip">
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide/?msopen=/content/shipfast-guide-js-zip">
               <div className="relative z-20 px-16 py-16  space-y-6 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
                   Download ShipFast Guide Template
@@ -3058,7 +3058,7 @@ export default function Home() {
           </div>
           <div className="space-y-4 leading-relaxed">
             <h3 id="dashboard-template" className={styles.h3}>Dashboard Template (Coming Soon)</h3>
-            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide?msopen=/content/dashboard-js-zip">
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide/?msopen=/content/dashboard-js-zip">
               <div className="relative z-20 px-16 py-16  space-y-6 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
                   Download Dashboard Template

@@ -4,6 +4,7 @@ import Callout from "@/components/Callout";
 import Link from "next/link";
 import CodeInline from "@/components/CodeInline";
 import Image from "next/image";
+import Icons from "@/components/Icons";
 
 export const styles = {
   h2: "font-bold text-3xl mb-6 text-base-content",
@@ -29,7 +30,7 @@ export const tsdocs = [
     keywords: ["shipfast guide", "get started", "typescript"],
     content: (
       <>
-        <div className="space-y-2 leading-relaxed">
+        <div className="space-y-8 leading-relaxed">
           <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
             <h3 className={styles.toc}>Table of Contents:</h3>
             <ul className="space-y-2 leading-relaxed">
@@ -190,7 +191,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     keywords: ["shipfast guide", "guides", "typescript"],
     content: (
       <>
-        <div className="space-y-2 leading-relaxed">
+        <div className="space-y-8 leading-relaxed">
           <p className="text-base-content font-medium">
             This is a collection of guides to help you with certain parts of ShipFast. If you&apos;re looking for a tutorial, check out the <Link className="link link-primary" href="/ts/tutorials">Tutorials</Link> page.
           </p>
@@ -206,7 +207,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
         keywords: ["shipfast guide", "guides", "shipin5minutes", "typescript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <p className="text-base-content font-medium">
                 Now that you have setup ShipFast, you can follow this simple tutorial to create a landing page and add forms to collect emails for a waitlist.
               </p>
@@ -289,7 +290,7 @@ export default function Home() {
         keywords: ["shipfast guide", "guides", "page types", "typescript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -407,7 +408,7 @@ import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 
 export const dynamic = "force-dynamic";
 
-// This is a private page: It's protected by the layout.js component which ensures the user is authenticated.
+// This is a private page: It's protected by the layout.tsx component which ensures the user is authenticated.
 // It's a server compoment which means you can fetch data (like the user profile) before the page is rendered.
 export default async function Dashboard() {
   const supabase = createServerComponentClient({ cookies });
@@ -437,7 +438,7 @@ export default async function Dashboard() {
         keywords: ["shipfast guide", "guides", "user auth", "typescript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -656,7 +657,7 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
         keywords: ["shipfast guide", "guides", "api call", "typescript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -674,7 +675,7 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
                 </ul>
               </div>
               <p className="text-base-content font-medium">
-                Any file named <CodeInline>route.js</CodeInline> in the <CodeInline>/app/api</CodeInline> folder is an API endpoint. Use the helper <CodeInline>/libs/api.js</CodeInline> (axios instance with interceptors) to simplify API calls:
+                Any file named <CodeInline>route.ts</CodeInline> in the <CodeInline>/app/api</CodeInline> folder is an API endpoint. Use the helper <CodeInline>/libs/api.ts</CodeInline> (axios instance with interceptors) to simplify API calls:
               </p>
               <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
                 <li className="list-item">
@@ -876,7 +877,7 @@ export async function POST(req) {
         keywords: ["shipfast guide", "guides", "privacy policy with gpt", "typescript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <p className="text-base-content font-medium">
                 Privacy policy & terms of service are mandatory when you set a Stripe account or apply for Google Oauth consent screen.
               </p>
@@ -898,7 +899,7 @@ export async function POST(req) {
         keywords: ["shipfast guide", "guides", "seo", "typescript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -930,10 +931,10 @@ export const metadata = getSEOTags({
 export default async function TermsAndConditions() {
 ...`}</CodeBlock>
                 <Callout type="info">
-                  <p>Marc Lou recommends setting <CodeInline>title</CodeInline> & <CodeInline>andcanonicalUrlRelative</CodeInline>for each pages.</p>
+                  <p>Marc Lou recommends setting <CodeInline>title</CodeInline> & <CodeInline>canonicalUrlRelative</CodeInline>for each pages.</p>
                 </Callout>
                 <li className="list-item">
-                  When relevant, add Structured Data to a page using the <CodeInline>renderSchemaTags()</CodeInline> function in <CodeInline>/libs/seo.js</CodeInline>. It helps Google understand better your website and can get you a rich snippet. Open the component for more documentation. Here&apos;s an example:
+                  When relevant, add Structured Data to a page using the <CodeInline>renderSchemaTags()</CodeInline> function in <CodeInline>/libs/seo.tsx</CodeInline>. It helps Google understand better your website and can get you a rich snippet. Open the component for more documentation. Here&apos;s an example:
                 </li>
                 <CodeBlock lang="typescript" title="/app/page.tsx">{`import { renderSchemaTags } from "@/libs/seo";
 
@@ -957,7 +958,7 @@ export default function Page() {
                     Add your root URL to siteUrl (i.e. https://yourdomain.com) in the <CodeInline>next-sitemap.config.js</CodeInline> file, in the root folder. It will generate a <CodeInline>sitemap.xml</CodeInline> & <CodeInline>robotx.txt</CodeInline> file for all your pages (at build time).
                   </li>
                   <li className="list-item">
-                    Create a <CodeInline>robots.js</CodeInline> & <CodeInline>sitemap.js</CodeInline> file in the root folder and it will generate when people visit <CodeInline>/robots.txt</CodeInline> & <CodeInline>/sitemap.xml</CodeInline>.
+                    Create a <CodeInline>robots.ts</CodeInline> & <CodeInline>sitemap.ts</CodeInline> file in the root folder and it will generate when people visit <CodeInline>/robots.txt</CodeInline> & <CodeInline>/sitemap.xml</CodeInline>.
                   </li>
                 </ul>
               </ul>
@@ -1014,7 +1015,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         keywords: ["shipfast guide", "guides", "database", "typescript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -1121,7 +1122,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         keywords: ["shipfast guide", "guides", "emails", "typescript"],
         content: (
           <>
-            <div className="space-y-4 leading-relaxed">
+            <div className="space-y-8 leading-relaxed">
               <Callout type="warning">
                 <div className="space-y-4">
                   <p>Mailgun silently removed their &quot;pay-as-you-go&quot; flex tier from their pricing page, but it&apos;s still there.</p>
@@ -1136,12 +1137,154 @@ alter table public.leads enable row level security;`}</CodeBlock>
                     <Link href="#setup">Setup</Link>
                   </li>
                   <li className="list-item">
+                    <Link href="#sending-emails">Sending Emails</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#receiving-emails">Receiving Emails</Link>
+                  </li>
+                  <li className="list-item">
                     <Link href="#avoid-spam-folder-checklist">Avoid Spam Folder Checklist</Link>
                   </li>
                 </ul>
               </div>
               <h2 id="setup" className={styles.h2}>Setup</h2>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new account on <Link className="link link-primary" href="https://www.mailgun.com/">Mailgun</Link>
+                </li>
+                <li className="list-item">
+                  In [Sending] click [Domains] then [Add New Domain]. It&apos;s recommended to add a subdomain like <CodeInline>mail.yourdomain.com</CodeInline>
+                </li>
+                <Callout type="info">
+                  <div className="space-y-4">
+                    <p>If you pick the EU region, add the URL below to the Mailgun client setup in <CodeInline>/libs/mailgun.ts</CodeInline> right under <CodeInline>username: &quot;api&quot;:</CodeInline> like this:</p>
+                    <CodeBlock lang="typescript" title="/libs/mailgun.ts" >{`url: "https://api.eu.mailgun.net/"`}</CodeBlock>
+                  </div>
+                </Callout>
+                <li className="list-item">
+                  Do all the DNS verification steps. If you use a subdomain, make sure it&apos;s reflected in your DNS records.
+                </li>
+                <li className="list-item">
+                  Add extra DMARC for better deliverability: <CodeInline>TXT</CodeInline> | <CodeInline>_dmarc.mail.yourdomain.com</CodeInline> | <CodeInline>v=DMARC1; p=none</CodeInline>
+                </li>
+                <li className="list-item">
+                  Go to [Domain Settings] then [SMTP Credentials] then [Reset Password], choose [Automatic] and then [Create Password]
+                </li>
+                <li className="list-item">
+                  Click [Copy] at the bottom right of the modal. In <CodeInline>.env.local</CodeInline>, set <CodeInline>EMAIL_SERVER</CodeInline> without the brackets to:
+                </li>
+                <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=smtp://postmaster@[mail.yourdomain.com]:[copied_password]@smtp.mailgun.org:587`}</CodeBlock>
+                <p>
+                  or if you picked EU region then set <CodeInline>EMAIL_SERVER</CodeInline> without the brackets to:
+                </p>
+                <CodeBlock lang="plaintext" title=".env.local">{`EMAIL_SERVER=smtp://postmaster@[mail.yourdomain.com]:[copied_password]@smtp.eu.mailgun.org:587`}</CodeBlock>
+                <li className="list-item">
+                  In [Sending API Keys] click [Create sending key] and add it to <CodeInline>.env.local</CodeInline> as <CodeInline>MAILGUN_API_KEY</CodeInline>
+                </li>
+                <li className="list-item">
+                  (skip if do not need to receive emails)
+                </li>
+                <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4 ml-6">
+                  <li className="list-item">
+                    In [Receiving] click [Create Route].
+                  </li>
+                  <li className="list-item">
+                    Select [Match Recipient] and add the email you want to send from. (i.e. name@mail.yourdomain.com). Make sure to match the email you set up at <CodeInline>mailgun.supportEmail</CodeInline> in the <CodeInline>config.ts</CodeInline> file.
+                  </li>
+                  <li className="list-item">
+                    Forward to <CodeInline>https://[your-domain].com/api/webhook/mailgun</CodeInline>.
+                  </li>
+                  <li className="list-item">
+                    Click [Create Route].
+                  </li>
+                  <li className="list-item">
+                    Then add your receiving email (I use my Gmail for instance) in <CodeInline>mailgun.forwardREpliesTo</CodeInline> in the <CodeInline>config.ts</CodeInline> file.
+                  </li>
+                </ul>
+              </ul>
+              <Callout type="info">
+                <p>Check your records are valid on <Link className="link" href="https://mxtoolbox.com/SuperTool.aspx">MxToolbox</Link> (enter your subdomain if you used one)</p>
+              </Callout>
+              <h2 id="sending-emails" className={styles.h2}>Sending Emails</h2>
+              <p className="text-base-content font-medium">
+                There are 2 ways to send emails:
+              </p>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  SMTP - Emails sent for magic login links will be sent using SMTP, for instance.
+                </li>
+                <li className="list-item">
+                  Mailgun API - To send any other emails, use the <CodeInline>sendEmail()</CodeInline> function in <CodeInline>/libs/mailgun.ts</CodeInline>.
+                </li>
+              </ul>
+              <h2 id="receiving-emails" className={styles.h2}>Receiving Emails</h2>
+              <p className="text-base-content font-medium">
+                Mailgun doesn&apos;t forward emails automatically, nor store them.
+              </p>
+              <p className="text-base-content font-medium">
+                So we created a route that match emails sent to our support email (<CodeInline>mailgun.supportEmail</CodeInline> in <CodeInline>config.ts</CodeInline>) and forward them to our API (your-domain.com/api/webhook/mailgun) which forwards them to our <CodeInline>forwardRepliesTo</CodeInline> email in <CodeInline>config.ts</CodeInline> file.
+              </p>
+              <p className="text-base-content font-medium">
+                It automatically adds the sender in reply-to so you can reply directly from your inbox.
+              </p>
+              <div className="divider"></div>
               <h2 id="avoid-spam-folder-checklist" className={styles.h2}>Avoid Spam Folder Checklist</h2>
+              <ul className="space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Send for a subdomain (mail.example.com)</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Add a SPF Record (in subdomain)</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Add a DKIM Record (in subdomain)</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Add a DMARC Record (in subdomain)</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Add an unsubscribe link at the bottom</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="Check" width="24" className="text-green-500" />
+                    <p>Personalise email with recipient name</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="X" width="24" className="text-red-500" />
+                    <p>Avoid spam trigger words like free or earn money</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="X" width="24" className="text-red-500" />
+                    <p>Avoid uncommon fonts, weird layout or extreme punctuation</p>
+                  </div>
+                </li>
+                <li className="list-item">
+                  <div className="flex flex-row gap-4">
+                    <Icons name="X" width="24" className="text-red-500" />
+                    <p>Avoid links to non-reputable websites</p>
+                  </div>
+                </li>
+              </ul>
             </div>
           </>
         )
@@ -1153,7 +1296,200 @@ alter table public.leads enable row level security;`}</CodeBlock>
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "stripe payments", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#setup">Setup</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#one-time-payments">One Time Payments</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#subscriptions">Subscriptions</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#create-checkout">Create Checkout</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#stripe-webhooks">Stripe Webhooks</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#production-checklist">Production Checklist</Link>
+                  </li>
+                </ul>
+              </div>
+              <h2 id="setup" className={styles.h2}>Setup</h2>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new account on <Link className="link link-primary" href="https://stripe.com/">Stripe</Link> and activate payments
+                </li>
+                <li className="list-item">
+                  In your Settings → Business → Public Details, add your website URL
+                </li>
+                <li className="list-item">
+                  In your Settings → Business → Branding, add your logo & colours
+                </li>
+                <li className="list-item">
+                  In your Settings → Business→ Customer Emails, turn on emails for successful payments & refunds
+                </li>
+                <li className="list-item">
+                  In your Settings → Billing → Customer Portal, activate link to customer portal (in case you need later)
+                </li>
+                <li className="list-item">
+                  In the search box, type &apos;rules&apos; and click [Radar &gt; Rules] , make sure the first 3DS rule is enabled. I also turn on the second one (recommended). Make sure to block payments if CVC fails.
+                </li>
+                <li className="list-item">
+                  Turn ON Test Mode
+                </li>
+              </ul>
+              <h2 id="one-time-payments" className={styles.h2}>One Time Payments</h2>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new product and copy the price ID <CodeInline>price_1ju5GD464564</CodeInline> in <CodeInline>config.stripe.plans[0].priceId</CodeInline> in to the <CodeInline>config.ts</CodeInline> file.
+                </li>
+                <li className="list-item">
+                  In your Developers → API keys, copy your public & private keys and add them to the <CodeInline>STRIPE_SECRET_KEY</CodeInline> & <CodeInline>STRIPE_PUBLIC_KEY</CodeInline> in <CodeInline>.env.local</CodeInline> file.
+                </li>
+                <li className="list-item">
+                  To set up the webhook locally, follow the steps in Developers → Webhooks → Test in local environment. After login to Stripe CLI, use this command to forward webhook events to our API:
+                </li>
+              </ul>
+              <CodeBlock lang="shell" title="Terminal">{`stripe listen --forward-to localhost:3000/api/webhook/stripe`}</CodeBlock>
+              <p className="text-base-content font-medium">
+                Copy the signing secret and add it to <CodeInline>STRIPE_WEBHOOK_SECRET</CodeInline> in <CodeInline>.env.local</CodeInline> file.
+              </p>
+              <h2 id="subscriptions" className={styles.h2}>Subscriptions</h2>
+              <Callout type="info">
+                <p>The flow is the same for one-time payments.</p>
+              </Callout>
+              <p className="text-base-content font-medium">
+                Let&apos;s create a Stripe Checkout to set up a subscription and let our webhook handle the logic to provision access to the user.
+              </p>
+              <p className="text-base-content font-medium">
+                You need to have both <Link className="link link-primary" href="#setup">Stripe</Link> & <Link className="link link-primary" href="/js/guides/database">Database</Link> to complete this.
+              </p>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+
+                  In your <Link className="link link-primary" href="https://dashboard.stripe.com/">Stripe dashboard</Link>, Click [More +] → [Product Catalogue] → [+ Add Product]. Set a name and a monthly price (or anything according to your business model). Then click [Save Product].
+                </li>
+                <li className="list-item">
+                  In the [Pricing] section, copy the product price ID (starts with <CodeInline>price_</CodeInline>) and add it to the first plan in the <CodeInline>stripe.plans</CodeInline> array in the <CodeInline>config.ts</CodeInline> file.
+                </li>
+                <li className="list-item">
+                  In <CodeInline>/app/dashboard/page.tsx</CodeInline>, paste this:
+                </li>
+                <CodeBlock lang="typescript" title="/app/dashboard/page.tsx">{`import ButtonAccount from "@/components/ButtonAccount";
+import ButtonCheckout from "@/components/ButtonCheckout";
+import config from "@/config";
+
+export const dynamic = "force-dynamic";
+
+export default async function Dashboard() {
+  return (
+    <main className="min-h-screen p-8 pb-24">
+      <section className="max-w-xl mx-auto space-y-8">
+        <ButtonAccount />
+
+        <h1 className="text-3xl md:text-4xl font-extrabold">
+          Subscribe to get access:
+        </h1>
+
+        <ButtonCheckout
+          mode="subscription"
+          priceId={config.stripe.plans[0].priceId}
+        />
+      </section>
+    </main>
+  );
+}`}</CodeBlock>
+                <li className="list-item">
+                  Open <CodeInline>http://localhost:3000/dashboard</CodeInline> in your browser, log-in and click the button to make a payment with the credit card number <CodeInline>4242 4242 4242 4242</CodeInline> expiry date set to a future date and a random CVV number.
+                </li>
+                <li className="list-item">
+                  Our webhook <CodeInline>/app/api/webhook/stripe/route.ts</CodeInline> listens to Stripe events and will handle the logic to provision access (or not) to the user—See the Boolean <CodeInline>hasAccess</CodeInline> in the <CodeInline>User.ts</CodeInline> schema (NextAuth) or <CodeInline>has_access</CodeInline> in your Supabase <CodeInline>profiles</CodeInline> table.
+                </li>
+                <Callout type="info">
+                  <p>You need to have a <Link className="link link-primary" href="https://dashboard.stripe.com/test/webhooks/create?endpoint_location=local">Stripe local endpoint</Link> running on your computer for this to work in dev mode.</p>
+                </Callout>
+                <li className="list-item">
+                  You can add your own logic in <CodeInline>/app/api/webhook/stripe/route.ts</CodeInline> like sending abandoned cart emails, remove credits, etc.
+                </li>
+                <li className="list-item">
+                  Users can manage their account with:
+                </li>
+                <CodeBlock lang="typescript" title="/app/dashboard/page.tsx">{`<ButtonAccount /> // (cancel subscription, update credit card, etc.)`}</CodeBlock>
+              </ul>
+              <p className="text-base-content font-medium">
+                That&apos;s it. You can build your SaaS on top of this flow!
+              </p>
+              <h2 id="create-checkout" className={styles.h2}>Create Checkout</h2>
+              <p className="text-base-content font-medium">
+                From the front-end, use the<CodeInline>ButtonCheckout</CodeInline> component to automatically create a checkout session (one-time payment or subscription).
+              </p>
+              <h2 id="stripe-webhooks" className={styles.h2}>Stripe Webhooks</h2>
+              <p className="text-base-content font-medium">
+                Our API listens to Stripe selected webhooks events & update the user accordingly. It turns boolean <CodeInline>hasAccess</CodeInline> (or <CodeInline>has_access </CodeInline> in Supabase) to true/false based on whether the user should have access to a paid resource or not.
+              </p>
+              <p className="text-base-content font-medium">
+                You can add your own business logic to the <CodeInline>/app/api/webhook/stripe/route.ts</CodeInline> API endpoint (add credits to a user, send email with a paid e-book etc.)
+              </p>
+              <h2 id="production-checklist" className={styles.h2}>Production Checklist</h2>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Turn OFF Test Mode in your Stripe Dashboard
+                </li>
+                <li className="list-item">
+                  In your Developers → API keys copy your public & private keys and add them to <CodeInline>STRIPE_SECRET_KEY</CodeInline> & <CodeInline>STRIPE_PUBLIC_KEY</CodeInline> in your production environment variables.
+                </li>
+                <li className="list-item">
+                  In your Developers → Webhook → Add Endpoint. Set your domain + /api/webhook/stripe (i.e <CodeInline>example.com/api/webhook/stripe</CodeInline>). Select  <CodeInline>checkout.session.completed</CodeInline> event (or more if needed). Copy the signing secret and add it to <CodeInline>STRIPE_WEBHOOK_SECRET</CodeInline> in your production environment variables.
+                </li>
+                <li className="list-item">
+                  Optional: In Settings → Business → Bank accounts and currencies, set a specific date of the month to receive your payouts (I use the 10th of each month)
+                </li>
+                <li className="list-item">
+                  Optional: In Settings → Business → Customer Emails, activate emails for successful payments & refunds
+                </li>
+              </ul>
+              <div className="divider"></div>
+              <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+                <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://byedispute.com/?via=shipfast_guide&ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      ByeDispute
+                    </p>
+                    <p className="text-gray-300 drop-shadow">Don&apos;t get banned from Stripe for 1 dispute.</p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/byedispute.png" alt="ByeDispute" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-green-500/50 hover:border-green-500 duration-100 cursor-pointer overflow-hidden" href="https://zenvoice.io/?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      ZenVoice
+                    </p>
+                    <p className="text-gray-300 drop-shadow">Save money by not giving Stripe 0.4% per invoice.</p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-green-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/zenvoice.png" alt="ZenVoice" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-red-500/50 hover:border-red-500 duration-100 cursor-pointer overflow-hidden" href="https://www.marvinbot.com/?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Marvin
+                    </p>
+                    <p className="text-gray-300 drop-shadow">Tired of filling in Stripe test cards?</p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-red-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/marvin.png" alt="Marvin" fill={true} />
+                </Link>
+              </div>
+            </div>
+          </>
         )
       },
       {
@@ -1163,7 +1499,748 @@ alter table public.leads enable row level security;`}</CodeBlock>
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "lemonsqueezy payments", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <Callout type="info">
+                <p>Credit goes to <Link className="link link-primary" href="https://twitter.com/iwahabshaikh">Wahab Shaikh</Link> for <Link className="link link-primary" href="https://wahabshaikh.notion.site/Payments-with-Lemon-Squeezy-in-ShipFast-96fbf8e9e621469eba26058e8ddd151b">this guide</Link>.</p>
+              </Callout>
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#mongodb-setup">MongoDB Setup</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#supabase-setup">Supabase Setup</Link>
+                  </li>
+                </ul>
+              </div>
+              <h2 id="mongodb-setup" className={styles.h2}>MongoDB Setup</h2>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Install the package
+                </li>
+                <CodeBlock lang="shell" title="Terminal">{`npm install @lemonsqueezy/lemonsqueezy.js`}</CodeBlock>
+                <li className="list-item">
+                  Add the environment variables
+                </li>
+                <CodeBlock lang="plaintext" title=".env.local">{`LEMONSQUEEZY_API_KEY=
+LEMONSQUEEZY_STORE_ID=
+LEMONSQUEEZY_SIGNING_SECRET=`}</CodeBlock>
+                <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4 ml-6">
+                  <li className="list-item">
+                    Create a new API key from <Link className="link link-primary" href="https://app.lemonsqueezy.com/settings/api">Settings &gt; API</Link>
+                  </li>
+                  <li className="list-item">
+                    Find your store ID from <Link className="link link-primary" href="https://app.lemonsqueezy.com/settings/stores">Settings &gt; Stores</Link>
+                  </li>
+                  <Callout type="info">
+                    <p>Just copy the number, without the #</p>
+                  </Callout>
+                  <li className="list-item">
+                    Generate a random string for the signing secret
+                  </li>
+                </ul>
+                <li className="list-item">
+                  Create a new product from <Link className="link link-primary" href="https://app.lemonsqueezy.com/products">Settings &gt; Products</Link>. Make sure to add a variant, even if you plan to have a single price.
+                </li>
+                <callout type="info">
+                  You can get the <CodeInline>variantId</CodeInline> by selecting the variant and then copying the number from the URL. It follows the convention: <CodeInline>https://app.lemonsqueezy.com/product/[productId]/variants/[variantId]</CodeInline>.
+                </callout>
+                <li className="list-item">
+                  Update your config
+                </li>
+                <DiffBlock lang="typescript" title="/config.ts" added={[2, 6, 9, 11, 28, 31, 33]} removed={[1, 5, 8, 10, 27, 30, 32]}>{`stripe: {
+lemonsqueezy: {
+    plans: [
+      {
+        priceId:
+        variantId:
+          process.env.NODE_ENV === "development"
+            ? "price_1Niyy5AxyNprDp7iZIqEyD2h"
+            ? "123456"
+            : "price_456",
+            : "456789",
+        name: "Starter",
+        description: "Perfect for small projects",
+        price: 79,
+        priceAnchor: 99,
+        features: [
+          {
+            name: "NextJS boilerplate",
+          },
+          { name: "User oauth" },
+          { name: "Database" },
+          { name: "Emails" },
+        ],
+      },
+      {
+        isFeatured: true,
+        priceId:
+        variantId:
+          process.env.NODE_ENV === "development"
+            ? "price_1Niyy5AxyNprDp7iZIqEyD2h"
+            ? "123456"
+            : "price_456",
+            : "456789",
+        name: "Advanced",
+        description: "You need more power",
+        price: 99,
+        priceAnchor: 149,
+        features: [
+          {
+            name: "NextJS boilerplate",
+          },
+          { name: "User oauth" },
+          { name: "Database" },
+          { name: "Emails" },
+          { name: "1 year of updates" },
+          { name: "24/7 support" },
+        ],
+      },
+    ],
+  },`}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/models/User.ts</CodeInline> file
+                </li>
+                <DiffBlock lang="typescript" title="/models/User.ts" added={[26]} removed={[20, 21, 22, 23, 25, 27, 28, 29, 30]}>{`import mongoose from "mongoose";
+import toJSON from "./plugins/toJSON";
+
+const userSchema = mongoose.Schema(
+  {
+    name: {
+      type: String,
+      trim: true,
+    },
+    email: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      private: true,
+    },
+    image: {
+      type: String,
+    },
+    customerId: {
+      type: String,
+      validate(value) {
+        return value.includes("cus_");
+      },
+    },
+    priceId:
+    variantId: {
+      type: String,
+      validate(value) {
+        return value.includes("price_");
+      },
+    },
+    hasAccess: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  {
+    timestamps: true,
+    toJSON: { virtuals: true },
+  }
+);
+
+userSchema.plugin(toJSON);
+
+export default mongoose.models.User || mongoose.model("User", userSchema);`}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/components/Pricing.tsx</CodeInline> file
+                </li>
+                <DiffBlock lang="typescript" title="/components/Pricing.tsx" added={[18, 19, 89]} removed={[16, 17, 88]} start={15}>{`<div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8">
+  {config.stripe.plans.map((plan) => (
+    <div key={plan.priceId} className="relative w-full max-w-lg">
+  {config.lemonsqueezy.plans.map((plan) => (
+    <div key={plan.variantId} className="relative w-full max-w-lg">
+      {plan.isFeatured && (
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+          <span
+            className={\`badge text-xs text-primary-content font-semibold border-0 bg-primary\`}
+          >
+                  POPULAR
+                </span>
+            </div>
+      )}
+
+            {plan.isFeatured && (
+              <div
+                className={\`absolute -inset-[1px] rounded-[9px] bg-primary z-10\`}
+              ></div>
+            )}
+
+            <div className="relative flex flex-col h-full gap-5 lg:gap-8 z-10 bg-base-100 p-8 rounded-lg">
+              <div className="flex justify-between items-center gap-4">
+                <div>
+                  <p className="text-lg lg:text-xl font-bold">{plan.name}</p>
+                  {plan.description && (
+                    <p className="text-base-content/80 mt-2">{plan.description}</p>
+                  )}
+                </div>
+              </div>
+              <div className="flex gap-2">
+                {plan.priceAnchor && (
+                  <div className="flex flex-col justify-end mb-[4px] text-lg ">
+                    <p className="relative">
+                      <span className="absolute bg-base-content h-[1.5px] inset-x-0 top-[53%]"></span>
+                      <span className="text-base-content/80">
+                        \${plan.priceAnchor}
+                      </span>
+                    </p>
+                  </div>
+                )}
+                <p className={\`text-5xl tracking-tight font-extrabold\`}>
+                  \${plan.price}
+                </p>
+                <div className="flex flex-col justify-end mb-[4px]">
+                  <p className="text-xs text-base-content/60 uppercase font-semibold">
+                    USD
+                  </p>
+                </div>
+              </div>
+              {plan.features && (
+                <ul className="space-y-2.5 leading-relaxed text-base flex-1">
+                  {plan.features.map((feature, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        className="w-[18px] h-[18px] opacity-80 shrink-0"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+
+                      <span>{feature.name} </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="space-y-2">
+                <ButtonCheckout priceId={plan.priceId} />
+                <ButtonCheckout variantId={plan.variantId} />
+
+                <p className="flex items-center justify-center gap-2 text-sm text-center text-base-content/80 font-medium relative">
+                  Pay once. Access forever.
+                </p>
+              </div>
+            </div>
+          </div>
+  ))}
+</div >; `}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/components/ButtonCheckout.tsx</CodeInline> file
+                </li>
+                <DiffBlock lang="typescript" title="/components/ButtonCheckout.tsx" added={[8, 22, 23, 24, 25, 26, 27, 28, 29]} removed={[7, 15, 16, 17, 18, 19, 20, 21]}>{`"use client";
+
+import { useState } from "react";
+import apiClient from "@/libs/api";
+import config from "@/config";
+
+const ButtonCheckout = ({ priceId, mode = "payment" }) => {
+const ButtonCheckout = ({ variantId }) => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handlePayment = async () => {
+    setIsLoading(true);
+
+    try {
+	  const res = await apiClient.post("/stripe/create-checkout", {
+        priceId,
+        mode,
+        successUrl: window.location.href,
+        cancelUrl: window.location.href,
+      });
+      window.location.href = res.url;
+      const { url } = await apiClient.post(
+        "/lemonsqueezy/create-checkout",
+        {
+          variantId,
+          redirectUrl: window.location.href,
+        }
+      );
+      window.location.href = url;
+    } catch (e) {
+      console.error(e);
+    }
+
+    setIsLoading(false);
+  };
+
+  return (
+    <button
+      className="btn btn-primary btn-block group"
+      onClick={() => handlePayment()}
+    >
+      {isLoading ? (
+        <span className="loading loading-spinner loading-xs"></span>
+      ) : (
+        <svg
+          className="w-5 h-5 fill-primary-content group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-200"
+          viewBox="0 0 375 509"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M249.685 14.125C249.685 11.5046 248.913 8.94218 247.465 6.75675C246.017 4.57133 243.957 2.85951 241.542 1.83453C239.126 0.809546 236.463 0.516683 233.882 0.992419C231.301 1.46815 228.917 2.69147 227.028 4.50999L179.466 50.1812C108.664 118.158 48.8369 196.677 2.11373 282.944C0.964078 284.975 0.367442 287.272 0.38324 289.605C0.399039 291.938 1.02672 294.226 2.20377 296.241C3.38082 298.257 5.06616 299.929 7.09195 301.092C9.11775 302.255 11.4133 302.867 13.75 302.869H129.042V494.875C129.039 497.466 129.791 500.001 131.205 502.173C132.62 504.345 134.637 506.059 137.01 507.106C139.383 508.153 142.01 508.489 144.571 508.072C147.131 507.655 149.516 506.503 151.432 504.757L172.698 485.394C247.19 417.643 310.406 338.487 359.975 250.894L373.136 227.658C374.292 225.626 374.894 223.327 374.882 220.99C374.87 218.653 374.243 216.361 373.065 214.341C371.887 212.322 370.199 210.646 368.17 209.482C366.141 208.318 363.841 207.706 361.5 207.707H249.685V14.125Z" />
+        </svg>
+      )}
+      Get {config?.appName}
+    </button>
+  );
+};
+
+export default ButtonCheckout;
+`}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/components/ButtonAccount.tsx</CodeInline> file
+                </li>
+                <DiffBlock lang="typescript" title="/components/ButtonAccount.tsx" added={[23]} removed={[20, 21, 22]}>{`/* eslint-disable @next/next/no-img-element */
+"use client";
+
+import { useState } from "react";
+import { Popover, Transition } from "@headlessui/react";
+import { useSession, signOut } from "next-auth/react";
+import apiClient from "@/libs/api";
+
+const ButtonAccount = () => {
+  const { data: session, status } = useSession();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSignOut = () => {
+    signOut({ callbackUrl: "/" });
+  };
+  const handleBilling = async () => {
+    setIsLoading(true);
+
+    try {
+      const { url } = await apiClient.post("/stripe/create-portal", {
+        returnUrl: window.location.href,
+      });
+      const { url } = await apiClient.post("/lemonsqueezy/create-portal");
+
+      window.location.href = url;
+    } catch (e) {
+      console.error(e);
+    }
+
+    setIsLoading(false);
+  };
+
+  // Don't show anything if not authenticated (we don't have any info about the user)
+  if (status === "unauthenticated") return null;
+
+  return (
+    <Popover className="relative z-10">
+      {({ open }) => (
+        <>
+          <Popover.Button className="btn">
+            {session?.user?.image ? (
+              <img
+                src={session?.user?.image}
+                alt={session?.user?.name || "Account"}
+                className="w-6 h-6 rounded-full shrink-0"
+                referrerPolicy="no-referrer"
+                width={24}
+                height={24}
+              />
+            ) : (
+              <span className="w-6 h-6 bg-base-300 flex justify-center items-center rounded-full shrink-0">
+                {session?.user?.name?.charAt(0) ||
+                  session?.user?.email?.charAt(0)}
+              </span>
+            )}
+
+            {session?.user?.name || "Account"}
+
+            {isLoading ? (
+              <span className="loading loading-spinner loading-xs"></span>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                className={\`w-5 h-5 duration-200 opacity-50 \${
+                    open ? "transform rotate-180 " : ""
+                  }\`}
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            )}
+          </Popover.Button>
+          <Transition
+            enter="transition duration-100 ease-out"
+            enterFrom="transform scale-95 opacity-0"
+            enterTo="transform scale-100 opacity-100"
+            leave="transition duration-75 ease-out"
+            leaveFrom="transform scale-100 opacity-100"
+            leaveTo="transform scale-95 opacity-0"
+          >
+            <Popover.Panel className="absolute left-0 z-10 mt-3 w-screen max-w-[16rem] transform">
+              <div className="overflow-hidden rounded-xl shadow-xl ring-1 ring-base-content ring-opacity-5 bg-base-100 p-1">
+                <div className="space-y-0.5 text-sm">
+                  <button
+                    className="flex items-center gap-2 hover:bg-base-300 duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
+                    onClick={handleBilling}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      className="w-5 h-5"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M2.5 4A1.5 1.5 0 001 5.5V6h18v-.5A1.5 1.5 0 0017.5 4h-15zM19 8.5H1v6A1.5 1.5 0 002.5 16h15a1.5 1.5 0 001.5-1.5v-6zM3 13.25a.75.75 0 01.75-.75h1.5a.75.75 0 010 1.5h-1.5a.75.75 0 01-.75-.75zm4.75-.75a.75.75 0 000 1.5h3.5a.75.75 0 000-1.5h-3.5z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    Billing
+                  </button>
+                  <button
+                    className="flex items-center gap-2 hover:bg-error/20 hover:text-error duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
+                    onClick={handleSignOut}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      className="w-5 h-5"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M3 4.25A2.25 2.25 0 015.25 2h5.5A2.25 2.25 0 0113 4.25v2a.75.75 0 01-1.5 0v-2a.75.75 0 00-.75-.75h-5.5a.75.75 0 00-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 00.75-.75v-2a.75.75 0 011.5 0v2A2.25 2.25 0 0110.75 18h-5.5A2.25 2.25 0 013 15.75V4.25z"
+                        clipRule="evenodd"
+                      />
+                      <path
+                        fillRule="evenodd"
+                        d="M6 10a.75.75 0 01.75-.75h9.546l-1.048-.943a.75.75 0 111.004-1.114l2.5 2.25a.75.75 0 010 1.114l-2.5 2.25a.75.75 0 11-1.004-1.114l1.048-.943H6.75A.75.75 0 016 10z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    Logout
+                  </button>
+                </div>
+              </div>
+            </Popover.Panel>
+          </Transition>
+        </>
+      )}
+    </Popover>
+  );
+};
+
+export default ButtonAccount;`}</DiffBlock>
+                <li className="list-item">
+                  Create a <CodeInline>/libs/lemonsqueezy.ts</CodeInline> file
+                </li>
+                <CodeBlock lang="typescript" title="/libs/lemonsqueezy.ts">{`import {
+  createCheckout,
+  getCustomer,
+  lemonSqueezySetup,
+} from "@lemonsqueezy/lemonsqueezy.js";
+
+// This is used to create a Lemon Squeezy Checkout for one-time payments. It's usually triggered with the <ButtonCheckout /> component. Webhooks are used to update the user's state in the database.
+export const createLemonSqueezyCheckout = async ({
+  user,
+  redirectUrl,
+  variantId,
+  discountCode,
+}) => {
+  try {
+    lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY });
+
+    const storeId = process.env.LEMONSQUEEZY_STORE_ID;
+
+    const newCheckout = {
+      productOptions: {
+        redirectUrl,
+      },
+      checkoutData: {
+        discountCode,
+        email: user?.email,
+        name: user?.name,
+        custom: {
+          userId: user?._id.toString(),
+        },
+      },
+    };
+
+    const { data, error } = await createCheckout(
+      storeId,
+      variantId,
+      newCheckout
+    );
+
+    if (error) {
+      throw error;
+    }
+
+    return data.data.attributes.url;
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+};
+
+// This is used to create Customer Portal sessions, so users can manage their subscriptions (payment methods, cancel, etc..)
+export const createCustomerPortal = async ({ customerId }) => {
+  try {
+    lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY });
+
+    const { data, error } = await getCustomer(customerId);
+
+    if (error) {
+      throw error;
+    }
+
+    return data.data.attributes.urls.customer_portal;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+};`}</CodeBlock>
+                <li className="list-none">
+                  Create an API route for creating a Checkout session
+                </li>
+                <CodeBlock lang="typescript" title="/app/api/lemonsqueezy/create-checkout/route.ts">{`import { createLemonSqueezyCheckout } from "@/libs/lemonsqueezy";
+import connectMongo from "@/libs/mongoose";
+import { authOptions } from "@/libs/next-auth";
+import User from "@/models/User";
+import { getServerSession } from "next-auth/next";
+import { NextRequest, NextResponse } from "next/server";
+
+// This function is used to create a Lemon Squuezy Checkout Session (one-time payment or subscription)
+// It's called by the <ButtonCheckout /> component
+// By default, it doesn't force users to be authenticated. But if they are, it will prefill the Checkout data with their email and/or credit card
+export async function POST(req) {
+  const body = await req.json();
+
+  if (!body.variantId) {
+    return NextResponse.json(
+      { error: "Variant ID is required" },
+      { status: 400 }
+    );
+  } else if (!body.redirectUrl) {
+    return NextResponse.json(
+      { error: "Redirect URL is required" },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const session = await getServerSession(authOptions);
+
+    await connectMongo();
+
+    const user = await User.findById(session?.user?.id);
+
+    const { variantId, redirectUrl } = body;
+
+    const checkoutURL = await createLemonSqueezyCheckout({
+      variantId,
+      redirectUrl,
+      // If user is logged in, this will automatically prefill Checkout data like email and/or credit card for faster checkout
+      user,
+      // If you send coupons from the frontend, you can pass it here
+      // discountCode: body.discountCode,
+    });
+
+    return NextResponse.json({ url: checkoutURL });
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json({ error: e?.message }, { status: 500 });
+  }
+}
+`}</CodeBlock>
+                <li className="list-item">
+                  Create an API route for creating a Customer Portal session
+                </li>
+                <CodeBlock lang="typescript" title="/app/api/lemonsqueezy/create-portal/route.ts">{`import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/libs/next-auth";
+import connectMongo from "@/libs/mongoose";
+import User from "@/models/User";
+import { createCustomerPortal } from "@/libs/lemonsqueezy";
+
+export async function POST() {
+  const session = await getServerSession(authOptions);
+
+  if (session) {
+    try {
+      await connectMongo();
+
+      const { id } = session.user;
+
+      const user = await User.findById(id);
+
+      if (!user?.customerId) {
+        return NextResponse.json(
+          {
+            error:
+              "You don't have a billing account yet. Make a purchase first.",
+          },
+          { status: 400 }
+        );
+      }
+
+      const url = await createCustomerPortal({
+        customerId: user.customerId,
+      });
+
+      return NextResponse.json({
+        url,
+      });
+    } catch (e) {
+      console.error(e);
+      return NextResponse.json({ error: e?.message }, { status: 500 });
+    }
+  } else {
+  // Not Signed in
+  return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  }
+}
+`}</CodeBlock>
+                <li className="list-item">
+                  Add your webhook URL on <Link className="link link-primary" href="https://app.lemonsqueezy.com/settings/webhooks">Settings &gt; Webhooks</Link>
+                </li>
+                <li className="list-item">
+                  Create an API route for your Lemon Sqeeuzy webhook
+                </li>
+                <CodeBlock lang="typescript" title="/app/api/webhook/lemonsqueezy/route.ts">{`import { NextResponse } from "next/server";
+import { headers } from "next/headers";
+import connectMongo from "@/libs/mongoose";
+import crypto from "crypto";
+import config from "@/config";
+import User from "@/models/User";
+
+// This is where we receive LemonSqueezy webhook events
+// It used to update the user data, send emails, etc...
+// By default, it'll store the user in the database
+// See more: https://shipfa.st/docs/features/payments
+export async function POST(req) {
+  const secret = process.env.LEMONSQUEEZY_SIGNING_SECRET;
+  if (!secret) {
+    return new Response("LEMONSQUEEZY_SIGNING_SECRET is required.", {
+      status: 400,
+    });
+  }
+
+  await connectMongo();
+
+  // Verify the signature
+  const text = await req.text();
+
+  const hmac = crypto.createHmac("sha256", secret);
+  const digest = Buffer.from(hmac.update(text).digest("hex"), "utf8");
+  const signature = Buffer.from(headers().get("x-signature"), "utf8");
+
+  if (!crypto.timingSafeEqual(digest, signature)) {
+    return new Response("Invalid signature.", {
+      status: 400,
+    });
+  }
+
+  // Get the payload
+  const payload = JSON.parse(text);
+
+  const eventName = payload.meta.event_name;
+  const customerId = payload.data.attributes.customer_id.toString();
+
+  try {
+    switch (eventName) {
+      case "order_created": {
+        // ✅ Grant access to the product
+        const userId = payload.meta?.custom_data?.userId;
+
+        const email = payload.data.attributes.user_email;
+        const name = payload.data.attributes.user_name;
+        const variantId =
+          payload.data.attributes.first_order_item.variant_id.toString();
+
+        const plan = config.lemonsqueezy.plans.find(
+          (p) => p.variantId === variantId
+        );
+        if (!plan) {
+          throw new Error("Plan not found for variantId:", variantId);
+        }
+
+        let user;
+
+        // Get or create the user. userId is normally pass in the checkout session (clientReferenceID) to identify the user when we get the webhook event
+        if (userId) {
+          user = await User.findById(userId);
+        } else if (email) {
+          user = await User.findOne({ email });
+
+          if (!user) {
+            user = await User.create({
+              email,
+              name,
+            });
+
+            await user.save();
+          }
+        } else {
+          throw new Error("No user found");
+        }
+
+        // Update user data + Grant user access to your product. It's a boolean in the database, but could be a number of credits, etc...
+        user.variantId = variantId;
+        user.customerId = customerId;
+        user.hasAccess = true;
+        await user.save();
+
+        // Extra: send email with user link, product page, etc...
+        // try {
+        //   await sendEmail(...);
+        // } catch (e) {
+        //   console.error("Email issue:" + e?.message);
+        // }
+
+        break;
+      }
+
+      case "subscription_cancelled": {
+        // The customer subscription stopped
+        // ❌ Revoke access to the product
+
+        const user = await User.findOne({ customerId });
+
+        // Revoke access to your product
+        user.hasAccess = false;
+        await user.save();
+
+        break;
+      }
+
+      default:
+      // Unhandled event type
+    }
+  } catch (e) {
+    console.error("lemonsqueezy error: ", e.message);
+  }
+
+  return NextResponse.json({});
+}
+`}</CodeBlock>
+              </ul>
+              <h2 id="supabase-setup" className={styles.h2}>Supabase Setup</h2>
+              <p className="text-base-content font-medium">
+                Coming Soon
+              </p>
+            </div>
+          </>
         )
       },
       {
@@ -1173,7 +2250,24 @@ alter table public.leads enable row level security;`}</CodeBlock>
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "customer support", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                ShipFast uses Crisp for the support button if it has been setup else it defaults to using the support email in <CodeInline>/config.ts</CodeInline>.
+              </p>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a <Link className="link link-primary" href="https://crisp.chat/en/">Crisp account</Link>
+                </li>
+                <li className="list-item">
+                  Create a new website and copy the website ID. You can find it in the Integrations menu, in the HTML option. It’s called <CodeInline>CRISP_WEBSITE_ID</CodeInline>.
+                </li>
+                <li className="list-item">
+                  Paste your Crisp website ID in <CodeInline>crisp.id</CodeInline> in the <CodeInline>/config.ts</CodeInline> file.
+                </li>
+              </ul>
+            </div>
+          </>
         )
       },
       {
@@ -1183,7 +2277,22 @@ alter table public.leads enable row level security;`}</CodeBlock>
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "error handling", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                typescript errors are handled gracefully in the <CodeInline>/app/error.tsx</CodeInline> high-level component. Error 404 (not found) is handled gracefully in the <CodeInline>/app/not-found.tsx</CodeInline> high-level component.
+              </p>
+              <p className="text-base-content font-medium">
+                When an error occurs, a beautiful page is shown and users can reach out to support through the <CodeInline>{`<ButtonSupport />`}</CodeInline> component.
+              </p>
+              <p className="text-base-content font-medium">
+                By default, it will open the Crisp customer chat (if <CodeInline>crisp.id</CodeInline> is present in <CodeInline>/config.ts</CodeInline>). Here&apos;s the <Link className="link link-primary" href="https://shipfast.guide/js/guides/customer-support">tutorial to set up Crisp</Link>.
+              </p>
+              <p className="text-base-content font-medium">
+                If <CodeInline>crisp.id</CodeInline> is not setup in the <CodeInline>/config.ts</CodeInline> file, it will open the user&apos;s mail client (<CodeInline>mailto:</CodeInline>) and let the them send an email to your support email (<CodeInline>mailgun.supportEmail</CodeInline> in <CodeInline>/config.ts</CodeInline>)
+              </p>
+            </div>
+          </>
         )
       },
       {
@@ -1193,7 +2302,113 @@ alter table public.leads enable row level security;`}</CodeBlock>
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "analytics", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#plausible">Plausible</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#simple-analytics">Simple Analytics</Link>
+                  </li>
+                  <li className="list-item">
+                    <Link href="#fathom-analytics">Fathom Analytics</Link>
+                  </li>
+                </ul>
+              </div>
+              <h2 id="plausible" className={styles.h2}>Plausible</h2>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new site on <Link className="link link-primary" href="https://plausible.io/">Plausible</Link>
+                </li>
+                <li className="list-item">
+                  Plausible script is already added in the main <CodeInline>/app/layout.tsx</CodeInline> file.
+                </li>
+                <CodeBlock lang="typescript" title="/app/layout.tsx">{`<head>
+  <PlausibleProvider domain={config.domainName} />
+</head>`}</CodeBlock>
+                <li className="list-item">
+                  You have to set <CodeInline>domainName</CodeInline> in the <CodeInline>/config.ts</CodeInline> file.
+                </li>
+              </ul>
+              <p className="text-base-content font-medium">
+                Props: <Link className="link link-primary" href="https://www.npmjs.com/package/next-plausible#plausibleprovider-props">https://www.npmjs.com/package/next-plausible#plausibleprovider-props</Link>
+              </p>
+              <h2 id="simple-analytics" className={styles.h2}>Simple Analytics</h2>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new site on <Link className="link link-primary" href="https://www.simpleanalytics.com/?referral=soyab">Simple Analytics</Link> (You can get 1 month free if you accept it)
+                </li>
+                <li className="list-item">
+                  Remove the Plausible script and add this after the <CodeInline>&lt;body&gt;</CodeInline> tag in the <CodeInline>/app/layout.tsx</CodeInline> file.
+                </li>
+                <CodeBlock lang="typescript" title="/app/layout.tsx">{`<Script src="https://scripts.simpleanalyticscdn.com/latest.js" />`}</CodeBlock>
+              </ul>
+              <p className="text-base-content font-medium">
+                Docs: <Link className="link link-primary" href="https://docs.simpleanalytics.com/">https://docs.simpleanalytics.com/</Link>
+              </p>
+              <h2 id="fathom-analytics" className={styles.h2}>Fathom Analytics</h2>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Create a new site on <Link className="link link-primary" href="https://usefathom.com/ref/DKBOJB">Fathom Analytics</Link> (Get $10 when you sign up with this link)
+                </li>
+                <li className="list-item">
+                  Install fathom-client
+                </li>
+                <CodeBlock lang="shell" title="Terminal">{`npm i fathom-client`}</CodeBlock>
+                <li className="list-item">
+                  Create a Fathom component <CodeInline>/components/Fathom.tsx</CodeInline>
+                </li>
+                <CodeBlock lang="typescript" title="/components/Fathom.tsx">{`"use client";
+
+import { load, trackPageview } from "fathom-client";
+import { useEffect, Suspense } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+
+function TrackPageView() {
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+
+    // Load the Fathom script on mount
+    useEffect(() => {
+        load("MY_FATHOM_ID", {
+            auto: false,
+        });
+    }, []);
+
+    // Record a pageview when route changes
+    useEffect(() => {
+        if (!pathname) return;
+
+        trackPageview({
+            url: pathname + searchParams.toString(),
+            referrer: document.referrer,
+        });
+    }, [pathname, searchParams]);
+
+    return <></>;
+}
+
+export default function Fathom() {
+    return (
+        <Suspense fallback={null}>
+            <TrackPageView />
+        </Suspense>
+    );
+}
+`}</CodeBlock>
+                <li className="list-item">
+                  Then use the component in the main <CodeInline>/app/layout.tsx</CodeInline> file replacing the Plausible script:
+                </li>
+                <CodeBlock lang="typescript" title="/app/layout.tsx">{`<Fathom />`}</CodeBlock>
+              </ul>
+              <p className="text-base-content font-medium">
+                Docs: <Link className="link link-primary" href="https://usefathom.com/docs">https://usefathom.com/docs</Link>
+              </p>
+            </div>
+          </>
         )
       }
     ]
@@ -1560,7 +2775,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
           <h2 id="templates" className={styles.h2}>TS Templates</h2>
           <div className="space-y-4 leading-relaxed">
             <h3 id="shipfast-guide-template" className={styles.h3}>ShipFast Guide Template (Coming Soon)</h3>
-            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide?msopen=/content/shipfast-guide-ts-zip">
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide/?msopen=/content/shipfast-guide-ts-zip">
               <div className="relative z-20 px-16 py-16  space-y-6 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
                   Download ShipFast Guide Template
@@ -1586,7 +2801,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
           </div>
           <div className="space-y-4 leading-relaxed">
             <h3 id="dashboard-template" className={styles.h3}>Dashboard Template (Coming Soon)</h3>
-            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide?msopen=/content/dashboard-ts-zip">
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.guide/?msopen=/content/dashboard-ts-zip">
               <div className="relative z-20 px-16 py-16  space-y-6 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
                   Download Dashboard Template
