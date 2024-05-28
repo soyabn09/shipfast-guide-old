@@ -3560,6 +3560,10 @@ const docs = [
   },
 ];
 
+const external = [
+    { href: "https://shipfa.st/?via=shipfast_guide", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
+];
+
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(true);
   const pathname = usePathname() ?? "/";

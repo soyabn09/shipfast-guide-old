@@ -2836,7 +2836,31 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "pricing", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A pricing section with ability to feature a plan. Just add a plan to your <CodeInline>/config.ts</CodeInline> file to show more.
+              </p>
+              <Image className="rounded-lg my-8" src="/pricing-component.png" alt="Pricing Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import Pricing from "@/components/Pricing";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Pricing />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Good, Better, Best is a good pricing strategy. Read more <Link className="link link-primary" href="https://hbr.org/2018/09/the-good-better-best-approach-to-pricing">here</Link>.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2846,7 +2870,64 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "blog", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Create an entire blog with a few clicks.
+              </p>
+              <h3 id="examples" className={styles.h3}>Examples</h3>
+              <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+                <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://byedispute.com/blog?via=shipfast_guide&ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      ByeDispute Blog
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/byedispute.png" alt="ByeDispute" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-purple-500/50 hover:border-purple-500 duration-100 cursor-pointer overflow-hidden" href="https://www.saylo.io/blog?aff=m7pRK&ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Saylo Blog
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/saylo.png" alt="Saylo" fill={true} />
+                </Link>
+              </div>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  <span className="font-bold">Pre-generated pages:</span> The <CodeInline>/blog</CodeInline> folder contains all the pages to make a professional blog. Authors, categories, articles, etc. are all pre-generated and linking are done automatically.
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">Centralized content:</span> The <CodeInline>/blog/_assets/content.tsx</CodeInline> file contains all the blog content (articles, authors, etc.). It&apos;s super easy to add/edit content.
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">Beautiful components:</span> The blog comes with 5 handy components like <CodeInline>{`<Avatar />`}</CodeInline> & <CodeInline>{`<CardArticle />`}</CodeInline> to make your life easier.
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">SEO-optimized:</span> The blog gets the best SEO practices out of the box. itemProp, schema markup, meta tags, etc. are all set up for you. Google Lighthouse score is close to 100/100.
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">Custom design:</span> The blog has pre-made classes to customize the design to your liking. It&apos;s also fully responsive and comes with 20+ themes.
+                </li>
+              </ul>
+              <Image className="rounded-lg my-8" src="/blog-component.png" alt="Blog Component" width={1000} height={500} />
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Submit your new articles to <Link className="link link-primary" href="https://search.google.com/search-console">Google Search Console</Link> to get indexed faster.
+                </li>
+                <li className="list-item">
+                  Run a Google Lighthouse test on your articles to see how well they&apos;re optimized for SEO.
+                </li>
+                <li className="list-item">
+                  All the blog content lies in the <CodeInline>/app/blog</CodeInline> folder to avoid cluttering your project. Remove it if you don&apos;t need it.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2856,7 +2937,31 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "faq", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A list of questions/answers to answer the most commonly asked questions.
+              </p>
+              <Image className="rounded-lg my-8" src="/faq-component.png" alt="FAQ Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import FAQ from "@/components/FAQ";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <FAQ />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Try to cover potential objections your visitors might have. For instance, if you&apos;re selling a course, you might want to add a question about the refund policy.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2866,7 +2971,34 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial small", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A beautiful & detailed testimonial to show love from your customer.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-small-component.png" alt="Testimonial Small Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import Testimonial1Small from "@/components/Testimonial1Small";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Testimonial1Small />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Don&apos;t ask users if they like your product. Instead ask how it changed in their lives after using it.
+                </li>
+                <li className="list-item">
+                  Highlight the most important part of the testimonial to avoid clutter.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2876,7 +3008,34 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial single", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A beautiful & detailed testimonial to show love from your customer.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-single-component.png" alt="Testimonial Single Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import Testimonial from "@/components/Testimonials1";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Testimonial />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Don&apos;t ask users if they like your product. Instead ask how it changed in their lives after using it.
+                </li>
+                <li className="list-item">
+                  Highlight the most important part of the testimonial to avoid clutter.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2886,7 +3045,34 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial triple", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                3 simple testimonials to show love from your customers.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-triple-component.png" alt="Testimonial Triple Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import Testimonials3 from "@/components/Testimonials3";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Testimonials3 />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Don&apos;t ask users if they like your product. Instead ask how it changed in their lives after using it.
+                </li>
+                <li className="list-item">
+                  Highlight the most important part of the testimonial to avoid clutter.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2896,7 +3082,37 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial grid", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                11 simple testimonials to show a lot of love from your customers. It supports videos to build even more trust with your users.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-grid-component.png" alt="Testimonial Grid Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import Testimonials11 from "@/components/Testimonials11";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Testimonials11 />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Don&apos;t ask users if they like your product. Instead ask how it changed in their lives after using it.
+                </li>
+                <li className="list-item">
+                  Highlight the most important part of the testimonial to avoid clutter.
+                </li>
+                <li className="list-item">
+                  2 or 3 video testimonials work like a charm.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2906,7 +3122,29 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial avatar", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A small testimonial showcase 5 pictures of your customers and a rating.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-avatar-component.png" alt="Testimonial Avatar Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/components/Hero.tsx">{`import TestimonialsAvatars from "./TestimonialsAvatars";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+	      ...
+        <TestimonialsAvatars />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2916,7 +3154,26 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "footer", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A simpler Footer with a logo, slogan and links.
+              </p>
+              <Image className="rounded-lg my-8" src="/footer-component.png" alt="Footer Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import Footer from "@/components/Footer";
+
+export default function Home() {
+  return (
+    <>
+	    <main>
+		    ...
+      </main>
+      <Footer />
+    </>
+  );
+}`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2926,7 +3183,40 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button lead", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Collect emails and automatically save them in the database. Perfect for a waitlist (if your product isn&apos;t ready yet) or a lead generation popup.
+              </p>
+              <p className="text-base-content font-medium">
+                It calls the <CodeInline>/api/lead/route.ts</CodeInline> API route to store the lead in the database.
+              </p>
+              <Callout type="warning">
+                A <Link className="link link-primary" href="/ts/guides/database">database</Link> is required to use this component.
+              </Callout>
+              <Image className="rounded-lg my-8" src="/button-lead-component.png" alt="Button Lead Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/components/Hero.tsx">{`import ButtonLead from "./ButtonLead";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+        ...
+        <ButtonLead />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  You can export the leads automatically using <Link className="link link-primary" href="http://pipedream.com/?via=soyab">Pipedream</Link>.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2936,7 +3226,38 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button checkout", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Opens a Stripe Checkout session. Perfect for a one-time payment or a subscription.
+              </p>
+              <p className="text-base-content font-medium">
+                Set <CodeInline>mode=&quot;payment&quot;</CodeInline> for one-time payments or <CodeInline>mode=&quot;subscription&quot;</CodeInline> for recurring payments like a monthly/yearly membership.
+              </p>
+              <p className="text-base-content font-medium">
+                By default the user must be logged in to checkout to prevent potential disputes like a fraudulent payment with a fake email. You can change that in the <CodeInline>/api/stripe/create-checkout/route.ts</CodeInline> API route
+              </p>
+              <p className="text-base-content font-medium">
+                This component is used to create <Link className="link link-primary" href="/ts/guide/stripe-payments">Stripe</Link> or <Link className="link link-primary" href="/ts/guide/lemon-squeezy-payments">Lemon Squeezy</Link> subscriptions and one-time payments.
+              </p>
+              <Image className="rounded-lg my-8" src="/button-checkout-component.png" alt="Button Checkout Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/components/Pricing.tsx">{`import ButtonCheckout from "./ButtonCheckout";
+
+const Pricing = () => {
+  return (
+    <>
+      <section>
+	      ...
+        <ButtonCheckout priceId={plan.priceId} />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Pricing;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2946,7 +3267,35 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button sign in", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A simple button to sign-in/sign-up users with our providers (Google & Magic Links).
+              </p>
+              <p className="text-base-content font-medium">
+                It automatically redirects user to <CodeInline>callbackUrl</CodeInline> (<CodeInline>config.auth.callbackUrl</CodeInline>) after login, which is normally a private page for users to manage their accounts.
+              </p>
+              <p className="text-base-content font-medium">
+                If the user is already logged in, it will show their profile picture & redirect them to <CodeInline>callbackUrl</CodeInline> immediately.
+              </p>
+              <Image className="rounded-lg my-8" src="/button-sign-in-component.png" alt="Button Sign In Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/components/Hero.tsx">{`import ButtonSignin from "./ButtonSignin";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+	      ...
+        <ButtonSignin />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2956,7 +3305,40 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button account", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A button with a dropdown menu to manage user account:
+              </p>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  <span className="font-bold">Billing:</span> Open a Stripe Customer Portal to manage their billing (cancel subscription, update payment method, etc.). You have to manually activate the Customer Portal in your <Link href="https://dashboard.stripe.com/test/settings/billing/portal">Stripe Dashboard</Link>. This is only available if the customer has a <CodeInline>customerId</CodeInline> (they made a purchase previously).
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">Logout:</span> sign out the user and go back to the homepage
+                </li>
+              </ul>
+              <p className="text-base-content font-medium">
+                It&apos;s automatically hidden if the user is not logged in. This component is used to handle <Link className="link link-primary" href="/ts/guide/stripe-payments">Stripe</Link> or <Link className="link link-primary" href="/ts/guide/lemon-squeezy-payments">Lemon Squeezy</Link> subscriptions and one-time payments.
+              </p>
+              <Image className="rounded-lg my-8" src="/button-account-component.png" alt="Button Account Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/dashboard/page.tsx">{`import ButtonAccount from "@/components/ButtonAccount";
+
+export const dynamic = "force-dynamic";
+
+export default async function Dashboard() {
+  return (
+    <main>
+      <section>
+	      ...
+        <ButtonAccount />
+        ...
+      </section>
+    </main>
+  );
+}`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2966,7 +3348,29 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button gradient", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A beautiful button with an animated gradient background. Perfect for AI tools!
+              </p>
+              <Image className="rounded-lg my-8" src="/button-gradient-component.png" alt="Button Gradient Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/components/Hero.tsx">{`import ButtonGradient from "./ButtonGradient";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+        ...
+        <ButtonGradient />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2976,7 +3380,29 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button popover", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                An animated button that pops over a menu. Use it when the user interface is getting crowded.
+              </p>
+              <Image className="rounded-lg my-8" src="/button-popover-component.png" alt="Button Popover Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/dashboard/page.tsx">{`import ButtonPopover from "@/components/ButtonPopover";
+
+export const dynamic = "force-dynamic";
+
+export default async function Dashboard() {
+  return (
+    <main>
+      <section>
+	      ...
+        <ButtonPopover />
+        ...
+      </section>
+    </main>
+  );
+}`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2986,7 +3412,83 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "better icon", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A better way to display simple SVG icons!
+              </p>
+              <Image className="rounded-lg my-8" src="/better-icon-component.png" alt="Better Icon Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/components/Hero.tsx">{`import BetterIcon from "./BetterIcon";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+        ...
+        <BetterIcon>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.5}
+            stroke="currentColor"
+            className="w-6 h-6"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46"
+            />
+          </svg>
+        </BetterIcon>
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+              <div className="divider"></div>
+              <div className="flex flex-col space-y-12 text-base-content/80 max-w-3xl">
+                <Link className="block relative border-2 rounded-xl border-dashed border-purple-500/50 hover:border-purple-500 duration-100 cursor-pointer overflow-hidden" href="https://heroicons.com/?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Heroicons
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/heroicons.jpg" alt="Heroicons" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-red-500/50 hover:border-red-500 duration-100 cursor-pointer overflow-hidden" href="https://lucide.dev/icons/?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Lucide Icons
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-red-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/lucide-icons.png" alt="Lucide Icons" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-yellow-500/50 hover:border-yellow-500 duration-100 cursor-pointer overflow-hidden" href="https://overflow-design.lemonsqueezy.com/?aff=m7pRK&ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Overflow Design
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/overflow-design.jpg" alt="Overflow Design" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.figma.com/community/file/1019353050314527791?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Figma - Doodle Icons
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/doodle-icons.png" alt="Doodle Icons" fill={true} />
+                </Link>
+              </div>
+            </div>
+          </>
         ),
       },
       {
@@ -2996,7 +3498,29 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "rating", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Showing your app rating. Looks good above a headline.
+              </p>
+              <Image className="rounded-lg my-8" src="/rating-component.png" alt="Rating Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/components/Hero.tsx">{`import TestimonialRating from "./TestimonialRating";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+        ...
+        <TestimonialRating />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -3011,6 +3535,466 @@ export default function Home() {
               <Callout type="info">
                 <p>Purchase the template <Link className="link" href="https://shipfast.guide/ts/templates">here</Link>.</p>
               </Callout>
+              <p className="text-base-content font-medium">
+                Get the same components used on this site in your own project.
+              </p>
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#sidebar">Sidebar</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#sidebar-code">Code</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#sidebar-usage">Usage</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#codeblock">Code Block</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#codeblock-install">Install</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#codeblock-code">Code</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#codeblock-usage">Usage</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#icons">Icons</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#icons-install">Install</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#icons-code">Code</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#icons-usage">Usage</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#search">Search</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#search-code-1-7">Headless UI 1.7</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#search-code-2-0">Headless UI 2.0</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#search-usage">Usage</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <h2 id="sidebar" className={styles.h2}>Sidebar</h2>
+              <h3 id="sidebar-code" className={styles.h3}>Code</h3>
+              <CodeBlock lang="typescript" title="/Sidebar.tsx">{`"use client";
+
+import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import config from "@/config";
+import Icons from "@/components/Icons";
+import logo from "@/app/icon.png";
+
+const docs = [
+    {
+        title: "Getting Started",
+        href: "/docs/getting-started",
+        icon: "Play",
+    },
+    {
+        slug: "tutorials",
+        title: "Tutorials",
+        href: "/docs/tutorials",
+        icon: "Book",
+        sub: [
+            {
+                title: "Ship in 5 minutes",
+                href: "/docs/tutorials/ship-in-5-minutes",
+            },
+        ],
+    },
+];
+
+const external = [
+    { href: "https://shipfa.st/?via=shipfast_guide", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
+];
+
+const Sidebar = () => {
+    const [isOpen, setIsOpen] = useState(true);
+    const pathname = usePathname() ?? '/';
+
+    const toggleSidebar = () => {
+        setIsOpen(!isOpen);
+    };
+
+    useEffect(() => {
+        setIsOpen(true);
+    }, [pathname]);
+
+    return (
+        <>
+        <div className={\`fixed z-50 sm:hidden \${isOpen ? "left-5 top-5" : "right-5 top-5"}\`}>
+            <button onClick={toggleSidebar} className="btn btn-sm btn-ghost btn-square bg-base-100">
+              <Icons name="Menu" width="20" />
+            </button>
+        </div>
+        <div className={\`overflow-y-auto overflow-x-visible pb-12 transform \${isOpen ? "-translate-x-full" : "w-full translate-x-0"} fixed z-40 flex h-full flex-col  border-r border-base-content/10 bg-base-100 p-4 transition-all sm:w-64 sm:translate-x-0\`}>
+          <div className="grid gap-2 py-4">
+            <div className="flex items-center space-x-2 rounded-lg">
+              <Link href="/" className="rounded-lg p-2 hover:bg-hover cursor-pointer">
+                <Image
+                  src={logo}
+                  alt={\`\${config.appName} logo\`}
+                  loading="lazy"
+                  width={24}
+                  height={24}
+                  decoding="async"
+                  data-nimg="1"
+                  className="scale-110"
+                  style={{ color: "transparent" }}
+                />
+              </Link>
+            </div>
+            {docs.map((item, index) => (
+              <div key={index}>
+                <NavLink href={item.href} isActive={pathname === item.href}>
+                  <Icons name={item.icon} />
+                  <span className="text-sm font-semibold">{item.title}</span>
+                </NavLink>
+                {item.sub && (
+                  <div className="my-1">
+                    {item.sub.map((subItem, subIndex) => (
+                      <SubLink key={subIndex} href={subItem.href} isActive={pathname === subItem.href}>
+                        <span>{subItem.title}</span>
+                      </SubLink>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="mb-4 border-t border-base-content/10"></div>
+          <ExternalLinks />
+        </div>
+      </>
+    );
+  };
+
+const NavLink = ({ href, isActive, children }: { href: string; isActive: boolean; children: React.ReactNode }) => {
+  return (
+    <Link
+      className={\`flex items-center space-x-3 \${isActive ? "text-base-content" : "text-base-content/50"} rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content\`}
+      href={href}
+    >
+      {children}
+    </Link>
+  );
+};
+
+const SubLink = ({ href, isActive, children }: { href: string; isActive: boolean; children: React.ReactNode }) => {
+  return (
+    <Link
+      className={\`ml-[17px] pl-[21px] flex items-center border-l text-sm \${isActive ? "text-base-content border-base-content" : "text-base-content/50 border-l-base-content/10 hover:border-l-base-content/50"} py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content active:border-l-base-content space-x-3\`}
+      href={href}
+    >
+      {children}
+    </Link>
+  );
+};
+
+const ExternalLinks = () => {
+  return (
+    <div className="grid gap-1">
+      {external.map((link, index) => (
+        <Link
+          key={index}
+          href={link.href}
+          target={link.target}
+          className="flex items-center justify-between rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out text-base-content/60 hover:bg-hover hover:text-base-content active:bg-active active:text-base-content"
+        >
+          <div className="flex items-center space-x-3">
+            <Icons name={link.icon} />
+            <span className="text-sm font-medium">{link.text}</span>
+          </div>
+          <p>↗</p>
+        </Link>
+      ))}
+    </div>
+  );
+};
+
+export default Sidebar;`}</CodeBlock>
+              <h3 id="sidebar-usage" className={styles.h3}>Usage</h3>
+              <CodeBlock lang="typescript" title="/layout.tsx">{`<Suspense>
+  <Sidebar />
+</Suspense>`}</CodeBlock>
+              <h2 id="codeblock" className={styles.h2}>Code Block</h2>
+              <h3 id="codeblock-install" className={styles.h3}>Install</h3>
+              <CodeBlock lang="shell" title="Terminal">{`npm i @stianlarsen/copy-to-clipboard`}</CodeBlock>
+              <h3 id="codeblock-code" className={styles.h3}>Code</h3>
+              <CodeBlock lang="typescript" title="/CodeBlock.tsx">{`"use client";
+
+import { default as SyntaxHighlighter } from "react-syntax-highlighter";
+import { a11yDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
+import { copy } from "@stianlarsen/copy-to-clipboard";
+import Icons from "./Icons";
+
+const CodeBlock = ({ children, lang, title }: { children: any, lang: string, title: string }) => {
+    return (
+        <div className="text-sm bg-base-100 rounded-lg overflow-hidden border border-base-content/20">
+            <div className="px-4 py-2 flex justify-between items-center border-b border-base-content/20">
+                <p className="text-base-content/60">{title}</p>
+                <button
+                    className="btn btn-sm btn-square text-base-content btn-ghost"
+                    onClick={() => copy(children)}
+                >
+                    <Icons name="Copy" />
+                </button>
+            </div>
+            <SyntaxHighlighter
+                style={a11yDark}
+                language={lang}
+                showLineNumbers={true}
+                useInlineStyles={true}
+                wrapLines={true}
+                lineNumberStyle={{ color: "#7d7d7d" }}
+                PreTag={({ children }) => <pre style={{ display: "block", overflowX: "auto", background: "#2b2b2b", color: "#f8f8f2", padding: "1.25rem" }}>{children}</pre>}
+            >
+                {children}
+            </SyntaxHighlighter>
+        </div>
+    );
+};
+
+export default CodeBlock;`}</CodeBlock>
+              <h3 id="codeblock-usage" className={styles.h3}>Usage</h3>
+              <CodeBlock lang="typescript" title="/page.tsx">{`<CodeBlock lang="shell" title="Terminal">{\`npm i next\`}</CodeBlock>`}</CodeBlock>
+              <h2 id="icons" className={styles.h2}>Icons</h2>
+              <h3 id="icons-install" className={styles.h3}>Install</h3>
+              <CodeBlock lang="shell" title="Terminal">{`npm i lucide-react`}</CodeBlock>
+              <h3 id="icons-code" className={styles.h3}>Code</h3>
+              <CodeBlock lang="typescript" title="/components/Icons.tsx">{`import { icons } from 'lucide-react';
+
+const Icons = ({ name, width = "18", className = "" }: { name: string, width?: string, className?: string }) => {
+    const LucideIcon = icons[name as keyof typeof icons];
+
+    return <LucideIcon width={width} height={24} className={className} />;
+};
+
+export default Icons;`}</CodeBlock>
+              <h3 id="icons-usage" className={styles.h3}>Usage</h3>
+              <CodeBlock lang="typescript" title="/page.tsx">{`<Icon name="Menu" width="20" /> // The menu button icon for open and close the sidebar
+<Icon name={item.icon} /> // The sidebar icons for each category
+<Icon name="Copy" /> // The copy icon for the code block`}</CodeBlock>
+              <h2 id="search" className={styles.h2}>Search</h2>
+              <h3 id="search-code-1-7" className={styles.h3}>Headless UI 1.7</h3>
+              <CodeBlock lang="typescript" title="/Search.tsx">{`"use client";
+
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Combobox } from "@headlessui/react";
+
+const docs = [
+    {
+        slug: "get-started",
+        title: "Get Started",
+        href: "/docs/get-started",
+    },
+    {
+        slug: "tutorials",
+        title: "Tutorials",
+        href: "/docs/tutorials",
+        sub: [
+            {
+                slug: "ship-in-5-minutes",
+                title: "Ship In 5 Minutes",
+                href: "/docs/tutorials/ship-in-5-minutes",
+            },
+        ],
+    },
+];
+
+
+const Search = () => {
+    const { push } = useRouter();
+    const [options, setOptions] = useState([]);
+
+    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        filterOptions(event.target.value);
+    };
+
+    const filterOptions = (query: string) => {
+        if (query == undefined || query == "") {
+            setOptions([]);
+            return;
+        }
+
+        const filteredOptions: any[] = [];
+
+        const filterRecursively = (docsArray: any[], isSubOption = false) => {
+            docsArray.forEach((option: any) => {
+                if (option.title.toLowerCase().includes(query.toLowerCase()) ||
+                    option.slug.toLowerCase().includes(query.toLowerCase())) {
+                    filteredOptions.push({ ...option, isSubOption });
+                }
+                if (option.sub) {
+                    filterRecursively(option.sub, true);
+                }
+            });
+        };
+
+        filterRecursively(docs);
+
+        setOptions(filteredOptions);
+    };
+
+    const handleSelectionChange = (change: string) => {
+        if (change == undefined || change == "") return;
+        const selected = options.find((option) => option.slug == change);
+        push(selected.href);
+    };
+
+    return (
+        <div className="z-50 max-md:hidden fixed top-6 right-6" >
+            <div className="items-center justify-start gap-4 lg:gap-12">
+                <div className="w-72 z-10">
+                    <div className="relative">
+                        <div className="relative w-full cursor-default rounded-lg bg-base-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-base-100/20 focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm group">
+                            <Combobox onChange={handleSelectionChange}>
+                                <Combobox.Input onChange={handleInputChange} className="bg-base-100 w-full py-3 pl-10 pr-3 text-sm leading-5 text-base-content border border-base-content/20 rounded-lg focus:ring-0 focus:outline-primary" placeholder="Search" />
+                                <Combobox.Button data-headlessui-state="" className="absolute inset-y-0 left-0 flex items-center pl-3 text-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-base-content/80"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                                </Combobox.Button>
+                                <Combobox.Options as="ul" className="z-50 absolute mt-1 max-h-96 w-full overflow-auto rounded-lg bg-base-100 py-1 text-base shadow-lg ring-1 ring-base-content ring-opacity-20 focus:outline-none sm:text-sm">
+                                    {options.map((option) => (
+                                        <Combobox.Option as="li" key={option.slug} value={option.slug} className="relative cursor-pointer select-none py-2 px-4 text-base-content-secondary data-[focus]:bg-[#4a4949]">
+                                            <p className={option.isSubOption ? "border-l border-base-content/20 pl-3 ml-3 truncate font-normal" : "truncate font-normal"}>{option.title}</p>
+                                        </Combobox.Option>
+                                    ))}
+                                </Combobox.Options>
+                            </Combobox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div >
+    );
+};
+
+export default Search;`}</CodeBlock>
+              <h3 id="search-code-2-0" className={styles.h3}>Headless UI 2.0</h3>
+              <CodeBlock lang="typescript" title="/Search.tsx">{`"use client";
+
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Combobox, ComboboxInput, ComboboxButton, ComboboxOptions, ComboboxOption } from "@headlessui/react";
+
+const docs = [
+    {
+        slug: "get-started",
+        title: "Get Started",
+        href: "/docs/get-started",
+    },
+    {
+        slug: "tutorials",
+        title: "Tutorials",
+        href: "/docs/tutorials",
+        sub: [
+            {
+                slug: "ship-in-5-minutes",
+                title: "Ship In 5 Minutes",
+                href: "/docs/tutorials/ship-in-5-minutes",
+            },
+        ],
+    },
+];
+
+
+const Search = () => {
+    const { push } = useRouter();
+    const [options, setOptions] = useState([]);
+
+    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        filterOptions(event.target.value);
+    };
+
+    const filterOptions = (query: string) => {
+        if (query == undefined || query == "") {
+            setOptions([]);
+            return;
+        }
+
+        const filteredOptions: any[] = [];
+
+        const filterRecursively = (docsArray: any[], isSubOption = false) => {
+            docsArray.forEach((option: any) => {
+                if (option.title.toLowerCase().includes(query.toLowerCase()) ||
+                    option.slug.toLowerCase().includes(query.toLowerCase())) {
+                    filteredOptions.push({ ...option, isSubOption });
+                }
+                if (option.sub) {
+                    filterRecursively(option.sub, true);
+                }
+            });
+        };
+
+        filterRecursively(docs);
+
+        setOptions(filteredOptions);
+    };
+
+    const handleSelectionChange = (change: string) => {
+        if (change == undefined || change == "") return;
+        const selected = options.find((option) => option.slug == change);
+        push(selected.href);
+    };
+
+    return (
+        <div className="z-50 max-md:hidden fixed top-6 right-6" >
+            <div className="items-center justify-start gap-4 lg:gap-12">
+                <div className="w-72 z-10">
+                    <div className="relative">
+                        <div className="relative w-full cursor-default rounded-lg bg-base-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-base-100/20 focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm group">
+                            <Combobox onChange={handleSelectionChange}>
+                                <ComboboxInput onChange={handleInputChange} className="bg-base-100 w-full py-3 pl-10 pr-3 text-sm leading-5 text-base-content border border-base-content/20 rounded-lg focus:ring-0 focus:outline-primary" placeholder="Search" />
+                                <ComboboxButton data-headlessui-state="" className="absolute inset-y-0 left-0 flex items-center pl-3 text-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-base-content/80"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                                </ComboboxButton>
+                                <ComboboxOptions as="ul" className="z-50 absolute mt-1 max-h-96 w-full overflow-auto rounded-lg bg-base-100 py-1 text-base shadow-lg ring-1 ring-base-content ring-opacity-20 focus:outline-none sm:text-sm">
+                                    {options.map((option) => (
+                                        <ComboboxOption as="li" key={option.slug} value={option.slug} className="relative cursor-pointer select-none py-2 px-4 text-base-content-secondary data-[focus]:bg-[#4a4949]">
+                                            <p className={option.isSubOption ? "border-l border-base-content/20 pl-3 ml-3 truncate font-normal" : "truncate font-normal"}>{option.title}</p>
+                                        </ComboboxOption>
+                                    ))}
+                                </ComboboxOptions>
+                            </Combobox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div >
+    );
+};
+
+export default Search;`}</CodeBlock>
+              <h3 id="search-usage" className={styles.h3}>Usage</h3>
+              <CodeBlock lang="typescript" title="/page.tsx">{`<Suspense>
+  <Sidebar />
+  <Search />
+</Suspense>`}</CodeBlock>
             </div>
           </>
         ),
