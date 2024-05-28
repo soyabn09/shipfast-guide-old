@@ -3280,7 +3280,29 @@ export default async function Dashboard() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button gradient", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A beautiful button with an animated gradient background. Perfect for AI tools!
+              </p>
+              <Image className="rounded-lg my-8" src="/button-gradient-component.png" alt="Button Gradient Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/components/Hero.js">{`import ButtonGradient from "./ButtonGradient";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+        ...
+        <ButtonGradient />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -3290,7 +3312,29 @@ export default async function Dashboard() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button popover", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                An animated button that pops over a menu. Use it when the user interface is getting crowded.
+              </p>
+              <Image className="rounded-lg my-8" src="/button-popover-component.png" alt="Button Popover Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/dashboard/page.js">{`import ButtonPopover from "@/components/ButtonPopover";
+
+export const dynamic = "force-dynamic";
+
+export default async function Dashboard() {
+  return (
+    <main>
+      <section>
+	      ...
+        <ButtonPopover />
+        ...
+      </section>
+    </main>
+  );
+}`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -3300,7 +3344,83 @@ export default async function Dashboard() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "better icon", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A better way to display simple SVG icons!
+              </p>
+              <Image className="rounded-lg my-8" src="/better-icon-component.png" alt="Better Icon Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/components/Hero.js">{`import BetterIcon from "./BetterIcon";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+        ...
+        <BetterIcon>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.5}
+            stroke="currentColor"
+            className="w-6 h-6"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46"
+            />
+          </svg>
+        </BetterIcon>
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+              <div className="divider"></div>
+              <div className="flex flex-col space-y-12 text-base-content/80 max-w-3xl">
+                <Link className="block relative border-2 rounded-xl border-dashed border-purple-500/50 hover:border-purple-500 duration-100 cursor-pointer overflow-hidden" href="https://heroicons.com/?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Heroicons
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/heroicons.jpg" alt="Heroicons" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-red-500/50 hover:border-red-500 duration-100 cursor-pointer overflow-hidden" href="https://lucide.dev/icons/?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Lucide Icons
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-red-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/lucide-icons.png" alt="Lucide Icons" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-yellow-500/50 hover:border-yellow-500 duration-100 cursor-pointer overflow-hidden" href="https://overflow-design.lemonsqueezy.com/?aff=m7pRK&ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Overflow Design
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/overflow-design.jpg" alt="Overflow Design" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.figma.com/community/file/1019353050314527791?ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Figma - Doodle Icons
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/doodle-icons.png" alt="Doodle Icons" fill={true} />
+                </Link>
+              </div>
+            </div>
+          </>
         ),
       },
       {
@@ -3310,7 +3430,29 @@ export default async function Dashboard() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "rating", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Showing your app rating. Looks good above a headline.
+              </p>
+              <Image className="rounded-lg my-8" src="/rating-component.png" alt="Rating Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/components/Hero.js">{`import TestimonialRating from "./TestimonialRating";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+        ...
+        <TestimonialRating />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -3323,8 +3465,70 @@ export default async function Dashboard() {
           <>
             <div className="space-y-4 leading-relaxed">
               <Callout type="info">
-                <p>Purchase the template<Link className="link" href="https://shipfast.guide/js/templates">here</Link>.</p>
+                <p>Purchase the template <Link className="link" href="https://shipfast.guide/js/templates">here</Link>.</p>
               </Callout>
+              <p className="text-base-content font-medium">
+                Get the same components used on this site in your own project.
+              </p>
+              <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+                <h3 className={styles.toc}>Table of Contents:</h3>
+                <ul className="space-y-2 leading-relaxed">
+                  <li className="list-item">
+                    <Link href="#sidebar">Sidebar</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#sidebar-code">Code</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#sidebar-usage">Usage</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#codeblock">Code Block</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#codeblock-install">Install</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#codeblock-code">Code</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#codeblock-usage">Usage</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#icons">Icons</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#icons-install">Install</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#icons-code">Code</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#icons-usage">Usage</Link>
+                    </li>
+                  </ul>
+                  <li className="list-item">
+                    <Link href="#search">Search</Link>
+                  </li>
+                  <ul className="space-y-2 leading-relaxed ml-6">
+                    <li className="list-item">
+                      <Link href="#search-code">Code</Link>
+                    </li>
+                    <li className="list-item">
+                      <Link href="#search-usage">Usage</Link>
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <h2 id="sidebar" className={styles.h2}>Sidebar</h2>
+              <h2 id="codeblock" className={styles.h2}>Code Block</h2>
+              <h2 id="icons" className={styles.h2}>Icons</h2>
+              <h2 id="search" className={styles.h2}>Search</h2>
             </div>
           </>
         ),

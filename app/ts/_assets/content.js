@@ -3009,7 +3009,7 @@ export default function Home() {
           <>
             <div className="space-y-4 leading-relaxed">
               <Callout type="info">
-                <p>Purchase the <Link className="link" href="https://shipfast.guide?msopen=/content/shipfast-guide-ts-zip">ShipFast Guide - TS</Link> template.</p>
+                <p>Purchase the template <Link className="link" href="https://shipfast.guide/ts/templates">here</Link>.</p>
               </Callout>
             </div>
           </>
