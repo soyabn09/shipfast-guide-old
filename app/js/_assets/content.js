@@ -3530,7 +3530,7 @@ export default Hero;`}</CodeBlock>
               </div>
               <h2 id="sidebar" className={styles.h2}>Sidebar</h2>
               <h3 id="sidebar-code" className={styles.h3}>Code</h3>
-              <CodeBlock lang="javascript" title="/app/docs/_assets/components/Sidebar.js">{`"use client";
+              <CodeBlock lang="javascript" title="/Sidebar.js">{`"use client";
 
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -3541,147 +3541,485 @@ import Icons from "@/components/Icons";
 import logo from "@/app/icon.png";
 
 const docs = [
-    {
-        title: "Getting Started",
-        href: "/docs/getting-started",
-        icon: "Play",
-    },
-    {
-        slug: "tutorials",
-        title: "Tutorials",
-        href: "/docs/tutorials",
-        icon: "Book",
-        sub: [
-            {
-                title: "Ship in 5 minutes",
-                href: "/docs/tutorials/ship-in-5-minutes",
-            },
-        ],
-    },
-]
+  {
+    title: "Getting Started",
+    href: "/docs/getting-started",
+    icon: "Play",
+  },
+  {
+    slug: "tutorials",
+    title: "Tutorials",
+    href: "/docs/tutorials",
+    icon: "Book",
+    sub: [
+      {
+        title: "Ship in 5 minutes",
+        href: "/docs/tutorials/ship-in-5-minutes",
+      },
+    ],
+  },
+];
 
 const Sidebar = () => {
-    const [isOpen, setIsOpen] = useState(true);
-    const pathname = usePathname() ?? '/';
+  const [isOpen, setIsOpen] = useState(true);
+  const pathname = usePathname() ?? "/";
 
-    const toggleSidebar = () => {
-        setIsOpen(!isOpen);
-    };
+  const toggleSidebar = () => {
+    setIsOpen(!isOpen);
+  };
 
-    useEffect(() => {
-        setIsOpen(true);
-    }, [pathname]);
+  useEffect(() => {
+    setIsOpen(true);
+  }, [pathname]);
 
-    return (
-        <>
-            <div className={\`fixed z-50 sm:hidden \${isOpen ? "left-5 top-5" : "right-5 top-5"}\`}>
-                <button onClick={toggleSidebar} className="btn btn-sm btn-ghost btn-square bg-base-100">
-                  <Icons name="Menu" width="20" />
-                </button>
-            </div>
-            <div className={\`overflow-y-auto overflow-x-visible pb-12 transform \${isOpen ? "-translate-x-full" : "w-full translate-x-0"} fixed z-40 flex h-full flex-col  border-r border-base-content/10 bg-base-100 p-4 transition-all sm:w-64 sm:translate-x-0\`}>
-              <div className="grid gap-2 py-4">
-                <div className="flex items-center space-x-2 rounded-lg">
-                  <Link href="/" className="rounded-lg p-2 hover:bg-hover cursor-pointer">
-                    <Image
-                      src={logo}
-                      alt={\`\${config.appName} logo\`}
-                      loading="lazy"
-                      width={24}
-                      height={24}
-                      decoding="async"
-                      data-nimg="1"
-                      className="scale-110"
-                      style={{ color: "transparent" }}
-                    />
-                  </Link>
-                </div>
-                {docs.map((item, index) => (
-                  <div key={index}>
-                    <NavLink href={item.href} isActive={pathname === item.href}>
-                      <Icons name={item.icon} />
-                      <span className="text-sm font-semibold">{item.title}</span>
-                    </NavLink>
-                    {item.sub && (
-                      <div className="my-1">
-                        {item.sub.map((subItem, subIndex) => (
-                          <SubLink key={subIndex} href={subItem.href} isActive={pathname === subItem.href}>
-                            <span>{subItem.title}</span>
-                          </SubLink>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <div className="mb-4 border-t border-base-content/10"></div>
-              <ExternalLinks />
-            </div>
-          </>
-        );
-      };
-
-    const NavLink = ({ href, isActive, children }) => {
-      return (
-        <Link
-          className={\`flex items-center space-x-3 \${isActive ? "text-base-content" : "text-base-content/50"} rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content\`}
-          href={href}
-        >
-          {children}
-        </Link>
-      );
-    };
-
-    const SubLink = ({ href, isActive, children }) => {
-      return (
-        <Link
-          className={\`ml-[17px] pl-[21px] flex items-center border-l text-sm \${isActive ? "text-base-content border-base-content" : "text-base-content/50 border-l-base-content/10 hover:border-l-base-content/50"} py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content active:border-l-base-content space-x-3\`}
-          href={href}
-        >
-          {children}
-        </Link>
-      );
-    };
-
-    const ExternalLinks = () => {
-      return (
-        <div className="grid gap-1">
-          {external.map((link, index) => (
+  return (
+    <>
+      <div className={\`fixed z-50 sm:hidden \${isOpen ? "left-5 top-5" : "right-5 top-5"}\`}>
+        <button onClick={toggleSidebar} className="btn btn-sm btn-ghost btn-square bg-base-100">
+          <Icons name="Menu" width="20" />
+        </button>
+      </div>
+      <div
+        className={\`overflow-y-auto overflow-x-visible pb-12 transform \${isOpen ? "-translate-x-full" : "w-full translate-x-0"
+          } fixed z-40 flex h-full flex-col  border-r border-base-content/10 bg-base-100 p-4 transition-all sm:w-64 sm:translate-x-0\`}
+      >
+        <div className="grid gap-2 py-4">
+          <div className="flex items-center space-x-2 rounded-lg">
             <Link
-              key={index}
-              href={link.href}
-              target={link.target}
-              className="flex items-center justify-between rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out text-base-content/60 hover:bg-hover hover:text-base-content active:bg-active active:text-base-content"
+              href="/"
+              className="rounded-lg p-2 hover:bg-hover cursor-pointer"
             >
-              <div className="flex items-center space-x-3">
-                <Icons name={link.icon} />
-                <span className="text-sm font-medium">{link.text}</span>
-              </div>
-              <p>↗</p>
+              <Image
+                src={logo}
+                alt={\`\${config.appName} logo\`}
+                loading="lazy"
+                width={24}
+                height={24}
+                decoding="async"
+                data-nimg="1"
+                className="scale-110"
+                style={{ color: "transparent" }}
+              />
             </Link>
+          </div>
+          {docs.map((item, index) => (
+            <div key={index}>
+              <NavLink href={item.href} isActive={pathname === item.href}>
+                <Icons name={item.icon} />
+                <span className="text-sm font-semibold">{item.title}</span>
+              </NavLink>
+              {item.sub && (
+                <div className="my-1">
+                  {item.sub.map((subItem, subIndex) => (
+                    <SubLink
+                      key={subIndex}
+                      href={subItem.href}
+                      isActive={pathname === subItem.href}
+                    >
+                      <span>{subItem.title}</span>
+                    </SubLink>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </div>
-      );
-    };
+        <div className="mb-4 border-t border-base-content/10"></div>
+        <ExternalLinks />
+      </div>
+    </>
+  );
+};
 
-    export default Sidebar;
-`}</CodeBlock>
+const NavLink = ({ href, isActive, children }) => {
+  return (
+    <Link
+      className={\`flex items-center space-x-3 \${isActive ? "text-base-content" : "text-base-content/50"
+        } rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content\`}
+      href={href}
+    >
+      {children}
+    </Link>
+  );
+};
+
+const SubLink = ({ href, isActive, children }) => {
+  return (
+    <Link
+      className={\`ml-[17px] pl-[21px] flex items-center border-l text-sm \${isActive
+          ? "text-base-content border-base-content"
+          : "text-base-content/50 border-l-base-content/10 hover:border-l-base-content/50"
+        } py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content active:border-l-base-content space-x-3\`}
+      href={href}
+    >
+      {children}
+    </Link>
+  );
+};
+
+const ExternalLinks = () => {
+  return (
+    <div className="grid gap-1">
+      {external.map((link, index) => (
+        <Link
+          key={index}
+          href={link.href}
+          target={link.target}
+          className="flex items-center justify-between rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out text-base-content/60 hover:bg-hover hover:text-base-content active:bg-active active:text-base-content"
+        >
+          <div className="flex items-center space-x-3">
+            <Icons name={link.icon} />
+            <span className="text-sm font-medium">{link.text}</span>
+          </div>
+          <p>↗</p>
+        </Link>
+      ))}
+    </div>
+  );
+};
+
+export default Sidebar; `}</CodeBlock>
               <h3 id="sidebar-usage" className={styles.h3}>Usage</h3>
-              <CodeBlock lang="javascript" title="/app/docs/layout.js">{`<Suspense>
+              <CodeBlock lang="javascript" title="/layout.js">{`<Suspense>
   <Sidebar />
 </Suspense>`}</CodeBlock>
               <h2 id="codeblock" className={styles.h2}>Code Block</h2>
               <h3 id="codeblock-install" className={styles.h3}>Install</h3>
+              <CodeBlock lang="shell" title="Terminal">{`npm i @stianlarsen/copy-to-clipboard`}</CodeBlock>
               <h3 id="codeblock-code" className={styles.h3}>Code</h3>
+              <CodeBlock lang="javascript" title="/CodeBlock.js">{`"use client";
+
+import { default as SyntaxHighlighter } from "react-syntax-highlighter";
+import { a11yDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
+import { copy } from "@stianlarsen/copy-to-clipboard";
+import Icons from "./Icons";
+import toast from "react-hot-toast";
+
+const CodeBlock = ({ children, lang, title }) => {
+    return (
+        <div className="text-sm bg-base-100 rounded-lg overflow-hidden border border-base-content/20">
+            <div className="px-4 py-2 flex justify-between items-center border-b border-base-content/20">
+                <p className="text-base-content/60">{title}</p>
+                <button
+                    className="btn btn-sm btn-square text-base-content btn-ghost"
+                    onClick={() => copy(children, toast.success("Copied to clipboard!"))}
+                >
+                    <Icons name="Copy" />
+                </button>
+            </div>
+            <SyntaxHighlighter
+                style={a11yDark}
+                language={lang}
+                showLineNumbers={true}
+                useInlineStyles={true}
+                wrapLines={true}
+                lineNumberStyle={{ color: "#7d7d7d" }}
+                PreTag={({ children }) => <pre style={{ display: "block", overflowX: "auto", background: "#2b2b2b", color: "#f8f8f2", padding: "1.25rem" }}>{children}</pre>}
+            >
+                {children}
+            </SyntaxHighlighter>
+        </div>
+    );
+};
+
+export default CodeBlock;`}</CodeBlock>
               <h3 id="codeblock-usage" className={styles.h3}>Usage</h3>
+              <CodeBlock lang="javascript" title="/page.js">{`<CodeBlock lang="shell" title="Terminal">{\`npm i next\`}</CodeBlock>`}</CodeBlock>
               <h2 id="icons" className={styles.h2}>Icons</h2>
               <h3 id="icons-install" className={styles.h3}>Install</h3>
+              <CodeBlock lang="shell" title="Terminal">{`npm i lucide-react`}</CodeBlock>
               <h3 id="icons-code" className={styles.h3}>Code</h3>
+              <CodeBlock lang="javascript" title="/components/Icons.js">{`import { icons } from 'lucide-react';
+
+const Icons = ({ name, width = 18, className = "" }) => {
+    const LucideIcon = icons[name];
+
+    return <LucideIcon width={width} height={24} className={className} />;
+};
+
+export default Icons;`}</CodeBlock>
               <h3 id="icons-usage" className={styles.h3}>Usage</h3>
+              <CodeBlock lang="javascript" title="/page.js">{`<Icon name="Menu" width="20" /> // The menu button icon for open and close the sidebar
+<Icon name={item.icon} /> // The sidebar icons for each category
+<Icon name="Copy" /> // The copy icon for the code block`}</CodeBlock>
               <h2 id="search" className={styles.h2}>Search</h2>
               <h3 id="search-code-1-7" className={styles.h3}>Headless UI 1.7</h3>
+              <CodeBlock lang="javascript" title="/Search.js">{`"use client";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Combobox } from "@headlessui/react";
+
+const docs = [
+  {
+    slug: "get-started",
+    title: "Get Started",
+    href: "/docs/get-started",
+  },
+  {
+    slug: "tutorials",
+    title: "Tutorials",
+    href: "/docs/tutorials",
+    sub: [
+      {
+        slug: "ship-in-5-minutes",
+        title: "Ship In 5 Minutes",
+        href: "/docs/tutorials/ship-in-5-minutes",
+      },
+    ],
+  },
+];
+
+const Search = () => {
+  const { push } = useRouter();
+  const [options, setOptions] = useState([]);
+
+  const handleInputChange = (e) => {
+    filterOptions(e.target.value);
+  };
+
+  const filterOptions = (query) => {
+    if (query == undefined || query == "") {
+      setOptions([]); // Clear options if query is empty or undefined
+      return;
+    }
+
+    const filteredOptions = [];
+
+    const filterRecursively = (docsArray, isSubOption = false) => {
+      docsArray.forEach((option) => {
+        if (
+          option.title.toLowerCase().includes(query.toLowerCase()) ||
+          option.slug.toLowerCase().includes(query.toLowerCase())
+        ) {
+          filteredOptions.push({ ...option, isSubOption });
+        }
+        if (option.sub) {
+          filterRecursively(option.sub, true);
+        }
+      });
+    };
+
+    filterRecursively(docs);
+
+    setOptions(filteredOptions);
+  };
+
+  const handleSelectionChange = (change) => {
+    if (change == undefined || change == "") return;
+    const selected = options.find((option) => option.slug == change);
+    push(selected.href);
+  };
+
+  return (
+    <div className="z-50 max-md:hidden fixed top-6 right-6">
+      <div className="items-center justify-start gap-4 lg:gap-12">
+        <div className="w-72 z-10">
+          <div className="relative">
+            <div className="relative w-full cursor-default rounded-lg bg-base-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-base-100/20 focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm group">
+              <Combobox onChange={handleSelectionChange}>
+                <Combobox.Input
+                  onChange={handleInputChange}
+                  className="bg-base-100 w-full py-3 pl-10 pr-3 text-sm leading-5 text-base-content border border-base-content/20 rounded-lg focus:ring-0 focus:outline-primary"
+                  placeholder="Search"
+                />
+                <Combobox.Button
+                  data-headlessui-state=""
+                  className="absolute inset-y-0 left-0 flex items-center pl-3 text-sm"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-base-content/80"
+                  >
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </Combobox.Button>
+                <Combobox.Options
+                  as="ul"
+                  className="z-50 absolute mt-1 max-h-96 w-full overflow-auto rounded-lg bg-base-100 py-1 text-base shadow-lg ring-1 ring-base-content ring-opacity-20 focus:outline-none sm:text-sm"
+                >
+                  {options.map((option) => (
+                    <Combobox.Option
+                      as="li"
+                      key={option.slug}
+                      value={option.slug}
+                      className="relative cursor-pointer select-none py-2 px-4 text-base-content-secondary data-[focus]:bg-[#4a4949]"
+                    >
+                      <p
+                        className={
+                          option.isSubOption
+                            ? "border-l border-base-content/20 pl-3 ml-3 truncate font-normal"
+                            : "truncate font-normal"
+                        }
+                      >
+                        {option.title}
+                      </p>
+                    </Combobox.Option>
+                  ))}
+                </Combobox.Options>
+              </Combobox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Search;`}</CodeBlock>
               <h3 id="search-code-2-0" className={styles.h3}>Headless UI 2.0</h3>
+              <CodeBlock lang="javascript" title="/Search.js">{`"use client";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxButton,
+  ComboboxOptions,
+  ComboboxOption,
+} from "@headlessui/react";
+
+const docs = [
+  {
+    slug: "get-started",
+    title: "Get Started",
+    href: "/docs/get-started",
+  },
+  {
+    slug: "tutorials",
+    title: "Tutorials",
+    href: "/docs/tutorials",
+    sub: [
+      {
+        slug: "ship-in-5-minutes",
+        title: "Ship In 5 Minutes",
+        href: "/docs/tutorials/ship-in-5-minutes",
+      },
+    ],
+  },
+];
+
+const Search = () => {
+  const { push } = useRouter();
+  const [options, setOptions] = useState([]);
+
+  const handleInputChange = (e) => {
+    filterOptions(e.target.value);
+  };
+
+  const filterOptions = (query) => {
+    if (query == undefined || query == "") {
+      setOptions([]); // Clear options if query is empty or undefined
+      return;
+    }
+
+    const filteredOptions = [];
+
+    const filterRecursively = (docsArray, isSubOption = false) => {
+      docsArray.forEach((option) => {
+        if (
+          option.title.toLowerCase().includes(query.toLowerCase()) ||
+          option.slug.toLowerCase().includes(query.toLowerCase())
+        ) {
+          filteredOptions.push({ ...option, isSubOption });
+        }
+        if (option.sub) {
+          filterRecursively(option.sub, true);
+        }
+      });
+    };
+
+    filterRecursively(docs);
+
+    setOptions(filteredOptions);
+  };
+
+  const handleSelectionChange = (change) => {
+    if (change == undefined || change == "") return;
+    const selected = options.find((option) => option.slug == change);
+    push(selected.href);
+  };
+
+  return (
+    <div className="z-50 max-md:hidden fixed top-6 right-6">
+      <div className="items-center justify-start gap-4 lg:gap-12">
+        <div className="w-72 z-10">
+          <div className="relative">
+            <div className="relative w-full cursor-default rounded-lg bg-base-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-base-100/20 focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm group">
+              <Combobox onChange={handleSelectionChange}>
+                <ComboboxInput
+                  onChange={handleInputChange}
+                  className="bg-base-100 w-full py-3 pl-10 pr-3 text-sm leading-5 text-base-content border border-base-content/20 rounded-lg focus:ring-0 focus:outline-primary"
+                  placeholder="Search"
+                />
+                <ComboboxButton
+                  data-headlessui-state=""
+                  className="absolute inset-y-0 left-0 flex items-center pl-3 text-sm"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-base-content/80"
+                  >
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </ComboboxButton>
+                <ComboboxOptions
+                  as="ul"
+                  className="z-50 absolute mt-1 max-h-96 w-full overflow-auto rounded-lg bg-base-100 py-1 text-base shadow-lg ring-1 ring-base-content ring-opacity-20 focus:outline-none sm:text-sm"
+                >
+                  {options.map((option) => (
+                    <ComboboxOption
+                      as="li"
+                      key={option.slug}
+                      value={option.slug}
+                      className="relative cursor-pointer select-none py-2 px-4 text-base-content-secondary data-[focus]:bg-[#4a4949]"
+                    >
+                      <p
+                        className={
+                          option.isSubOption
+                            ? "border-l border-base-content/20 pl-3 ml-3 truncate font-normal"
+                            : "truncate font-normal"
+                        }
+                      >
+                        {option.title}
+                      </p>
+                    </ComboboxOption>
+                  ))}
+                </ComboboxOptions>
+              </Combobox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Search;`}</CodeBlock>
               <h3 id="search-usage" className={styles.h3}>Usage</h3>
+              <CodeBlock lang="javascript" title="/page.js">{`<Suspense>
+  <Sidebar />
+  <Search />
+</Suspense>`}</CodeBlock>
             </div>
           </>
         ),
