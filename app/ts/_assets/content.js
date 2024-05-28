@@ -735,13 +735,13 @@ export default UserProfile;`}</CodeBlock>
                 <p className="text-base-content font-medium">
                   The API file should look like this:
                 </p>
-                <CodeBlock lang="typescript" title="/app/api/user/route.ts">{`import { NextResponse } from "next/server";
+                <CodeBlock lang="typescript" title="/app/api/user/route.ts">{`import { NextResponse, NextRequest } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/libs/next-auth";
 import connectMongo from "@/libs/mongoose";
 import User from "@/models/User";
 
-export async function POST(req) {
+export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
 
   if (session) {
@@ -827,12 +827,12 @@ export default UserProfile;`}</CodeBlock>
                   The API file should look like this:
                 </p>
                 <CodeBlock lang="typescript" title="/app/api/user/route.ts">{`import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 import { cookies } from "next/headers";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req) {
+export async function POST(req: NextRequest) {
   const supabase = createRouteHandlerClient({ cookies });
   const { data } = await supabase.auth.getSession();
   const { session } = data;
@@ -1291,7 +1291,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
       },
       {
         slug: "stripe-payments",
-        title: "Stripe Payments",
+        title: "Stripe",
         href: "/ts/guides/stripe-payments",
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "stripe payments", "typescript"],
@@ -1369,7 +1369,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
                 Let&apos;s create a Stripe Checkout to set up a subscription and let our webhook handle the logic to provision access to the user.
               </p>
               <p className="text-base-content font-medium">
-                You need to have both <Link className="link link-primary" href="#setup">Stripe</Link> & <Link className="link link-primary" href="/js/guides/database">Database</Link> to complete this.
+                You need to have both <Link className="link link-primary" href="#setup">Stripe</Link> & <Link className="link link-primary" href="/ts/guides/database">Database</Link> to complete this.
               </p>
               <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
                 <li className="list-item">
@@ -1494,7 +1494,7 @@ export default async function Dashboard() {
       },
       {
         slug: "lemonsqueezy-payments",
-        title: "Lemon Squeezy Payments",
+        title: "Lemon Squeezy",
         href: "/ts/guides/lemonsqueezy-payments",
         edited: "2024-05-27",
         keywords: ["shipfast guide", "guides", "lemonsqueezy payments", "typescript"],
@@ -1600,6 +1600,53 @@ lemonsqueezy: {
       },
     ],
   },`}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/types/config.ts</CodeInline> file
+                </li>
+                <DiffBlock lang="typescript" title="/types/config.ts" added={[10, 14]} removed={[9, 13]}>{`export interface ConfigProps {
+  appName: string;
+  appDescription: string;
+  domainName: string;
+  crisp: {
+    id?: string,
+    onlyShowOnRoutes?: string[],
+  };
+  stripe: {
+  lemonsqueezy: {
+    plans: {
+      isFeatured?: boolean,
+      priceId: string,
+      variantId: string,
+      name: string,
+      description?: string,
+      price: number,
+      priceAnchor?: number,
+      features: {
+        name: string,
+      }[],
+    }[],
+  };
+  aws?: {
+    bucket?: string,
+    bucketUrl?: string,
+    cdn?: string,
+  };
+  mailgun: {
+    subdomain: string,
+    fromNoReply: string,
+    fromAdmin: string,
+    supportEmail?: string,
+    forwardRepliesTo?: string,
+  };
+  colors: {
+    theme: Theme,
+    main: string,
+  };
+  auth: {
+    loginUrl: string,
+    callbackUrl: string,
+  };
+}`}</DiffBlock>
                 <li className="list-item">
                   Update your <CodeInline>/models/User.ts</CodeInline> file
                 </li>
@@ -1744,22 +1791,22 @@ import { useState } from "react";
 import apiClient from "@/libs/api";
 import config from "@/config";
 
-const ButtonCheckout = ({ priceId, mode = "payment" }) => {
-const ButtonCheckout = ({ variantId }) => {
+const ButtonCheckout = ({ priceId, mode = "payment" }: { priceId: string; mode?: "payment" | "subscription"; }) => {
+const ButtonCheckout = ({ variantId }: { variantId: string }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const handlePayment = async () => {
     setIsLoading(true);
 
     try {
-	  const res = await apiClient.post("/stripe/create-checkout", {
+	  const { url }: { url: string } = await apiClient.post("/stripe/create-checkout", {
         priceId,
         mode,
         successUrl: window.location.href,
         cancelUrl: window.location.href,
       });
       window.location.href = res.url;
-      const { url } = await apiClient.post(
+      const { url }: { url: string } = await apiClient.post(
         "/lemonsqueezy/create-checkout",
         {
           variantId,
@@ -1820,10 +1867,10 @@ const ButtonAccount = () => {
     setIsLoading(true);
 
     try {
-      const { url } = await apiClient.post("/stripe/create-portal", {
+      const { url }: { url: string } = await apiClient.post("/stripe/create-portal", {
         returnUrl: window.location.href,
       });
-      const { url } = await apiClient.post("/lemonsqueezy/create-portal");
+      const { url }: { url: string } = await apiClient.post("/lemonsqueezy/create-portal");
 
       window.location.href = url;
     } catch (e) {
@@ -1945,24 +1992,40 @@ export default ButtonAccount;`}</DiffBlock>
                   Create a <CodeInline>/libs/lemonsqueezy.ts</CodeInline> file
                 </li>
                 <CodeBlock lang="typescript" title="/libs/lemonsqueezy.ts">{`import {
+  NewCheckout,
   createCheckout,
   getCustomer,
   lemonSqueezySetup,
 } from "@lemonsqueezy/lemonsqueezy.js";
 
-// This is used to create a Lemon Squeezy Checkout for one-time payments. It's usually triggered with the <ButtonCheckout /> component. Webhooks are used to update the user's state in the database.
+interface CreateLemonSqueezyCheckoutParams {
+  variantId: string;
+  redirectUrl: string;
+  discountCode?: string;
+  user?: {
+    email: string;
+    name: string;
+    _id: string;
+  };
+}
+
+interface CreateCustomerPortalParams {
+  customerId: string;
+}
+
+// This is used to create a Stripe Checkout for one-time payments. It's usually triggered with the <ButtonCheckout /> component. Webhooks are used to update the user's state in the database.
 export const createLemonSqueezyCheckout = async ({
   user,
   redirectUrl,
   variantId,
   discountCode,
-}) => {
+}: CreateLemonSqueezyCheckoutParams): Promise<string> => {
   try {
     lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY });
 
     const storeId = process.env.LEMONSQUEEZY_STORE_ID;
 
-    const newCheckout = {
+    const newCheckout: NewCheckout = {
       productOptions: {
         redirectUrl,
       },
@@ -1994,7 +2057,9 @@ export const createLemonSqueezyCheckout = async ({
 };
 
 // This is used to create Customer Portal sessions, so users can manage their subscriptions (payment methods, cancel, etc..)
-export const createCustomerPortal = async ({ customerId }) => {
+export const createCustomerPortal = async ({
+  customerId,
+}: CreateCustomerPortalParams): Promise<string> => {
   try {
     lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY });
 
@@ -2020,10 +2085,10 @@ import User from "@/models/User";
 import { getServerSession } from "next-auth/next";
 import { NextRequest, NextResponse } from "next/server";
 
-// This function is used to create a Lemon Squuezy Checkout Session (one-time payment or subscription)
+// This function is used to create a Stripe Checkout Session (one-time payment or subscription)
 // It's called by the <ButtonCheckout /> component
 // By default, it doesn't force users to be authenticated. But if they are, it will prefill the Checkout data with their email and/or credit card
-export async function POST(req) {
+export async function POST(req: NextRequest) {
   const body = await req.json();
 
   if (!body.variantId) {
@@ -2109,15 +2174,14 @@ export async function POST() {
   // Not Signed in
   return NextResponse.json({ error: "Not signed in" }, { status: 401 });
   }
-}
-`}</CodeBlock>
+}`}</CodeBlock>
                 <li className="list-item">
                   Add your webhook URL on <Link className="link link-primary" href="https://app.lemonsqueezy.com/settings/webhooks">Settings &gt; Webhooks</Link>
                 </li>
                 <li className="list-item">
                   Create an API route for your Lemon Sqeeuzy webhook
                 </li>
-                <CodeBlock lang="typescript" title="/app/api/webhook/lemonsqueezy/route.ts">{`import { NextResponse } from "next/server";
+                <CodeBlock lang="typescript" title="/app/api/webhook/lemonsqueezy/route.ts">{`import { NextResponse, NextRequest } from "next/server";
 import { headers } from "next/headers";
 import connectMongo from "@/libs/mongoose";
 import crypto from "crypto";
@@ -2128,7 +2192,7 @@ import User from "@/models/User";
 // It used to update the user data, send emails, etc...
 // By default, it'll store the user in the database
 // See more: https://shipfa.st/docs/features/payments
-export async function POST(req) {
+export async function POST(req: NextRequest) {
   const secret = process.env.LEMONSQUEEZY_SIGNING_SECRET;
   if (!secret) {
     return new Response("LEMONSQUEEZY_SIGNING_SECRET is required.", {
@@ -2227,13 +2291,13 @@ export async function POST(req) {
       default:
       // Unhandled event type
     }
+
   } catch (e) {
     console.error("lemonsqueezy error: ", e.message);
   }
 
   return NextResponse.json({});
-}
-`}</CodeBlock>
+}`}</CodeBlock>
               </ul>
               <h2 id="supabase-setup" className={styles.h2}>Supabase Setup</h2>
               <p className="text-base-content font-medium">
@@ -2286,7 +2350,7 @@ export async function POST(req) {
                 When an error occurs, a beautiful page is shown and users can reach out to support through the <CodeInline>{`<ButtonSupport />`}</CodeInline> component.
               </p>
               <p className="text-base-content font-medium">
-                By default, it will open the Crisp customer chat (if <CodeInline>crisp.id</CodeInline> is present in <CodeInline>/config.ts</CodeInline>). Here&apos;s the <Link className="link link-primary" href="https://shipfast.guide/js/guides/customer-support">tutorial to set up Crisp</Link>.
+                By default, it will open the Crisp customer chat (if <CodeInline>crisp.id</CodeInline> is present in <CodeInline>/config.ts</CodeInline>). Here&apos;s the <Link className="link link-primary" href="https://shipfast.guide/ts/guides/customer-support">tutorial to set up Crisp</Link>.
               </p>
               <p className="text-base-content font-medium">
                 If <CodeInline>crisp.id</CodeInline> is not setup in the <CodeInline>/config.ts</CodeInline> file, it will open the user&apos;s mail client (<CodeInline>mailto:</CodeInline>) and let the them send an email to your support email (<CodeInline>mailgun.supportEmail</CodeInline> in <CodeInline>/config.ts</CodeInline>)
@@ -2421,7 +2485,11 @@ export default function Fathom() {
     edited: "2024-05-27",
     keywords: ["shipfast guide", "components", "typescript"],
     content: (
-      <></>
+      <>
+        <div className="space-y-8 leading-relaxed">
+          <p className="text-base-content font-medium">Components are the building blocks of your website. They help you create a consistent and user-friendly experience for your visitors.</p>
+        </div>
+      </>
     ),
     sub: [
       {
@@ -2431,7 +2499,38 @@ export default function Fathom() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "header", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">A responsive header with your logo (left), links (center) and a CTA (right). Links and CTA are hidden on mobile and accessible with a burger menu. Add your own logo in the <CodeInline>/app</CodeInline> folder. Make sure to match the file name in the <CodeInline>{`<Header />`}</CodeInline> component (currently <CodeInline>icon.png</CodeInline>).</p>
+              <Image className="rounded-lg my-8" src="/header-component-desktop.png" alt="Header Component Desktop" width={1000} height={500} />
+              <Image className="rounded-lg my-8" src="/header-component-mobile-closed.png" alt="Header Component Mobile Closed" width={1000} height={500} />
+              <Image className="rounded-lg my-8" src="/header-component-mobile-open.png" alt="Header Component Mobile Open" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import { Suspense } from "react";
+import Header from "@/components/Header";
+
+export default function Home() {
+  return (
+    <>
+      <Suspense>
+        <Header />
+      </Suspense>
+      <main>
+        ...
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Unless you&apos;re Nike or Apple, visitors have no idea who you are. Keep your brand name small.
+                </li>
+                <li className="list-item">
+                  Try to always have a Pricing link in your header. No matter what you sell, people will look for it.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2441,7 +2540,44 @@ export default function Fathom() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "hero", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">A beautiful hero section with a title, a supporting headline, image, social proof and CTA.</p>
+              <Image className="rounded-lg my-8" src="/hero-component.png" alt="Hero Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import Hero from "@/components/Hero";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Hero />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  {`Your <h1> should answer this question in less than 10 words: "Why should a random visitor stay on your site for more than 10 seconds?". Write about the pain it's relieving, the problem it's solving, or the pleasure it's giving.`}
+                </li>
+                <li className="list-item">
+                  The supporting headline explain how you deliver what your promise in the title.
+                </li>
+                <li className="list-item">
+                  Your CTA should start with a verb (i.e. Get, Discover, Learn, etc.)
+                </li>
+                <li className="list-item">
+                  Social proof = trust = more conversions. Offer the product to a few people for free in exchange for a genuine testimonial.
+                </li>
+                <li className="list-item">
+                  The image is a like YouTube thumbnail. It should be super easy to understand what your product does just by looking at it.
+                </li>
+                <li className="list-item">
+                  The <CodeInline>{`<Problem />`}</CodeInline> section should follow this Hero section.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2451,7 +2587,43 @@ export default function Fathom() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "problem", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Your startup fixes a problem for customers. But what happens if they don&apos;t buy your product?
+              </p>
+              <p className="text-base-content font-medium">
+                This section explains the consequences of not taking care of the problem your startup promises to fix.
+              </p>
+              <p className="text-base-content font-medium">
+                It goes under your Hero section, and above your Features section. A crucial, yet overlooked, component for a landing page that sells.
+              </p>
+              <Image className="rounded-lg my-8" src="/problem-component.png" alt="Problem Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import Problem from "@/components/Problem";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Problem />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Your <CodeInline>{`<Hero />`}</CodeInline> section should make a promise to the customer: &quot;Our product helps you solve problem XYZ&quot;.
+                </li>
+                <li className="list-item">
+                  This Problem section explains what happens to the customer if the problem isn&apos;t solved.
+                </li>
+                <li className="list-item">
+                  The copy should NEVER mention your product. Instead, it should dig the emotional outcome of not fixing a problem.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2461,7 +2633,34 @@ export default function Fathom() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "withwithout", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                This section explains how your product is better than competitors.
+              </p>
+              <p className="text-base-content font-medium">
+                It is useful if you are in a competitive market and challenge the status quo. Make sure to mention the name of your competitors for customers to understand the context.
+              </p>
+              <Image className="rounded-lg my-8" src="/withwithout-component.png" alt="WithWithout Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import WithWithout from "@/components/WithWithout";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <WithWithout />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Match each line of the &apos;With&apos; column with the &apos;Without&apos; column.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2471,7 +2670,34 @@ export default function Fathom() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features listicle", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A list of features with icon, title, description. Click on a feature to display its description. Features are automatically being swapped every 5 seconds (optional). Good to use when multiples features are available in your app.
+              </p>
+              <Image className="rounded-lg my-8" src="/features-listicle-component.png" alt="Features Listicle Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import FeaturesListicle from "@/components/FeaturesListicle";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <FeaturesListicle />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  {`Your <h2> should remind visitors about the value of your product. Why do they need it?`}
+                </li>
+                <li className="list-item">
+                  The supporting headline should explain how your product delivers what you promise in the headline
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2481,7 +2707,42 @@ export default function Fathom() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features accordion", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A component to display 2 to 5 features in an accordion. By default, the first feature is selected. When a feature is clicked, the others are closed.
+              </p>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  The text is clickable and displays the feature description when clicked.
+                </li>
+                <li className="list-item">
+                  The media could be a video or an image (or nothing). Videos are set to auto play for the best UX.
+                </li>
+              </ul>
+              <Image className="rounded-lg my-8" src="/features-accordion-component.png" alt="Features Accordion Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import FeaturesAccordion from "@/components/FeaturesAccordion";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <FeaturesAccordion />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Keep the title short and simple (less than 5 words).
+                </li>
+                <li className="list-item">
+                  You can create a video feature using <Link href="http://screen.studio/@m7pRK" target="_blank">Screen Studio</Link> (Mac only).
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2491,7 +2752,43 @@ export default function Fathom() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features grid", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A component to display features with interactive demos in a responsive grids layout. Each feature has a title, a short description, and an interactive demo.
+              </p>
+              <Image className="rounded-lg my-8" src="/features-grid-component.png" alt="Features Grid Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import FeaturesGrid from "@/components/FeaturesGrid";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <FeaturesGrid />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Keep the title short and simple (less than 5 words).
+                </li>
+                <li className="list-item">
+                  Each feature card can take up to 3 columns of width.
+                </li>
+                <li className="list-item">
+                  The interactive demo should be a simple, yet powerful example of the feature.
+                </li>
+                <li className="list-item">
+                  You can also display a video or an image instead of an interactive demo.
+                </li>
+                <li className="list-item">
+                  You can create a video feature using <Link href="http://screen.studio/@m7pRK" target="_blank">Screen Studio</Link> (Mac only).
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2501,7 +2798,35 @@ export default function Fathom() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "cta", "typescript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A screen-size CTA section with a title, a supporting headline, background image, and CTA.
+              </p>
+              <Image className="rounded-lg my-8" src="/cta-component.png" alt="CTA Component" width={1000} height={500} />
+              <CodeBlock lang="typescript" title="/app/page.tsx">{`import CTA from "@/components/CTA";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <CTA />
+      </main>
+    </>
+  );
+}
+`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  The headline should highlight the value your product/service provides. Why should a random user signup? What pain are you relieving?
+                </li>
+                <li className="list-item">
+                  Your CTA should start with a verb (i.e. Get, Discover, Learn, etc.)
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
