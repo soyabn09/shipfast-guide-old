@@ -2602,7 +2602,34 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features listicle", "javascript"],
         content: (
-          <></>
+          <>
+<div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A list of features with icon, title, description. Click on a feature to display its description. Features are automatically being swapped every 5 seconds (optional). Good to use when multiples features are available in your app.
+              </p>
+              <Image className="rounded-lg my-8" src="/withwithout-component.png" alt="WithWithout Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import FeaturesListicle from "@/components/FeaturesListicle";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <FeaturesListicle />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  {`Your <h2> should remind visitors about the value of your product. Why do they need it?`}
+                </li>
+                <li className="list-item">
+                The supporting headline should explain how your product delivers what you promise in the headline
+                </li>
+              </ul>
+            </div>
+</>
         ),
       },
       {
@@ -2612,7 +2639,34 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "features accordion", "javascript"],
         content: (
-          <></>
+          <>
+          <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A list of features with icon, title, description. Click on a feature to display its description. Features are automatically being swapped every 5 seconds (optional). Good to use when multiples features are available in your app.
+              </p>
+              <Image className="rounded-lg my-8" src="/withwithout-component.png" alt="WithWithout Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import FeaturesListicle from "@/components/FeaturesListicle";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <FeaturesListicle />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  {`Your <h2> should remind visitors about the value of your product. Why do they need it?`}
+                </li>
+                <li className="list-item">
+                The supporting headline should explain how your product delivers what you promise in the headline
+                </li>
+              </ul>
+            </div>
+</>
         ),
       },
       {
