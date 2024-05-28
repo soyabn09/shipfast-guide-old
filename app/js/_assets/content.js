@@ -2768,7 +2768,31 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "pricing", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A pricing section with ability to feature a plan. Just add a plan to your <CodeInline>/config.js</CodeInline> file to show more.
+              </p>
+              <Image className="rounded-lg my-8" src="/pricing-component.png" alt="Pricing Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import Pricing from "@/components/Pricing";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Pricing />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Good, Better, Best is a good pricing strategy. Read more <Link className="link link-primary" href="https://hbr.org/2018/09/the-good-better-best-approach-to-pricing">here</Link>.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2778,7 +2802,64 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "blog", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Create an entire blog with a few clicks.
+              </p>
+              <h3 id="examples" className={styles.h3}>Examples</h3>
+              <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+                <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://byedispute.com/blog?via=shipfast_guide&ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      ByeDispute Blog
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/byedispute.png" alt="ByeDispute" fill={true} />
+                </Link>
+                <Link className="block relative border-2 rounded-xl border-dashed border-purple-500/50 hover:border-purple-500 duration-100 cursor-pointer overflow-hidden" href="https://www.saylo.io/blog?aff=m7pRK&ref=shipfast_guide" target="_blank">
+                  <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                      Saylo Blog
+                    </p>
+                  </div>
+                  <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/saylo.png" alt="Saylo" fill={true} />
+                </Link>
+              </div>
+              <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  <span className="font-bold">Pre-generated pages:</span> The <CodeInline>/blog</CodeInline> folder contains all the pages to make a professional blog. Authors, categories, articles, etc. are all pre-generated and linking are done automatically.
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">Centralized content:</span> The <CodeInline>/blog/_assets/content.js</CodeInline> file contains all the blog content (articles, authors, etc.). It&apos;s super easy to add/edit content.
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">Beautiful components:</span> The blog comes with 5 handy components like <CodeInline>{`<Avatar />`}</CodeInline> & <CodeInline>{`<CardArticle />`}</CodeInline> to make your life easier.
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">SEO-optimized:</span> The blog gets the best SEO practices out of the box. itemProp, schema markup, meta tags, etc. are all set up for you. Google Lighthouse score is close to 100/100.
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">Custom design:</span> The blog has pre-made classes to customize the design to your liking. It&apos;s also fully responsive and comes with 20+ themes.
+                </li>
+              </ul>
+              <Image className="rounded-lg my-8" src="/blog-component.png" alt="Blog Component" width={1000} height={500} />
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Submit your new articles to <Link className="link link-primary" href="https://search.google.com/search-console">Google Search Console</Link> to get indexed faster.
+                </li>
+                <li className="list-item">
+                  Run a Google Lighthouse test on your articles to see how well they&apos;re optimized for SEO.
+                </li>
+                <li className="list-item">
+                  All the blog content lies in the <CodeInline>/app/blog</CodeInline> folder to avoid cluttering your project. Remove it if you don&apos;t need it.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2788,7 +2869,31 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "faq", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A list of questions/answers to answer the most commonly asked questions.
+              </p>
+              <Image className="rounded-lg my-8" src="/faq-component.png" alt="FAQ Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import FAQ from "@/components/FAQ";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <FAQ />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Try to cover potential objections your visitors might have. For instance, if you&apos;re selling a course, you might want to add a question about the refund policy.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2798,7 +2903,34 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial small", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A beautiful & detailed testimonial to show love from your customer.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-small-component.png" alt="Testimonial Small Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import Testimonial1Small from "@/components/Testimonial1Small";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Testimonial1Small />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Don&apos;t ask users if they like your product. Instead ask how it changed in their lives after using it.
+                </li>
+                <li className="list-item">
+                  Highlight the most important part of the testimonial to avoid clutter.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2808,7 +2940,34 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial single", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A beautiful & detailed testimonial to show love from your customer.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-single-component.png" alt="Testimonial Single Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import Testimonial from "@/components/Testimonials1";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Testimonial />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Don&apos;t ask users if they like your product. Instead ask how it changed in their lives after using it.
+                </li>
+                <li className="list-item">
+                  Highlight the most important part of the testimonial to avoid clutter.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2818,7 +2977,34 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial triple", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                3 simple testimonials to show love from your customers.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-triple-component.png" alt="Testimonial Triple Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import Testimonials3 from "@/components/Testimonials3";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Testimonials3 />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Don&apos;t ask users if they like your product. Instead ask how it changed in their lives after using it.
+                </li>
+                <li className="list-item">
+                  Highlight the most important part of the testimonial to avoid clutter.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2828,7 +3014,37 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial grid", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                11 simple testimonials to show a lot of love from your customers. It supports videos to build even more trust with your users.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-grid-component.png" alt="Testimonial Grid Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import Testimonials11 from "@/components/Testimonials11";
+
+export default function Home() {
+  return (
+    <>
+      <main>
+        <Testimonials11 />
+      </main>
+    </>
+  );
+}`}</CodeBlock>
+              <h3 id="tips" className={styles.h3}>Tips</h3>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Don&apos;t ask users if they like your product. Instead ask how it changed in their lives after using it.
+                </li>
+                <li className="list-item">
+                  Highlight the most important part of the testimonial to avoid clutter.
+                </li>
+                <li className="list-item">
+                  2 or 3 video testimonials work like a charm.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2838,7 +3054,29 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "testimonial avatar", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A small testimonial showcase 5 pictures of your customers and a rating.
+              </p>
+              <Image className="rounded-lg my-8" src="/testimonial-avatar-component.png" alt="Testimonial Avatar Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/components/Hero.js">{`import TestimonialsAvatars from "./TestimonialsAvatars";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+	      ...
+        <TestimonialsAvatars />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2848,7 +3086,26 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "footer", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A simpler Footer with a logo, slogan and links.
+              </p>
+              <Image className="rounded-lg my-8" src="/footer-component.png" alt="Footer Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/page.js">{`import Footer from "@/components/Footer";
+
+export default function Home() {
+  return (
+    <>
+	    <main>
+		    ...
+      </main>
+      <Footer />
+    </>
+  );
+}`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2858,7 +3115,40 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button lead", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Collect emails and automatically save them in the database. Perfect for a waitlist (if your product isn&apos;t ready yet) or a lead generation popup.
+              </p>
+              <p className="text-base-content font-medium">
+                It calls the <CodeInline>/api/lead/route.js</CodeInline> API route to store the lead in the database.
+              </p>
+              <Callout type="warning">
+                A <Link className="link link-primary" href="/js/guides/database">database</Link> is required to use this component.
+              </Callout>
+              <Image className="rounded-lg my-8" src="/button-lead-component.png" alt="Button Lead Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/components/Hero.js">{`import ButtonLead from "./ButtonLead";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+        ...
+        <ButtonLead />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  You can export the leads automatically using <Link className="link link-primary" href="http://pipedream.com/?via=soyab">Pipedream</Link>.
+                </li>
+              </ul>
+            </div>
+          </>
         ),
       },
       {
@@ -2868,7 +3158,38 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button checkout", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                Opens a Stripe Checkout session. Perfect for a one-time payment or a subscription.
+              </p>
+              <p className="text-base-content font-medium">
+                Set <CodeInline>mode=&quot;payment&quot;</CodeInline> for one-time payments or <CodeInline>mode=&quot;subscription&quot;</CodeInline> for recurring payments like a monthly/yearly membership.
+              </p>
+              <p className="text-base-content font-medium">
+                By default the user must be logged in to checkout to prevent potential disputes like a fraudulent payment with a fake email. You can change that in the <CodeInline>/api/stripe/create-checkout/route.js</CodeInline> API route
+              </p>
+              <p className="text-base-content font-medium">
+                This component is used to create <Link className="link link-primary" href="/js/guide/stripe-payments">Stripe</Link> or <Link className="link link-primary" href="/js/guide/lemon-squeezy-payments">Lemon Squeezy</Link> subscriptions and one-time payments.
+              </p>
+              <Image className="rounded-lg my-8" src="/button-checkout-component.png" alt="Button Checkout Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/components/Pricing.js">{`import ButtonCheckout from "./ButtonCheckout";
+
+const Pricing = () => {
+  return (
+    <>
+      <section>
+	      ...
+        <ButtonCheckout priceId={plan.priceId} />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Pricing;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2878,7 +3199,35 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button sign in", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A simple button to sign-in/sign-up users with our providers (Google & Magic Links).
+              </p>
+              <p className="text-base-content font-medium">
+                It automatically redirects user to <CodeInline>callbackUrl</CodeInline> (<CodeInline>config.auth.callbackUrl</CodeInline>) after login, which is normally a private page for users to manage their accounts.
+              </p>
+              <p className="text-base-content font-medium">
+                If the user is already logged in, it will show their profile picture & redirect them to <CodeInline>callbackUrl</CodeInline> immediately.
+              </p>
+              <Image className="rounded-lg my-8" src="/button-sign-in-component.png" alt="Button Sign In Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/components/Hero.js">{`import ButtonSignin from "./ButtonSignin";
+
+const Hero = () => {
+  return (
+    <>
+      <section>
+	      ...
+        <ButtonSignin />
+        ...
+      </section>
+    </>
+  );
+};
+
+export default Hero;`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
@@ -2888,7 +3237,40 @@ export default function Home() {
         edited: "2024-05-27",
         keywords: ["shipfast guide", "components", "button account", "javascript"],
         content: (
-          <></>
+          <>
+            <div className="space-y-8 leading-relaxed">
+              <p className="text-base-content font-medium">
+                A button with a dropdown menu to manage user account:
+              </p>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  <span className="font-bold">Billing:</span> Open a Stripe Customer Portal to manage their billing (cancel subscription, update payment method, etc.). You have to manually activate the Customer Portal in your <Link href="https://dashboard.stripe.com/test/settings/billing/portal">Stripe Dashboard</Link>. This is only available if the customer has a <CodeInline>customerId</CodeInline> (they made a purchase previously).
+                </li>
+                <li className="list-item">
+                  <span className="font-bold">Logout:</span> sign out the user and go back to the homepage
+                </li>
+              </ul>
+              <p className="text-base-content font-medium">
+                It&apos;s automatically hidden if the user is not logged in. This component is used to handle <Link className="link link-primary" href="/js/guide/stripe-payments">Stripe</Link> or <Link className="link link-primary" href="/js/guide/lemon-squeezy-payments">Lemon Squeezy</Link> subscriptions and one-time payments.
+              </p>
+              <Image className="rounded-lg my-8" src="/button-account-component.png" alt="Button Account Component" width={1000} height={500} />
+              <CodeBlock lang="javascript" title="/app/dashboard/page.js">{`import ButtonAccount from "@/components/ButtonAccount";
+
+export const dynamic = "force-dynamic";
+
+export default async function Dashboard() {
+  return (
+    <main>
+      <section>
+	      ...
+        <ButtonAccount />
+        ...
+      </section>
+    </main>
+  );
+}`}</CodeBlock>
+            </div>
+          </>
         ),
       },
       {
