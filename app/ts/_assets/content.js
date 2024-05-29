@@ -605,9 +605,11 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
                     </li>
                   </ul>
                 </ul>
-                <Callout type="info">
-                  <p>Going to production? In Supabase dashboard, go to [Authentication] then [URL Configuration] and add <CodeInline>https://your-domain.com</CodeInline> to [Site URL]. Then add <CodeInline>https://your-domain.com/*</CodeInline> to [Redirect URLs].</p>
-                </Callout>
+                <div id="supabase-production-checklist">
+                  <Callout type="info">
+                    <p>Going to production? In Supabase dashboard, go to [Authentication] then [URL Configuration] and add <CodeInline>https://your-domain.com</CodeInline> to [Site URL]. Then add <CodeInline>https://your-domain.com/*</CodeInline> to [Redirect URLs].</p>
+                  </Callout>
+                </div>
               </div>
               <div className="divider"></div>
               <h2 id="magic-links" className={styles.h2}>Magic Links</h2>
@@ -3457,11 +3459,11 @@ export default Hero;`}</CodeBlock>
                 <Link className="block relative border-2 rounded-xl border-dashed border-purple-500/50 hover:border-purple-500 duration-100 cursor-pointer overflow-hidden" href="https://heroicons.com/?ref=shipfast_guide" target="_blank">
                   <div className="relative z-20 px-16 py-16  space-y-6 text-center">
                     <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      Heroicons
+                      Hero Icons
                     </p>
                   </div>
                   <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
-                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/heroicons.jpg" alt="Heroicons" fill={true} />
+                  <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/hero-icons.jpg" alt="Hero Icons" fill={true} />
                 </Link>
                 <Link className="block relative border-2 rounded-xl border-dashed border-red-500/50 hover:border-red-500 duration-100 cursor-pointer overflow-hidden" href="https://lucide.dev/icons/?ref=shipfast_guide" target="_blank">
                   <div className="relative z-20 px-16 py-16  space-y-6 text-center">
@@ -3484,7 +3486,7 @@ export default Hero;`}</CodeBlock>
                 <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.figma.com/community/file/1019353050314527791?ref=shipfast_guide" target="_blank">
                   <div className="relative z-20 px-16 py-16  space-y-6 text-center">
                     <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      Figma - Doodle Icons
+                      Doodle Icons
                     </p>
                   </div>
                   <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
@@ -5046,7 +5048,91 @@ export default BuiltWithShipFast;`}</CodeBlock>
     edited: "2024-05-27",
     keywords: ["shipfast guide", "deployment", "typescript"],
     content: (
-      <></>
+      <>
+        <div className="space-y-8 leading-relaxed">
+          <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+            <h3 className={styles.toc}>Table of Contents:</h3>
+            <ul className="space-y-2 leading-relaxed">
+              <li className="list-item">
+                <Link href="#setup">Setup</Link>
+              </li>
+              <ul className="space-y-2 leading-relaxed ml-6">
+                <li className="list-item">
+                  <Link href="#mongodb">MongoDB</Link>
+                </li>
+                <li className="list-item">
+                  <Link href="#supabase">Supabase</Link>
+                </li>
+              </ul>
+              <li className="list-item">
+                <Link href="#cache-issues">Cache Issues</Link>
+              </li>
+            </ul>
+          </div>
+          <h2 id="setup" className={styles.h2}>Setup</h2>
+          <h3 id="nextauth-mongodb" className={styles.h3}>NextAuth & MongoDB</h3>
+          <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+            <li className="list-item">
+              Commit your code and push to a private repo on GitHub.
+            </li>
+            <li className="list-item">
+              Use Vercel to create a new project based on the GitHub repo.
+            </li>
+            <li className="list-item">
+              Set the right environment variables before deploying as the <CodeInline>.env.local</CodeInline> is not committed.
+            </li>
+            <Callout type="warning">
+              <p>Make sure <CodeInline>NEXTAUTH_URL</CodeInline> matches your domain name for auth features to work. Change <CodeInline>NEXTAUTH_SECRET</CodeInline> to anything else.</p>
+            </Callout>
+            <li className="list-item">
+              Using Stripe? Follow the <Link className="link link-primary" href="/ts/guides/stripe-payments#production-checklist">Stripe Production Checklist</Link>.
+            </li>
+          </ul>
+          <h3 id="supabase" className={styles.h3}>Supabase</h3>
+          <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+            <li className="list-item">
+              Commit your code and push to a private repo on GitHub.
+            </li>
+            <li className="list-item">
+              Use Vercel to create a new project based on the GitHub repo.
+            </li>
+            <li className="list-item">
+              Set the right environment variables before deploying as the <CodeInline>.env.local</CodeInline> is not committed.
+            </li>
+            <li className="list-item">
+              Using Google Oauth? Follow the <Link className="link link-primary" href="/ts/guides/user-auth#supabase-production-checklist">Stripe Production Checklist</Link>.
+            </li>
+            <li className="list-item">
+              Using Stripe? Follow the <Link className="link link-primary" href="/ts/guides/stripe-payments#production-checklist">Stripe Production Checklist</Link>.
+            </li>
+          </ul>
+          <h2 id="cache-issues" className={styles.h2}>Cache Issues</h2>
+          <p className="text-base-content font-medium">
+            If you are having issues with the cache, for example opengraph images not showing up, you need to redeploy the project without build cache.
+          </p>
+          <div className="divider"></div>
+          <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+            <Link className="block relative border-2 rounded-xl border-dashed border-yellow-500/50 hover:border-yellow-500 duration-100 cursor-pointer overflow-hidden" href="https://indiepa.ge/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Indie Page
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/indie-page.png" alt="Indie Page" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://launchvir.al/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Launch Viral
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/launch-viral.png" alt="Launch Viral" fill={true} />
+            </Link>
+          </div>
+        </div>
+      </>
     ),
   },
   {
@@ -5057,7 +5143,288 @@ export default BuiltWithShipFast;`}</CodeBlock>
     edited: "2024-05-27",
     keywords: ["shipfast guide", "extras", "typescript"],
     content: (
-      <></>
+      <>
+        <div className="space-y-8 leading-relaxed">
+          <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
+            <h3 className={styles.toc}>Table of Contents:</h3>
+            <ul className="space-y-2 leading-relaxed">
+              <li className="list-item">
+                <Link href="#templates">Templates</Link>
+              </li>
+              <li className="list-item">
+                <Link href="#themes">Themes</Link>
+              </li>
+              <li className="list-item">
+                <Link href="#fonts">Fonts</Link>
+              </li>
+              <li className="list-item">
+                <Link href="#logo-and-social-images">Logo & Social Images</Link>
+              </li>
+              <li className="list-item">
+                <Link href="#useful-resources">Useful Resources</Link>
+              </li>
+            </ul>
+          </div>
+          <h2 id="templates" className={styles.h2}>Templates</h2>
+          <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+            <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://tailwindui.com/templates?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Tailwind UI
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/tailwindui.png" alt="Tailwind UI" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-yellow-500/50 hover:border-yellow-500 duration-100 cursor-pointer overflow-hidden" href="https://daisyui.com/store/?aff=m7pRK&ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Daisy UI
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/daisyui.jpg" alt="Daisy UI" fill={true} />
+            </Link>
+          </div>
+          <div className="divider"></div>
+          <h2 id="themes" className={styles.h2}>Themes</h2>
+          <p className="text-base-content font-medium">
+            ShipFast uses DaisyUI for it’s themes.
+          </p>
+          <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+            <Link className="block relative border-2 rounded-xl border-dashed border-yellow-500/50 hover:border-yellow-500 duration-100 cursor-pointer overflow-hidden" href="https://daisyui.com/docs/themes/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Daisy UI Themes
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/daisyui.png" alt="Daisy UI" fill={true} />
+            </Link>
+          </div>
+          <p className="text-base-content font-medium">
+            To edit the theme in ShipFast you have have to first add the theme in the <CodeInline>tailwind.config.js</CodeInline> file:
+          </p>
+          <CodeBlock language="typescript" title="tailwind.config.js">{`daisyui: {
+  themes: ["light", "dark", "halloween"],
+},`}</CodeBlock>
+          <p className="text-base-content font-medium">
+            And to then use theme you have to edit the colors section of the <CodeInline>config.ts</CodeInline> file:
+          </p>
+          <CodeBlock language="typescript" title="config.ts">{`colors: {
+    theme: "halloween",
+    main: themes["halloween"]["primary"],
+  },`}</CodeBlock>
+          <p className="text-base-content font-medium">
+            To override the colors used in the theme edit the theme in the <CodeInline>tailwind.config.js</CodeInline> file like this:
+          </p>
+          <CodeBlock language="typescript" title="tailwind.config.js">{`daisyui: {
+  themes: [
+    "light",
+    "dark",
+    {
+      "halloween": {
+        primary: "#ffbe1a",
+        "base-100": "#212121",
+        "base-200": "#0f0f0f",
+        "text-base-content": "#cfcfcf",
+        "bg-hover": "4a4949"
+      }
+    }
+  ],
+},`}</CodeBlock>
+          <div className="divider"></div>
+          <h2 id="fonts" className={styles.h2}>Fonts</h2>
+          <p className="text-base-content font-medium">
+            ShipFast by default uses Google Fonts which is free.
+          </p>
+          <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+            <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://fonts.google.com/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Google Fonts
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/googlefonts.png" alt="Google Fonts" fill={true} />
+            </Link>
+          </div>
+          <p className="text-base-content font-medium">
+            ShipFast website and documentation uses <CodeInline>Bricolage_Grotesque</CodeInline> for the font.
+          </p>
+          <p className="text-base-content font-medium">
+            You can use the same font or use another by editing the <CodeInline>/app/layout.tsx</CodeInline> file:
+          </p>
+          <CodeBlock language="typescript" title="/app/layout.tsx">{`import { Bricolage_Grotesque } from "next/font/google";
+
+const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
+          <div className="divider"></div>
+          <h2 id="logo-and-social-images" className={styles.h2}>Logo & Social Images</h2>
+          <ul className="list-inside list-decimal space-y-6 leading-relaxed mb-4">
+            <li className="list-item">
+              Add your own logo in the <CodeInline>/app</CodeInline> folder and name it <CodeInline>icon.png</CodeInline>.
+            </li>
+            <Callout type="info">
+              <p>Not using .png extension? Update components that use icon.png like the <CodeInline>Header</CodeInline> component.</p>
+            </Callout>
+            <li className="list-item">
+              Create your site favicon with this free <Link className="link link-primary" href="https://realfavicongenerator.net/" target="_blank">Favicon Generator</Link>. Download the zip file and put this 2 files in the <CodeInline>/app</CodeInline> folder:
+            </li>
+            <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4 ml-6">
+              <li className="list-item">
+                <CodeInline>apple-touch-icon.png</CodeInline> (rename it <CodeInline>apple-icon.png</CodeInline>)
+              </li>
+              <li className="list-item">
+                <CodeInline>favicon.ico</CodeInline>
+              </li>
+            </ul>
+            <li className="list-item">
+              Create a 200x50 logo with your name like the one below. Name it <CodeInline>logoAndName.png</CodeInline> and add it to the <CodeInline>/public</CodeInline> folder. Next-Auth will automatically add it to your login pages.
+            </li>
+            <Image className="rounded-lg my-8" src="/shipfast-logo.png" alt="ShipFast Logo" width={1000} height={500} />
+            <CodeBlock language="typescript" title="/libs/next-auth.ts">{`theme: {
+  brandColor: config.colors.main,
+  logo: \`https://\${config.domainName}/logoAndName.png\`,
+},`}</CodeBlock>
+            <li className="list-item">
+              Create two 1200x660 images for social media sharing. Name the first <CodeInline>opengraph-image.png</CodeInline> and the second <CodeInline>twitter-image.png</CodeInline> and add them to the <CodeInline>/app</CodeInline> folder.
+            </li>
+          </ul>
+          <p className="text-base-content font-medium">
+            NextJS will automatically reference them in the <CodeInline>{`<head />`}</CodeInline> of your HTML page. Read more about <Link className="link link-primary" href="https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons#icon" target="_blank">metadata file convention</Link>.
+          </p>
+          <div className="divider"></div>
+          <h2 id="useful-resources" className={styles.h2}>Useful Resources</h2>
+          <div className="flex flex-col space-y-12 text-base-content/80 max-w-xl">
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://logofa.st/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  LogoFast
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/logofast.png" alt="LogoFast" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://undraw.co/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Undraw
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/undraw.png" alt="Undraw" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-purple-500/50 hover:border-purple-500 duration-100 cursor-pointer overflow-hidden" href="https://heropatterns.com/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Hero Patterns
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/hero-patterns.png" alt="Hero Patterns" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-purple-500/50 hover:border-purple-500 duration-100 cursor-pointer overflow-hidden" href="https://heroicons.com/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Hero Icons
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/hero-icons.jpg" alt="Hero Icons" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-red-500/50 hover:border-red-500 duration-100 cursor-pointer overflow-hidden" href="https://lucide.dev/icons/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Lucide Icons
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-red-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/lucide-icons.png" alt="Lucide Icons" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-pink-500/50 hover:border-pink-500 duration-100 cursor-pointer overflow-hidden" href="https://www.figma.com/community/file/1019353050314527791?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Doodle Icons
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/doodle-icons.png" alt="Doodle Icons" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-blue-500/50 hover:border-blue-500 duration-100 cursor-pointer overflow-hidden" href="https://app.haikei.app/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Haikei
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/haikei.png" alt="Haikei" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://snippets.alexandru.so/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Tailwind Snippets
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/tailwind-snippets.png" alt="Tailwind Snippets" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-yellow-500/50 hover:border-yellow-500 duration-100 cursor-pointer overflow-hidden" href="https://overflow-design.lemonsqueezy.com/?aff=m7pRK&ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Overflow Design
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/overflow-design.jpg" alt="Overflow Design" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-green-500/50 hover:border-green-500 duration-100 cursor-pointer overflow-hidden" href="https://www.nichetools.net/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Niche Tools
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-green-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/niche-tools.png" alt="Niche Tools" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-purple-500/50 hover:border-purple-500 duration-100 cursor-pointer overflow-hidden" href="http://screen.studio/@m7pRK?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Screen Studio
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/screen-studio.png" alt="Screen Studio" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://shipfast.beehiiv.com/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  ShipFast Newsletter
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/shipfast-newsletter.png" alt="ShipFast Newsletter" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://marclou.beehiiv.com/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Marc Lou Newsletter
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/marc-lou-newsletter.png" alt="Marc Lou Newsletter" fill={true} />
+            </Link>
+            <Link className="block relative border-2 rounded-xl border-dashed border-gray-500/50 hover:border-gray-500 duration-100 cursor-pointer overflow-hidden" href="https://billnalen.beehiiv.com/?ref=shipfast_guide" target="_blank">
+              <div className="relative z-20 px-16 py-16  space-y-6 text-center">
+                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+                  Bill Nalen Newsletter
+                </p>
+              </div>
+              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/bill-nalen-newsletter.png" alt="Bill Nalen Newsletter" fill={true} />
+            </Link>
+          </div>
+        </div>
+      </>
     ),
   }
 ];
