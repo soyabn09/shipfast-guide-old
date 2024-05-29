@@ -5199,7 +5199,7 @@ export default BuiltWithShipFast;`}</CodeBlock>
                 </p>
               </div>
               <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
-              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/daisyui.png" alt="Daisy UI" fill={true} />
+              <Image className="absolute inset-0 object-center object-cover w-full h-full" src="/daisyui.jpg" alt="Daisy UI" fill={true} />
             </Link>
           </div>
           <p className="text-base-content font-medium">
