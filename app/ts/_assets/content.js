@@ -1037,6 +1037,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
                     <li className="list-item">
                       <Link href="#supabase-setup">Setup</Link>
                     </li>
+                    <li className="list-item">
+                      <Link href="#supabase-migrate">Migrate to SSR</Link>
+                    </li>
                   </ul>
                 </ul>
               </div>
@@ -1110,6 +1113,7 @@ alter table public.profiles enable row level security;`}</CodeBlock>
 
 alter table public.leads enable row level security;`}</CodeBlock>
               </ul>
+              <h3 id="supabase-migrate" className={styles.h3}>Migrate to SSR</h3>
             </div>
           </>
         )
