@@ -1098,7 +1098,7 @@ alter table public.profiles enable row level security;`}</CodeBlock>
                 <Image className="rounded-lg my-8" src="/supabase-rls1.png" alt="Supabase RLS - Enable read access for authenticated users only" width={1000} height={500} />
                 <Image className="rounded-lg my-8" src="/supabase-rls2.png" alt="Supabase RLS - Enable insert access for authenticated users only" width={1000} height={500} />
                 <li className="list-item">
-                  (Optional) If you want to collect leads with <Link className="link link-primary" href="/js/guides/button-lead">ButtonLead</Link>, create a new table called <CodeInline>leads</CodeInline> and add a RLS policy with insert access for anyone:
+                  (Optional) If you want to collect leads with <Link className="link link-primary" href="/js/components/button-lead">ButtonLead</Link>, create a new table called <CodeInline>leads</CodeInline> and add a RLS policy with insert access for anyone:
                 </li>
                 <CodeBlock lang="sql" title="Supabase SQL Editor">{`create table public.leads (
   id uuid default gen_random_uuid(),
@@ -3174,7 +3174,7 @@ export default Hero;`}</CodeBlock>
                 By default the user must be logged in to checkout to prevent potential disputes like a fraudulent payment with a fake email. You can change that in the <CodeInline>/api/stripe/create-checkout/route.js</CodeInline> API route
               </p>
               <p className="text-base-content font-medium">
-                This component is used to create <Link className="link link-primary" href="/js/guide/stripe-payments">Stripe</Link> or <Link className="link link-primary" href="/js/guide/lemon-squeezy-payments">Lemon Squeezy</Link> subscriptions and one-time payments.
+                This component is used to create <Link className="link link-primary" href="/js/guides/stripe-payments">Stripe</Link> or <Link className="link link-primary" href="/js/guides/lemon-squeezy-payments">Lemon Squeezy</Link> subscriptions and one-time payments.
               </p>
               <Image className="rounded-lg my-8" src="/button-checkout-component.png" alt="Button Checkout Component" width={1000} height={500} />
               <CodeBlock lang="javascript" title="/components/Pricing.js">{`import ButtonCheckout from "./ButtonCheckout";
@@ -3255,7 +3255,7 @@ export default Hero;`}</CodeBlock>
                 </li>
               </ul>
               <p className="text-base-content font-medium">
-                It&apos;s automatically hidden if the user is not logged in. This component is used to handle <Link className="link link-primary" href="/js/guide/stripe-payments">Stripe</Link> or <Link className="link link-primary" href="/js/guide/lemon-squeezy-payments">Lemon Squeezy</Link> subscriptions and one-time payments.
+                It&apos;s automatically hidden if the user is not logged in. This component is used to handle <Link className="link link-primary" href="/js/guides/stripe-payments">Stripe</Link> or <Link className="link link-primary" href="/js/guides/lemon-squeezy-payments">Lemon Squeezy</Link> subscriptions and one-time payments.
               </p>
               <Image className="rounded-lg my-8" src="/button-account-component.png" alt="Button Account Component" width={1000} height={500} />
               <CodeBlock lang="javascript" title="/app/dashboard/page.js">{`import ButtonAccount from "@/components/ButtonAccount";
