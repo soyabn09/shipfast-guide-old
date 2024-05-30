@@ -1504,9 +1504,6 @@ export default async function Dashboard() {
         content: (
           <>
             <div className="space-y-8 leading-relaxed">
-              <Callout type="info">
-                <p>Credit goes to <Link className="link link-primary" href="https://x.com/iwahabshaikh">Wahab Shaikh</Link> for <Link className="link link-primary" href="https://wahabshaikh.notion.site/Payments-with-Lemon-Squeezy-in-ShipFast-96fbf8e9e621469eba26058e8ddd151b">this guide</Link>.</p>
-              </Callout>
               <div className="mb-10 border p-4 border-base-content/20 rounded-lg">
                 <h3 className={styles.toc}>Table of Contents:</h3>
                 <ul className="space-y-2 leading-relaxed">
@@ -1519,6 +1516,9 @@ export default async function Dashboard() {
                 </ul>
               </div>
               <h2 id="mongodb-setup" className={styles.h2}>MongoDB Setup</h2>
+              <Callout type="info">
+                <p>Credit goes to <Link className="link link-primary" href="https://x.com/iwahabshaikh">Wahab Shaikh</Link> for <Link className="link link-primary" href="https://wahabshaikh.notion.site/Payments-with-Lemon-Squeezy-in-ShipFast-96fbf8e9e621469eba26058e8ddd151b">this guide</Link>.</p>
+              </Callout>
               <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
                 <li className="list-item">
                   Install the package
@@ -2021,7 +2021,7 @@ import connectMongo from "@/libs/mongoose";
 import { authOptions } from "@/libs/next-auth";
 import User from "@/models/User";
 import { getServerSession } from "next-auth/next";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 // This function is used to create a Lemon Squuezy Checkout Session (one-time payment or subscription)
 // It's called by the <ButtonCheckout /> component
@@ -2239,9 +2239,712 @@ export async function POST(req) {
 `}</CodeBlock>
               </ul>
               <h2 id="supabase-setup" className={styles.h2}>Supabase Setup</h2>
-              <p className="text-base-content font-medium">
-                Coming Soon
-              </p>
+              <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4">
+                <li className="list-item">
+                  Install the package
+                </li>
+                <CodeBlock lang="shell" title="Terminal">{`npm install @lemonsqueezy/lemonsqueezy.js`}</CodeBlock>
+                <li className="list-item">
+                  Add the environment variables
+                </li>
+                <CodeBlock lang="plaintext" title=".env.local">{`LEMONSQUEEZY_API_KEY=
+LEMONSQUEEZY_STORE_ID=
+LEMONSQUEEZY_SIGNING_SECRET=`}</CodeBlock>
+                <ul className="list-inside list-disc space-y-6 leading-relaxed mb-4 ml-6">
+                  <li className="list-item">
+                    Create a new API key from <Link className="link link-primary" href="https://app.lemonsqueezy.com/settings/api">Settings &gt; API</Link>
+                  </li>
+                  <li className="list-item">
+                    Find your store ID from <Link className="link link-primary" href="https://app.lemonsqueezy.com/settings/stores">Settings &gt; Stores</Link>
+                  </li>
+                  <Callout type="info">
+                    <p>Just copy the number, without the #</p>
+                  </Callout>
+                  <li className="list-item">
+                    Generate a random string for the signing secret
+                  </li>
+                </ul>
+                <li className="list-item">
+                  Create a new product from <Link className="link link-primary" href="https://app.lemonsqueezy.com/products">Settings &gt; Products</Link>. Make sure to add a variant, even if you plan to have a single price.
+                </li>
+                <callout type="info">
+                  You can get the <CodeInline>variantId</CodeInline> by selecting the variant and then copying the number from the URL. It follows the convention: <CodeInline>https://app.lemonsqueezy.com/product/[productId]/variants/[variantId]</CodeInline>.
+                </callout>
+                <li className="list-item">
+                  Update your config
+                </li>
+                <DiffBlock lang="javascript" title="/config.js" added={[2, 6, 9, 11, 28, 31, 33]} removed={[1, 5, 8, 10, 27, 30, 32]}>{`stripe: {
+lemonsqueezy: {
+    plans: [
+      {
+        priceId:
+        variantId:
+          process.env.NODE_ENV === "development"
+            ? "price_1Niyy5AxyNprDp7iZIqEyD2h"
+            ? "123456"
+            : "price_456",
+            : "456789",
+        name: "Starter",
+        description: "Perfect for small projects",
+        price: 79,
+        priceAnchor: 99,
+        features: [
+          {
+            name: "NextJS boilerplate",
+          },
+          { name: "User oauth" },
+          { name: "Database" },
+          { name: "Emails" },
+        ],
+      },
+      {
+        isFeatured: true,
+        priceId:
+        variantId:
+          process.env.NODE_ENV === "development"
+            ? "price_1Niyy5AxyNprDp7iZIqEyD2h"
+            ? "123456"
+            : "price_456",
+            : "456789",
+        name: "Advanced",
+        description: "You need more power",
+        price: 99,
+        priceAnchor: 149,
+        features: [
+          {
+            name: "NextJS boilerplate",
+          },
+          { name: "User oauth" },
+          { name: "Database" },
+          { name: "Emails" },
+          { name: "1 year of updates" },
+          { name: "24/7 support" },
+        ],
+      },
+    ],
+  },`}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/components/Pricing.js</CodeInline> file
+                </li>
+                <DiffBlock lang="javascript" title="/components/Pricing.js" added={[18, 19, 89]} removed={[16, 17, 88]} start={15}>{`<div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8">
+  {config.stripe.plans.map((plan) => (
+    <div key={plan.priceId} className="relative w-full max-w-lg">
+  {config.lemonsqueezy.plans.map((plan) => (
+    <div key={plan.variantId} className="relative w-full max-w-lg">
+      {plan.isFeatured && (
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+          <span
+            className={\`badge text-xs text-primary-content font-semibold border-0 bg-primary\`}
+          >
+                  POPULAR
+                </span>
+            </div>
+      )}
+
+            {plan.isFeatured && (
+              <div
+                className={\`absolute -inset-[1px] rounded-[9px] bg-primary z-10\`}
+              ></div>
+            )}
+
+            <div className="relative flex flex-col h-full gap-5 lg:gap-8 z-10 bg-base-100 p-8 rounded-lg">
+              <div className="flex justify-between items-center gap-4">
+                <div>
+                  <p className="text-lg lg:text-xl font-bold">{plan.name}</p>
+                  {plan.description && (
+                    <p className="text-base-content/80 mt-2">{plan.description}</p>
+                  )}
+                </div>
+              </div>
+              <div className="flex gap-2">
+                {plan.priceAnchor && (
+                  <div className="flex flex-col justify-end mb-[4px] text-lg ">
+                    <p className="relative">
+                      <span className="absolute bg-base-content h-[1.5px] inset-x-0 top-[53%]"></span>
+                      <span className="text-base-content/80">
+                        \${plan.priceAnchor}
+                      </span>
+                    </p>
+                  </div>
+                )}
+                <p className={\`text-5xl tracking-tight font-extrabold\`}>
+                  \${plan.price}
+                </p>
+                <div className="flex flex-col justify-end mb-[4px]">
+                  <p className="text-xs text-base-content/60 uppercase font-semibold">
+                    USD
+                  </p>
+                </div>
+              </div>
+              {plan.features && (
+                <ul className="space-y-2.5 leading-relaxed text-base flex-1">
+                  {plan.features.map((feature, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        className="w-[18px] h-[18px] opacity-80 shrink-0"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+
+                      <span>{feature.name} </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="space-y-2">
+                <ButtonCheckout priceId={plan.priceId} />
+                <ButtonCheckout variantId={plan.variantId} />
+
+                <p className="flex items-center justify-center gap-2 text-sm text-center text-base-content/80 font-medium relative">
+                  Pay once. Access forever.
+                </p>
+              </div>
+            </div>
+          </div>
+  ))}
+</div >; `}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/components/ButtonCheckout.js</CodeInline> file
+                </li>
+                <DiffBlock lang="javascript" title="/components/ButtonCheckout.js" added={[8, 22, 23, 24, 25, 26, 27, 28, 29]} removed={[7, 15, 16, 17, 18, 19, 20, 21]}>{`"use client";
+
+import { useState } from "react";
+import apiClient from "@/libs/api";
+import config from "@/config";
+
+const ButtonCheckout = ({ priceId, mode = "payment" }) => {
+const ButtonCheckout = ({ variantId }) => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handlePayment = async () => {
+    setIsLoading(true);
+
+    try {
+	  const res = await apiClient.post("/stripe/create-checkout", {
+        priceId,
+        mode,
+        successUrl: window.location.href,
+        cancelUrl: window.location.href,
+      });
+      window.location.href = res.url;
+      const { url } = await apiClient.post(
+        "/lemonsqueezy/create-checkout",
+        {
+          variantId,
+          redirectUrl: window.location.href,
+        }
+      );
+      window.location.href = url;
+    } catch (e) {
+      console.error(e);
+    }
+
+    setIsLoading(false);
+  };
+
+  return (
+    <button
+      className="btn btn-primary btn-block group"
+      onClick={() => handlePayment()}
+    >
+      {isLoading ? (
+        <span className="loading loading-spinner loading-xs"></span>
+      ) : (
+        <svg
+          className="w-5 h-5 fill-primary-content group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-200"
+          viewBox="0 0 375 509"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M249.685 14.125C249.685 11.5046 248.913 8.94218 247.465 6.75675C246.017 4.57133 243.957 2.85951 241.542 1.83453C239.126 0.809546 236.463 0.516683 233.882 0.992419C231.301 1.46815 228.917 2.69147 227.028 4.50999L179.466 50.1812C108.664 118.158 48.8369 196.677 2.11373 282.944C0.964078 284.975 0.367442 287.272 0.38324 289.605C0.399039 291.938 1.02672 294.226 2.20377 296.241C3.38082 298.257 5.06616 299.929 7.09195 301.092C9.11775 302.255 11.4133 302.867 13.75 302.869H129.042V494.875C129.039 497.466 129.791 500.001 131.205 502.173C132.62 504.345 134.637 506.059 137.01 507.106C139.383 508.153 142.01 508.489 144.571 508.072C147.131 507.655 149.516 506.503 151.432 504.757L172.698 485.394C247.19 417.643 310.406 338.487 359.975 250.894L373.136 227.658C374.292 225.626 374.894 223.327 374.882 220.99C374.87 218.653 374.243 216.361 373.065 214.341C371.887 212.322 370.199 210.646 368.17 209.482C366.141 208.318 363.841 207.706 361.5 207.707H249.685V14.125Z" />
+        </svg>
+      )}
+      Get {config?.appName}
+    </button>
+  );
+};
+
+export default ButtonCheckout;
+`}</DiffBlock>
+                <li className="list-item">
+                  Update your <CodeInline>/components/ButtonAccount.js</CodeInline> file
+                </li>
+                <DiffBlock lang="javascript" title="/components/ButtonAccount.js" added={[23]} removed={[20, 21, 22]}>{`/* eslint-disable @next/next/no-img-element */
+"use client";
+
+import { useState, useEffect } from "react";
+import { Popover, Transition } from "@headlessui/react";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import apiClient from "@/libs/api";
+
+// A button to show user some account actions
+//  1. Billing: open a Stripe Customer Portal to manage their billing (cancel subscription, update payment method, etc.).
+//     You have to manually activate the Customer Portal in your Stripe Dashboard (https://dashboard.stripe.com/test/settings/billing/portal)
+//     This is only available if the customer has a customerId (they made a purchase previously)
+//  2. Logout: sign out and go back to homepage
+// See more at https://shipfa.st/docs/components/buttonAccount
+const ButtonAccount = () => {
+  const supabase = createClientComponentClient();
+  const [isLoading, setIsLoading] = useState(false);
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const getUser = async () => {
+      const { data } = await supabase.auth.getUser();
+
+      setUser(data.user);
+    };
+
+    getUser();
+  }, [supabase]);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    window.location.href = "/";
+  };
+
+  const handleBilling = async () => {
+    setIsLoading(true);
+
+    try {
+      const { url } = await apiClient.post("/stripe/create-portal", {
+        returnUrl: window.location.href,
+      });
+      const { url } = await apiClient.post("/lemonsqueezy/create-portal");
+
+      window.location.href = url;
+    } catch (e) {
+      console.error(e);
+    }
+
+    setIsLoading(false);
+  };
+
+  return (
+    <Popover className="relative z-10">
+      {({ open }) => (
+        <>
+          <Popover.Button className="btn">
+            {user?.user_metadata?.avatar_url ? (
+              <img
+                src={user?.user_metadata?.avatar_url}
+                alt={"Profile picture"}
+                className="w-6 h-6 rounded-full shrink-0"
+                referrerPolicy="no-referrer"
+                width={24}
+                height={24}
+              />
+            ) : (
+              <span className="w-8 h-8 bg-base-100 flex justify-center items-center rounded-full shrink-0 capitalize">
+                {user?.email?.charAt(0)}
+              </span>
+            )}
+
+            {user?.user_metadata?.name ||
+              user?.email?.split("@")[0] ||
+              "Account"}
+
+            {isLoading ? (
+              <span className="loading loading-spinner loading-xs"></span>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                className={\`w-5 h-5 duration-200 opacity-50 \${open ? "transform rotate-180 " : ""
+                  }\`}
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            )}
+          </Popover.Button>
+          <Transition
+            enter="transition duration-100 ease-out"
+            enterFrom="transform scale-95 opacity-0"
+            enterTo="transform scale-100 opacity-100"
+            leave="transition duration-75 ease-out"
+            leaveFrom="transform scale-100 opacity-100"
+            leaveTo="transform scale-95 opacity-0"
+          >
+            <Popover.Panel className="absolute left-0 z-10 mt-3 w-screen max-w-[16rem] transform">
+              <div className="overflow-hidden rounded-xl shadow-xl ring-1 ring-base-content ring-opacity-5 bg-base-100 p-1">
+                <div className="space-y-0.5 text-sm">
+                  <button
+                    className="flex items-center gap-2 hover:bg-base-300 duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
+                    onClick={handleBilling}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      className="w-5 h-5"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M2.5 4A1.5 1.5 0 001 5.5V6h18v-.5A1.5 1.5 0 0017.5 4h-15zM19 8.5H1v6A1.5 1.5 0 002.5 16h15a1.5 1.5 0 001.5-1.5v-6zM3 13.25a.75.75 0 01.75-.75h1.5a.75.75 0 010 1.5h-1.5a.75.75 0 01-.75-.75zm4.75-.75a.75.75 0 000 1.5h3.5a.75.75 0 000-1.5h-3.5z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    Billing
+                  </button>
+                  <button
+                    className="flex items-center gap-2 hover:bg-error/20 hover:text-error duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
+                    onClick={handleSignOut}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      className="w-5 h-5"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M3 4.25A2.25 2.25 0 015.25 2h5.5A2.25 2.25 0 0113 4.25v2a.75.75 0 01-1.5 0v-2a.75.75 0 00-.75-.75h-5.5a.75.75 0 00-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 00.75-.75v-2a.75.75 0 011.5 0v2A2.25 2.25 0 0110.75 18h-5.5A2.25 2.25 0 013 15.75V4.25z"
+                        clipRule="evenodd"
+                      />
+                      <path
+                        fillRule="evenodd"
+                        d="M6 10a.75.75 0 01.75-.75h9.546l-1.048-.943a.75.75 0 111.004-1.114l2.5 2.25a.75.75 0 010 1.114l-2.5 2.25a.75.75 0 11-1.004-1.114l1.048-.943H6.75A.75.75 0 016 10z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    Logout
+                  </button>
+                </div>
+              </div>
+            </Popover.Panel>
+          </Transition>
+        </>
+      )}
+    </Popover>
+  );
+};
+
+export default ButtonAccount;
+`}</DiffBlock>
+                <li className="list-item">
+                  Create a <CodeInline>/libs/lemonsqueezy.js</CodeInline> file
+                </li>
+                <CodeBlock lang="javascript" title="/libs/lemonsqueezy.js">{`import {
+    createCheckout,
+    getCustomer,
+    lemonSqueezySetup,
+} from "@lemonsqueezy/lemonsqueezy.js";
+
+// This is used to create a Lemon Squeezy Checkout for one-time payments. It's usually triggered with the <ButtonCheckout /> component. Webhooks are used to update the user's state in the database.
+export const createLemonSqueezyCheckout = async ({
+    user,
+    redirectUrl,
+    variantId,
+    discountCode,
+}) => {
+    try {
+        lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY });
+
+        const storeId = process.env.LEMONSQUEEZY_STORE_ID;
+
+        const newCheckout = {
+            productOptions: {
+                redirectUrl,
+            },
+            checkoutData: {
+                discountCode,
+                email: user?.email,
+                name: user?.name,
+                custom: {
+                    userId: user?.id.toString(),
+                },
+            },
+        };
+
+        const { data, error } = await createCheckout(
+            storeId,
+            variantId,
+            newCheckout
+        );
+
+        if (error) {
+            throw error;
+        }
+
+        return data.data.attributes.url;
+    } catch (e) {
+        console.error(e);
+        return null;
+    }
+};
+
+// This is used to create Customer Portal sessions, so users can manage their subscriptions (payment methods, cancel, etc..)
+export const createCustomerPortal = async ({ customerId }) => {
+    try {
+        lemonSqueezySetup({ apiKey: process.env.LEMONSQUEEZY_API_KEY });
+
+        const { data, error } = await getCustomer(customerId);
+
+        if (error) {
+            throw error;
+        }
+
+        return data.data.attributes.urls.customer_portal;
+    } catch (error) {
+        console.error(error);
+        return null;
+    }
+};
+`}</CodeBlock>
+                <li className="list-none">
+                  Create an API route for creating a Checkout session
+                </li>
+                <CodeBlock lang="javascript" title="/app/api/lemonsqueezy/create-checkout/route.js">{`import { createLemonSqueezyCheckout } from "@/libs/lemonsqueezy";
+import { NextResponse } from "next/server";
+import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
+import { cookies } from "next/headers";
+
+export async function POST(req) {
+    try {
+        const cookieStore = cookies();
+        const supabase = createRouteHandlerClient({ cookies: () => cookieStore });
+
+        const {
+            data: { session },
+        } = await supabase.auth.getSession();
+
+        // User who are not logged in can't make a purchase
+        if (!session) {
+            return NextResponse.json(
+                { error: "You must be logged in to make a purchase." },
+                { status: 401 }
+            );
+        }
+
+        const body = await req.json();
+
+        const { variantId, redirectUrl } = body;
+
+        if (!variantId) {
+            return NextResponse.json(
+                { error: "Variant ID is required" },
+                { status: 400 }
+            );
+        } else if (!redirectUrl) {
+            return NextResponse.json(
+                { error: "Redirect URL is required" },
+                { status: 400 }
+            );
+        }
+
+        // Search for a profile with unique ID equals to the user session ID (in table called 'profiles')
+        const { data } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", session?.user?.id)
+            .single();
+
+        // If no profile found, create one. This is used to store the Stripe customer ID
+        if (!data) {
+            await supabase.from("profiles").insert([
+                {
+                    id: session.user.id,
+                    variant_id: body.variantId,
+                    email: session?.user?.email,
+                },
+            ]);
+        }
+
+        const checkoutURL = await createLemonSqueezyCheckout({
+            variantId,
+            redirectUrl,
+            // If user is logged in, this will automatically prefill Checkout data like email and/or credit card for faster checkout
+            user: data
+            // If you send coupons from the frontend, you can pass it here
+            // discountCode: body.discountCode,
+        });
+
+        return NextResponse.json({ url: checkoutURL });
+    } catch (e) {
+        console.error(e);
+        return NextResponse.json({ error: e?.message }, { status: 500 });
+    }
+}
+`}</CodeBlock>
+                <li className="list-item">
+                  Create an API route for creating a Customer Portal session
+                </li>
+                <CodeBlock lang="javascript" title="/app/api/lemonsqueezy/create-portal/route.js">{`import { NextResponse } from "next/server";
+import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
+import { cookies } from "next/headers";
+import { createCustomerPortal } from "@/libs/lemonsqueezy";
+
+export async function POST() {
+    try {
+        const cookieStore = cookies();
+        const supabase = createRouteHandlerClient({ cookies: () => cookieStore });
+
+        const {
+            data: { session },
+        } = await supabase.auth.getSession();
+
+        // User who are not logged in can't make a purchase
+        if (!session) {
+            return NextResponse.json(
+                { error: "You must be logged in to view billing information." },
+                { status: 401 }
+            );
+        }
+
+        const { data } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", session?.user?.id)
+            .single();
+
+        if (!data?.customer_id) {
+            return NextResponse.json(
+                {
+                    error: "You don't have a billing account yet. Make a purchase first.",
+                },
+                { status: 400 }
+            );
+        }
+
+        const url = await createCustomerPortal({
+            customerId: data.customer_id,
+        });
+
+        return NextResponse.json({
+            url,
+        });
+    } catch (e) {
+        console.error(e);
+        return NextResponse.json({ error: e?.message }, { status: 500 });
+    }
+}
+`}</CodeBlock>
+                <li className="list-item">
+                  Add your webhook URL on <Link className="link link-primary" href="https://app.lemonsqueezy.com/settings/webhooks">Settings &gt; Webhooks</Link>
+                </li>
+                <li className="list-item">
+                  Create an API route for your Lemon Sqeeuzy webhook
+                </li>
+                <CodeBlock lang="javascript" title="/app/api/webhook/lemonsqueezy/route.js">{`import { NextResponse } from "next/server";
+import { headers } from "next/headers";
+import crypto from "crypto";
+import { SupabaseClient } from "@supabase/supabase-js";
+import configFile from "@/config";
+
+// This is where we receive LemonSqueezy webhook events
+// It used to update the user data, send emails, etc...
+// By default, it'll store the user in the database
+// See more: https://shipfa.st/docs/features/payments
+export async function POST(req) {
+    const secret = process.env.LEMONSQUEEZY_SIGNING_SECRET;
+    if (!secret) {
+        return new Response("LEMONSQUEEZY_SIGNING_SECRET is required.", {
+            status: 400,
+        });
+    }
+
+    // Verify the signature
+    const text = await req.text();
+
+    const hmac = crypto.createHmac("sha256", secret);
+    const digest = Buffer.from(hmac.update(text).digest("hex"), "utf8");
+    const signature = Buffer.from(headers().get("x-signature"), "utf8");
+
+    if (!crypto.timingSafeEqual(digest, signature)) {
+        return new Response("Invalid signature.", {
+            status: 400,
+        });
+    }
+
+    // Get the payload
+    const payload = JSON.parse(text);
+
+    const eventName = payload.meta.event_name;
+    const customerId = payload.data.attributes.customer_id.toString();
+
+    // Create a private supabase client using the secret service_role API key
+    const supabase = new SupabaseClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.SUPABASE_SERVICE_ROLE_KEY
+    );
+
+    try {
+        switch (eventName) {
+            case "order_created": {
+                // First payment is successful and a subscription is created (if mode was set to "subscription" in ButtonCheckout)
+                // ✅ Grant access to the product
+                const userId = payload.meta?.custom_data?.userId;
+
+                const email = payload.data.attributes.user_email;
+                const name = payload.data.attributes.user_name;
+                const variantId =
+                    payload.data.attributes.first_order_item.variant_id.toString();
+
+                const plan = configFile.lemonsqueezy.plans.find(
+                    (p) => p.variantId === variantId
+                );
+                if (!plan) {
+                    throw new Error("Plan not found for variantId:", variantId);
+                }
+
+                // Update the profile where id equals the userId (in table called 'profiles') and update the customer_id, price_id, and has_access (provisioning)
+                await supabase
+                    .from("profiles")
+                    .update({
+                        name: name,
+                        email: email,
+                        customer_id: customerId,
+                        variant_id: variantId,
+                        has_access: true,
+                    })
+                    .eq("id", userId);
+
+                // Extra: send email with user link, product page, etc...
+                // try {
+                //   await sendEmail({to: ...});
+                // } catch (e) {
+                //   console.error("Email issue:" + e?.message);
+                // }
+
+                break;
+            }
+
+            case "subscription_cancelled": {
+                // The customer subscription stopped
+                // ❌ Revoke access to the product
+
+
+                await supabase
+                    .from("profiles")
+                    .update({ has_access: false })
+                    .eq("customer_id", customerId);
+
+                break;
+            }
+
+            default:
+            // Unhandled event type
+        }
+    } catch (e) {
+        console.error("lemonsqueezy error: ", e.message);
+    }
+
+    return NextResponse.json({});
+}
+`}</CodeBlock>
+              </ul>
             </div>
           </>
         )
