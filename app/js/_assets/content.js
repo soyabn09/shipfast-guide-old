@@ -2476,7 +2476,7 @@ export default ButtonCheckout;
                 <li className="list-item">
                   Update your <CodeInline>/components/ButtonAccount.js</CodeInline> file
                 </li>
-                <DiffBlock lang="javascript" title="/components/ButtonAccount.js" added={[23]} removed={[20, 21, 22]}>{`/* eslint-disable @next/next/no-img-element */
+                <DiffBlock lang="javascript" title="/components/ButtonAccount.js" added={[42]} removed={[39, 40, 41]}>{`/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useState, useEffect } from "react";

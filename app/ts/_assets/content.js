@@ -2541,9 +2541,9 @@ const ButtonCheckout = ({ variantId }: { variantId: string }) => {
 export default ButtonCheckout;
 `}</DiffBlock>
                 <li className="list-item">
-                  Update your <CodeInline>/components/ButtonAccount.js</CodeInline> file
+                  Update your <CodeInline>/components/ButtonAccount.tsx</CodeInline> file
                 </li>
-                <DiffBlock lang="typescript" title="/components/ButtonAccount.tsx" added={[23]} removed={[20, 21, 22]}>{`/* eslint-disable @next/next/no-img-element */
+                <DiffBlock lang="typescript" title="/components/ButtonAccount.tsx" added={[42]} removed={[39, 40, 41]}>{`/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useState, useEffect } from "react";
