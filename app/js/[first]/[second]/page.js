@@ -13,6 +13,10 @@ export async function generateMetadata({ params }) {
     title: `${current.title} | ShipFast Guide JS`,
     keywords: current.keywords,
     canonicalUrlRelative: current.href,
+    openGraph: {
+      title: `${current.title} | ShipFast Guide JS`,
+      url: `https://shipfast.guide${current.href}`,
+    }
   });
 }
 

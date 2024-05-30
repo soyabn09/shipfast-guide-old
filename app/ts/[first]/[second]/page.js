@@ -10,9 +10,13 @@ export async function generateMetadata({ params }) {
   if (!current || !previous) return null;
 
   return getSEOTags({
-    title: `${current.title} | ShipFast Guide TS`,
+    title: `${current.title} | ShipFast Guide JS`,
     keywords: current.keywords,
     canonicalUrlRelative: current.href,
+    openGraph: {
+      title: `${current.title} | ShipFast Guide JS`,
+      url: `https://shipfast.guide${current.href}`,
+    }
   });
 }
 
