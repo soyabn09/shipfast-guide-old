@@ -8,7 +8,7 @@ const config = {
   colors: {
     theme: "halloween",
     main: themes["halloween"]["primary"],
-  }
+  },
 };
 
 export default config;

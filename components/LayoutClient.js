@@ -20,7 +20,7 @@ const ClientLayout = ({ children }) => {
 
       <Tooltip
         id="tooltip"
-        className="z-[60] !opacity-100 max-w-sm shadow-lg"
+        className="z-[60] max-w-sm !opacity-100 shadow-lg"
       />
     </>
   );

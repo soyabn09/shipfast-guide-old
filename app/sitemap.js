@@ -13,14 +13,12 @@ export default function sitemap() {
 
     const filterRecursively = (docsArray) => {
         docsArray.forEach((option) => {
-            extra.push(
-                {
-                    url: `https://shipfast.guide${option.href}`,
-                    lastModified: new Date().toISOString(),
-                    changeFrequency: "daily",
-                    priority: 0.8,
-                }
-            );
+            extra.push({
+                url: `https://shipfast.guide${option.href}`,
+                lastModified: new Date().toISOString(),
+                changeFrequency: "daily",
+                priority: 0.8,
+            });
             if (option.sub) {
                 filterRecursively(option.sub);
             }

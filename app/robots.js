@@ -1,9 +1,9 @@
 export default function robots() {
     return {
         rules: {
-            userAgent: '*',
-            allow: '/',
+            userAgent: "*",
+            allow: "/",
         },
-        sitemap: 'https://shipfast.guide/sitemap.xml',
-    }
+        sitemap: "https://shipfast.guide/sitemap.xml",
+    };
 }

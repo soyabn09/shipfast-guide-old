@@ -4,7 +4,7 @@ import { getSEOTags } from "@/libs/seo";
 import ClientLayout from "@/components/LayoutClient";
 import config from "@/config";
 import "@/styles/globals.css";
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
@@ -29,8 +29,8 @@ export default function RootLayout({ children }) {
           taggedEvents={true}
           enabled={true}
           scriptProps={{
-            "src": "https://tesco.soyabnandhla.me/js/scripts.js",
-            "defer": true,
+            src: "https://tesco.soyabnandhla.me/js/scripts.js",
+            defer: true,
           }}
         />
         <Script
@@ -50,9 +50,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <ClientLayout>
-          {children}
-        </ClientLayout>
+        <ClientLayout>{children}</ClientLayout>
         <SpeedInsights />
       </body>
     </html>

@@ -1,4 +1,4 @@
-import { icons } from 'lucide-react';
+import { icons } from "lucide-react";
 
 const Icons = ({ name, width = 18, className = "" }) => {
     const LucideIcon = icons[name];
