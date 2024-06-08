@@ -59,19 +59,18 @@ module.exports = {
   },
   plugins: [require("daisyui")],
   daisyui: {
-
     themes: [
       "light",
       "dark",
       {
-        "halloween": {
+        halloween: {
           "color-scheme": "dark",
           primary: "#ffbe1a",
           "base-100": "#212121",
           "base-200": "#0f0f0f",
-          "text-base-content": "#cfcfcf"
-        }
-      }
+          "text-base-content": "#cfcfcf",
+        },
+      },
     ],
   },
 };

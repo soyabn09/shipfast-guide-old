@@ -2010,10 +2010,18 @@ alter table public.leads enable row level security;`}</CodeBlock>
                   customer portal (in case you need later)
                 </li>
                 <li className="list-item">
-                  In the search box, type &apos;rules&apos; and click [Radar
-                  &gt; Rules] , make sure the first 3DS rule is enabled. I also
-                  turn on the second one (recommended). Make sure to block
-                  payments if CVC fails.
+                  In the search box, type <CodeInline>rules</CodeInline> and
+                  click [Radar &gt; Rules] , make sure the second 3DS rule is
+                  enabled{" "}
+                  <CodeInline>
+                    Request 3DS if 3D Secure is recommended for card
+                  </CodeInline>{" "}
+                  and turn on the third 3DS rule{" "}
+                  <CodeInline>
+                    Request 3DS if 3D Secure is supported for card
+                  </CodeInline>
+                  . Enable CVC check and block payments if CVC fails{" "}
+                  <CodeInline>Block if CVC verification fails</CodeInline>.
                 </li>
                 <li className="list-item">Turn ON Test Mode</li>
               </ul>
