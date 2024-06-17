@@ -7,11 +7,11 @@ import Image from "next/image";
 import Icons from "@/components/Icons";
 
 export const styles = {
-  h2: "font-bold text-3xl mb-6 text-base-content",
-  h3: "text-2xl font-bold mb-4 text-base-content",
-  toc: "text-xl font-medium mb-4 text-base-content",
-  p: "text-base-content font-medium",
-  ul: "list-inside list-decimal space-y-6 leading-relaxed mb-4",
+  h2: "mb-6 text-3xl font-bold text-base-content",
+  h3: "mb-4 text-2xl font-bold text-base-content",
+  toc: "mb-4 text-xl font-medium text-base-content",
+  p: "font-medium text-base-content",
+  ul: "mb-4 list-inside list-decimal space-y-6 leading-relaxed",
   li: "list-item",
 };
 
@@ -5659,7 +5659,7 @@ const Hero = () => {
             viewBox="0 0 24 24"
             strokeWidth={1.5}
             stroke="currentColor"
-            className="w-6 h-6"
+            className="h-6 w-6"
           >
             <path
               strokeLinecap="round"
@@ -5915,7 +5915,12 @@ const docs = [
 ];
 
 const external = [
-    { href: "https://shipfa.st/?via=shipfast_guide", text: "Buy ShipFast", icon: "ShoppingCart", target: "_blank" },
+  {
+    href: "https://shipfa.st/?via=shipfast_guide",
+    text: "Buy ShipFast",
+    icon: "ShoppingCart",
+    target: "_blank",
+  },
 ];
 
 const Sidebar = () => {
@@ -5932,20 +5937,26 @@ const Sidebar = () => {
 
   return (
     <>
-      <div className={\`fixed z-50 sm:hidden \${isOpen ? "left-5 top-5" : "right-5 top-5"}\`}>
-        <button onClick={toggleSidebar} className="btn btn-sm btn-ghost btn-square bg-base-100">
+      <div
+        className={\`fixed z-50 sm:hidden \${isOpen ? "left-5 top-5" : "right-5 top-5"}\`}
+      >
+        <button
+          onClick={toggleSidebar}
+          className="btn btn-square btn-ghost btn-sm bg-base-100"
+        >
           <Icons name="Menu" width="20" />
         </button>
       </div>
       <div
-        className={\`overflow-y-auto overflow-x-visible pb-12 transform \${isOpen ? "-translate-x-full" : "w-full translate-x-0"
-          } fixed z-40 flex h-full flex-col  border-r border-base-content/10 bg-base-100 p-4 transition-all sm:w-64 sm:translate-x-0\`}
+        className={\`transform overflow-y-auto overflow-x-visible pb-12 \${
+          isOpen ? "-translate-x-full" : "w-full translate-x-0"
+        } fixed z-40 flex h-full flex-col border-r border-base-content/10 bg-base-100 p-4 transition-all sm:w-64 sm:translate-x-0\`}
       >
         <div className="grid gap-2 py-4">
           <div className="flex items-center space-x-2 rounded-lg">
             <Link
               href="/"
-              className="rounded-lg p-2 hover:bg-hover cursor-pointer"
+              className="hover:bg-hover cursor-pointer rounded-lg p-2"
             >
               <Image
                 src={logo}
@@ -5992,8 +6003,9 @@ const Sidebar = () => {
 const NavLink = ({ href, isActive, children }) => {
   return (
     <Link
-      className={\`flex items-center space-x-3 \${isActive ? "text-base-content" : "text-base-content/50"
-        } rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content\`}
+      className={\`flex items-center space-x-3 \${
+        isActive ? "text-base-content" : "text-base-content/50"
+      } rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content\`}
       href={href}
     >
       {children}
@@ -6004,10 +6016,11 @@ const NavLink = ({ href, isActive, children }) => {
 const SubLink = ({ href, isActive, children }) => {
   return (
     <Link
-      className={\`ml-[17px] pl-[21px] flex items-center border-l text-sm \${isActive
-          ? "text-base-content border-base-content"
-          : "text-base-content/50 border-l-base-content/10 hover:border-l-base-content/50"
-        } py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content active:border-l-base-content space-x-3\`}
+      className={\`ml-[17px] flex items-center border-l pl-[21px] text-sm \${
+        isActive
+          ? "border-base-content text-base-content"
+          : "border-l-base-content/10 text-base-content/50 hover:border-l-base-content/50"
+      } space-x-3 py-1.5 transition-all duration-150 ease-in-out hover:text-base-content active:border-l-base-content active:text-base-content\`}
       href={href}
     >
       {children}
@@ -6023,7 +6036,7 @@ const ExternalLinks = () => {
           key={index}
           href={link.href}
           target={link.target}
-          className="flex items-center justify-between rounded-lg px-2 py-1.5 transition-all duration-150 ease-in-out text-base-content/60 hover:bg-hover hover:text-base-content active:bg-active active:text-base-content"
+          className="hover:bg-hover active:bg-active flex items-center justify-between rounded-lg px-2 py-1.5 text-base-content/60 transition-all duration-150 ease-in-out hover:text-base-content active:text-base-content"
         >
           <div className="flex items-center space-x-3">
             <Icons name={link.icon} />
@@ -6036,7 +6049,7 @@ const ExternalLinks = () => {
   );
 };
 
-export default Sidebar; `}</CodeBlock>
+export default Sidebar;`}</CodeBlock>
               <h3 id="sidebar-usage" className={styles.h3}>
                 Usage
               </h3>
@@ -6059,36 +6072,48 @@ export default Sidebar; `}</CodeBlock>
               <CodeBlock lang="javascript" title="/CodeBlock.js">{`"use client";
 
 import { default as SyntaxHighlighter } from "react-syntax-highlighter";
-import { a11yDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
+import { a11yDark } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import { copy } from "@stianlarsen/copy-to-clipboard";
 import Icons from "./Icons";
 import toast from "react-hot-toast";
 
 const CodeBlock = ({ children, lang, title }) => {
-    return (
-        <div className="text-sm bg-base-100 rounded-lg overflow-hidden border border-base-content/20">
-            <div className="px-4 py-2 flex justify-between items-center border-b border-base-content/20">
-                <p className="text-base-content/60">{title}</p>
-                <button
-                    className="btn btn-sm btn-square text-base-content btn-ghost"
-                    onClick={() => copy(children, toast.success("Copied to clipboard!"))}
-                >
-                    <Icons name="Copy" />
-                </button>
-            </div>
-            <SyntaxHighlighter
-                style={a11yDark}
-                language={lang}
-                showLineNumbers={true}
-                useInlineStyles={true}
-                wrapLines={true}
-                lineNumberStyle={{ color: "#7d7d7d" }}
-                PreTag={({ children }) => <pre style={{ display: "block", overflowX: "auto", background: "#2b2b2b", color: "#f8f8f2", padding: "1.25rem" }}>{children}</pre>}
-            >
-                {children}
-            </SyntaxHighlighter>
-        </div>
-    );
+  return (
+    <div className="overflow-hidden rounded-lg border border-base-content/20 bg-base-100 text-sm">
+      <div className="flex items-center justify-between border-b border-base-content/20 px-4 py-2">
+        <p className="text-base-content/60">{title}</p>
+        <button
+          className="btn btn-square btn-ghost btn-sm text-base-content"
+          onClick={() => copy(children, toast.success("Copied to clipboard!"))}
+        >
+          <Icons name="Copy" />
+        </button>
+      </div>
+      <SyntaxHighlighter
+        style={a11yDark}
+        language={lang}
+        showLineNumbers={true}
+        useInlineStyles={true}
+        wrapLines={true}
+        lineNumberStyle={{ color: "#7d7d7d" }}
+        PreTag={({ children }) => (
+          <pre
+            style={{
+              display: "block",
+              overflowX: "auto",
+              background: "#2b2b2b",
+              color: "#f8f8f2",
+              padding: "1.25rem",
+            }}
+          >
+            {children}
+          </pre>
+        )}
+      >
+        {children}
+      </SyntaxHighlighter>
+    </div>
+  );
 };
 
 export default CodeBlock;`}</CodeBlock>
@@ -6115,12 +6140,12 @@ export default CodeBlock;`}</CodeBlock>
               <CodeBlock
                 lang="javascript"
                 title="/components/Icons.js"
-              >{`import { icons } from 'lucide-react';
+              >{`import { icons } from "lucide-react";
 
 const Icons = ({ name, width = 18, className = "" }) => {
-    const LucideIcon = icons[name];
+  const LucideIcon = icons[name];
 
-    return <LucideIcon width={width} height={24} className={className} />;
+  return <LucideIcon width={width} height={24} className={className} />;
 };
 
 export default Icons;`}</CodeBlock>
@@ -6207,15 +6232,15 @@ const Search = () => {
   };
 
   return (
-    <div className="z-50 max-md:hidden fixed top-6 right-6">
+    <div className="fixed right-6 top-6 z-50 max-md:hidden">
       <div className="items-center justify-start gap-4 lg:gap-12">
-        <div className="w-72 z-10">
+        <div className="z-10 w-72">
           <div className="relative">
-            <div className="relative w-full cursor-default rounded-lg bg-base-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-base-100/20 focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm group">
+            <div className="group relative w-full cursor-default rounded-lg bg-base-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-base-100/20 focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm">
               <Combobox onChange={handleSelectionChange}>
                 <Combobox.Input
                   onChange={handleInputChange}
-                  className="bg-base-100 w-full py-3 pl-10 pr-3 text-sm leading-5 text-base-content border border-base-content/20 rounded-lg focus:ring-0 focus:outline-primary"
+                  className="w-full rounded-lg border border-base-content/20 bg-base-100 py-3 pl-10 pr-3 text-sm leading-5 text-base-content focus:outline-primary focus:ring-0"
                   placeholder="Search"
                 />
                 <Combobox.Button
@@ -6240,19 +6265,19 @@ const Search = () => {
                 </Combobox.Button>
                 <Combobox.Options
                   as="ul"
-                  className="z-50 absolute mt-1 max-h-96 w-full overflow-auto rounded-lg bg-base-100 py-1 text-base shadow-lg ring-1 ring-base-content ring-opacity-20 focus:outline-none sm:text-sm"
+                  className="absolute z-50 mt-1 max-h-96 w-full overflow-auto rounded-lg bg-base-100 py-1 text-base shadow-lg ring-1 ring-base-content ring-opacity-20 focus:outline-none sm:text-sm"
                 >
                   {options.map((option) => (
                     <Combobox.Option
                       as="li"
                       key={option.slug}
                       value={option.slug}
-                      className="relative cursor-pointer select-none py-2 px-4 text-base-content-secondary data-[focus]:bg-[#4a4949]"
+                      className="text-base-content-secondary relative cursor-pointer select-none px-4 py-2 data-[focus]:bg-[#4a4949]"
                     >
                       <p
                         className={
                           option.isSubOption
-                            ? "border-l border-base-content/20 pl-3 ml-3 truncate font-normal"
+                            ? "ml-3 truncate border-l border-base-content/20 pl-3 font-normal"
                             : "truncate font-normal"
                         }
                       >
@@ -6348,15 +6373,15 @@ const Search = () => {
   };
 
   return (
-    <div className="z-50 max-md:hidden fixed top-6 right-6">
+    <div className="fixed right-6 top-6 z-50 max-md:hidden">
       <div className="items-center justify-start gap-4 lg:gap-12">
-        <div className="w-72 z-10">
+        <div className="z-10 w-72">
           <div className="relative">
-            <div className="relative w-full cursor-default rounded-lg bg-base-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-base-100/20 focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm group">
+            <div className="group relative w-full cursor-default rounded-lg bg-base-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-base-100/20 focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm">
               <Combobox onChange={handleSelectionChange}>
                 <ComboboxInput
                   onChange={handleInputChange}
-                  className="bg-base-100 w-full py-3 pl-10 pr-3 text-sm leading-5 text-base-content border border-base-content/20 rounded-lg focus:ring-0 focus:outline-primary"
+                  className="w-full rounded-lg border border-base-content/20 bg-base-100 py-3 pl-10 pr-3 text-sm leading-5 text-base-content focus:outline-primary focus:ring-0"
                   placeholder="Search"
                 />
                 <ComboboxButton
@@ -6381,19 +6406,19 @@ const Search = () => {
                 </ComboboxButton>
                 <ComboboxOptions
                   as="ul"
-                  className="z-50 absolute mt-1 max-h-96 w-full overflow-auto rounded-lg bg-base-100 py-1 text-base shadow-lg ring-1 ring-base-content ring-opacity-20 focus:outline-none sm:text-sm"
+                  className="absolute z-50 mt-1 max-h-96 w-full overflow-auto rounded-lg bg-base-100 py-1 text-base shadow-lg ring-1 ring-base-content ring-opacity-20 focus:outline-none sm:text-sm"
                 >
                   {options.map((option) => (
                     <ComboboxOption
                       as="li"
                       key={option.slug}
                       value={option.slug}
-                      className="relative cursor-pointer select-none py-2 px-4 text-base-content-secondary data-[focus]:bg-[#4a4949]"
+                      className="text-base-content-secondary relative cursor-pointer select-none px-4 py-2 data-[focus]:bg-[#4a4949]"
                     >
                       <p
                         className={
                           option.isSubOption
-                            ? "border-l border-base-content/20 pl-3 ml-3 truncate font-normal"
+                            ? "ml-3 truncate border-l border-base-content/20 pl-3 font-normal"
                             : "truncate font-normal"
                         }
                       >
@@ -6477,17 +6502,17 @@ import Storytelling from "./Storytelling";
 function Demo() {
   return (
     <section className="bg-base-100" id="demo">
-      <div className="py-24 max-md:px-8 max-w-3xl mx-auto">
+      <div className="mx-auto max-w-3xl py-24 max-md:px-8">
         {/* Storytelling */}
         <Storytelling />
 
         {/* Video */}
-        <div className="relative max-sm:-mx-8 mb-16">
+        <div className="relative mb-16 max-sm:-mx-8">
           {/* Left arrow */}
-          <div className="max-lg:hidden absolute top-1/4 -left-4 -translate-x-full text-sm flex flex-col gap-1 items-center">
+          <div className="absolute -left-4 top-1/4 flex -translate-x-full flex-col items-center gap-1 text-sm max-lg:hidden">
             <p className="text-base-content/80">The code in 3 minutes</p>
             <svg
-              className="w-12 h-12 fill-base-content/80"
+              className="h-12 w-12 fill-base-content/80"
               viewBox="0 0 130 130"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -6504,9 +6529,9 @@ function Demo() {
             </svg>
           </div>
           {/* Video */}
-          <div className="relative w-full aspect-video overflow-hidden sm:rounded">
+          <div className="relative aspect-video w-full overflow-hidden sm:rounded">
             <iframe
-              className="absolute inset-0 w-full h-full"
+              className="absolute inset-0 h-full w-full"
               src="https://www.youtube.com/embed/W3Pb3v_GpoE"
               title="ShipFast tutorial"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -6610,7 +6635,7 @@ import Link from "next/link";
 const Storytelling = () => {
   return (
     <div
-      className="leading-relaxed text-base-content/80 mb-8"
+      className="mb-8 leading-relaxed text-base-content/80"
       id="storytelling"
     >
       <Image
@@ -6618,12 +6643,12 @@ const Storytelling = () => {
         loading="lazy"
         width={240}
         height={240}
-        className="w-24 h-24 rounded-full float-left mr-8 mb-8"
+        className="float-left mb-8 mr-8 h-24 w-24 rounded-full"
         style={{ color: "transparent" }}
         src="/marc.png"
         quality={75}
       />
-      <p className="mb-5 text-base-content text-lg font-medium">
+      <p className="mb-5 text-lg font-medium text-base-content">
         Hey, it&apos;s Marc 👋
       </p>
       <p className="mb-5">
@@ -6635,7 +6660,7 @@ const Storytelling = () => {
         shipped like a madman —
         <Link
           href="https://marclou.com?ref=shipfast_intro"
-          className="link text-base-content font-medium hover:link-success whitespace-nowrap"
+          className="link whitespace-nowrap font-medium text-base-content hover:link-success"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -6649,17 +6674,17 @@ const Storytelling = () => {
         listen to Stripe webhooks, design pricing section... So I built ShipFast
         for 3 reasons:
       </p>
-      <ul className="list-inside list-decimal space-y-1.5 ml-5 mb-5">
+      <ul className="mb-5 ml-5 list-inside list-decimal space-y-1.5">
         <li>
-          <span className="text-base-content font-medium">Save time</span> and
+          <span className="font-medium text-base-content">Save time</span> and
           focus on what matters: building a business
         </li>
         <li>
-          <span className="text-base-content font-medium">Avoid headaches</span>{" "}
+          <span className="font-medium text-base-content">Avoid headaches</span>{" "}
           like emails ending in spam or waiting 3 days for Google to approve
         </li>
         <li>
-          <span className="text-base-content font-medium">
+          <span className="font-medium text-base-content">
             Get profitable fast
           </span>
           —the more you ship, the more you learn, the more you earn
@@ -6669,14 +6694,14 @@ const Storytelling = () => {
         50,000+ people trust me on{" "}
         <Link
           href="https://x.com/marc_louvion"
-          className="link whitespace-nowrap text-base-content hover:link-success font-medium group"
+          className="group link whitespace-nowrap font-medium text-base-content hover:link-success"
           target="_blank"
           rel="noopener noreferrer"
         >
           Twitter
         </Link>{" "}
         and
-        <span className="text-base-content font-medium whitespace-nowrap">
+        <span className="whitespace-nowrap font-medium text-base-content">
           {" "}
           1423 indie makers
         </span>{" "}
@@ -6776,7 +6801,7 @@ function TestimonialCard({
   company,
 }) {
   return (
-    <div className="space-y-4 max-w-md mx-auto">
+    <div className="mx-auto max-w-md space-y-4">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         className="w-8 fill-success"
@@ -6785,7 +6810,7 @@ function TestimonialCard({
       >
         <path d="M22.3838 27.6777C23.5264 28.9961 25.3721 29.6992 27.4814 29.6992C31.6123 29.6992 34.249 26.9746 34.249 22.7559C34.249 18.625 31.5244 15.6367 27.6572 15.6367C26.8662 15.6367 25.9873 15.8125 25.1084 16.0762C24.5811 9.48438 27.833 4.03516 32.2275 2.36523L31.7881 0.871094C24.2295 3.77148 19.4834 11.1543 19.4834 19.8555C19.4834 22.668 20.5381 25.7441 22.3838 27.6777ZM0.499023 19.8555C0.499023 24.6895 3.22363 29.6992 8.49707 29.6992C12.54 29.6992 15.1768 26.9746 15.1768 22.7559C15.1768 18.625 12.4521 15.6367 8.67285 15.6367C7.88184 15.6367 7.00293 15.8125 6.12402 16.0762C5.59668 9.48438 8.84863 4.03516 13.2432 2.36523L12.7158 0.871094C5.24512 3.77148 0.499023 11.1543 0.499023 19.8555Z"></path>
       </svg>
-      <p className="md:text-lg leading-relaxed">{testimonialText}</p>
+      <p className="leading-relaxed md:text-lg">{testimonialText}</p>
       <div className="flex items-center gap-2">
         <Image
           src={imageName}
@@ -6795,7 +6820,7 @@ function TestimonialCard({
           height="48"
           decoding="async"
           data-nimg="1"
-          className="w-10 h-10 rounded-full object-cover"
+          className="h-10 w-10 rounded-full object-cover"
           style={{ color: "transparent" }}
         />
         <p>
@@ -6895,9 +6920,9 @@ export default Demo;`}</CodeBlock>
                 title="/components/DiscountBanner.js"
               >{`const DiscountBanner = ({ discountAmount, totalCustomers, customersLeft }) => {
   return (
-    <p className="text-sm md:text-base flex justify-center items-center gap-2">
+    <p className="flex items-center justify-center gap-2 text-sm md:text-base">
       <svg
-        className="w-5 h-5 fill-success animate-pulse"
+        className="h-5 w-5 animate-pulse fill-success"
         viewBox="0 0 161 154"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -6994,8 +7019,8 @@ export default Pricing;`}</CodeBlock>
                 title="/components/FeaturedOn.js"
               >{`function FeaturedOn() {
   return (
-    <section className="p-8 md:p-12 flex flex-wrap items-center justify-center gap-4 md:gap-8">
-      <span className="text-xs text-[10px] opacity-50">Featured on</span>
+    <section className="flex flex-wrap items-center justify-center gap-4 p-8 md:gap-8 md:p-12">
+      <span className="text-[10px] text-xs opacity-50">Featured on</span>
       {/* Hacker News Link */}
       <a
         href="#"
@@ -7004,7 +7029,7 @@ export default Pricing;`}</CodeBlock>
         title="Featured on Hackers New"
       >
         <svg
-          className="w-28 md:w-32 fill-base-content saturate-0 opacity-80 hover:opacity-100 hover:saturate-100 duration-100 cursor-pointer"
+          className="w-28 cursor-pointer fill-base-content opacity-80 saturate-0 duration-100 hover:opacity-100 hover:saturate-100 md:w-32"
           viewBox="0 0 1126 210"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -7047,7 +7072,7 @@ export default Pricing;`}</CodeBlock>
         title="Featured on Product Hunt"
       >
         <svg
-          className="w-28 md:w-32 fill-base-content saturate-0 opacity-80 hover:opacity-100 hover:saturate-100 duration-100  cursor-pointer"
+          className="w-28 cursor-pointer fill-base-content opacity-80 saturate-0 duration-100 hover:opacity-100 hover:saturate-100 md:w-32"
           viewBox="0 0 935 219"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -7088,7 +7113,7 @@ export default Pricing;`}</CodeBlock>
         title="Featured on X.com"
       >
         <svg
-          className="w-8 md:w-9 fill-base-content saturate-0 contrast-50 opacity-80 hover:opacity-100 hover:saturate-100 hover:contrast-100 duration-100 cursor-pointer"
+          className="w-8 cursor-pointer fill-base-content opacity-80 contrast-50 saturate-0 duration-100 hover:opacity-100 hover:contrast-100 hover:saturate-100 md:w-9"
           viewBox="0 0 252 252"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -7115,7 +7140,7 @@ export default Pricing;`}</CodeBlock>
       {/* Reddit Link */}
       <a href="" target="_blank" rel="noreferrer" title="Featured on Reddit">
         <svg
-          className="w-[5.5rem] md:w-24 fill-base-content saturate-0 opacity-80 hover:opacity-100 hover:saturate-100 duration-100 cursor-pointer"
+          className="w-[5.5rem] cursor-pointer fill-base-content opacity-80 saturate-0 duration-100 hover:opacity-100 hover:saturate-100 md:w-24"
           viewBox="0 0 644 214"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -7246,50 +7271,50 @@ export default function Home() {
                 title="/components/PainPoints.js"
               >{`function PainPoints() {
   return (
-    <section className="relative py-24 px-8" id="painpoints">
-      <div className="relative bg-base-300 text-base-content rounded-lg p-8 md:p-16 max-w-lg mx-auto text-center text-lg">
-        <div className="leading-relaxed space-y-4 md:space-y-6">
-          <div className="text-base-content/80 space-y-1">
+    <section className="relative px-8 py-24" id="painpoints">
+      <div className="relative mx-auto max-w-lg rounded-lg bg-base-300 p-8 text-center text-lg text-base-content md:p-16">
+        <div className="space-y-4 leading-relaxed md:space-y-6">
+          <div className="space-y-1 text-base-content/80">
             <p>
-              <span className="text-red-400 font-medium">4 hrs</span> to set up
+              <span className="font-medium text-red-400">4 hrs</span> to set up
               emails
             </p>
             <p>
-              + <span className="text-red-400 font-medium">6 hrs</span>{" "}
+              + <span className="font-medium text-red-400">6 hrs</span>{" "}
               designing a landing page
             </p>
             <p>
-              + <span className="text-red-400 font-medium">4 hrs</span> to
+              + <span className="font-medium text-red-400">4 hrs</span> to
               handle Stripe webhooks
             </p>
             <p>
-              + <span className="text-red-400 font-medium">2 hrs</span> for SEO
+              + <span className="font-medium text-red-400">2 hrs</span> for SEO
               tags
             </p>
             <p>
-              + <span className="text-red-400 font-medium">1 hr</span> applying
+              + <span className="font-medium text-red-400">1 hr</span> applying
               for Google Oauth
             </p>
             <p>
-              + <span className="text-red-400 font-medium">3 hrs</span> for DNS
+              + <span className="font-medium text-red-400">3 hrs</span> for DNS
               records
             </p>
             <p>
-              + <span className="text-red-400 font-medium">2 hrs</span> for
+              + <span className="font-medium text-red-400">2 hrs</span> for
               protected API routes
             </p>
             <p>
-              + <span className="text-red-400 font-medium">∞ hrs</span>{" "}
+              + <span className="font-medium text-red-400">∞ hrs</span>{" "}
               overthinking...
             </p>
           </div>
-          <div className="text-xl font-semibold flex flex-col md:flex-row items-center justify-center gap-3">
+          <div className="flex flex-col items-center justify-center gap-3 text-xl font-semibold md:flex-row">
             <p>
-              = <span className="text-red-400 font-medium">22+ hours</span> of
+              = <span className="font-medium text-red-400">22+ hours</span> of
               headaches
             </p>
             <svg
-              className="w-8 h-8 fill-neutral-content shrink-0"
+              className="h-8 w-8 shrink-0 fill-neutral-content"
               viewBox="0 0 154 150"
             >
               <g clipPath="url(#clip0_8_2918)">
@@ -7306,12 +7331,12 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="absolute bottom-8 inset-x-0 text-center flex gap-1 justify-center items-center text-sm opacity-80">
+      <div className="absolute inset-x-0 bottom-8 flex items-center justify-center gap-1 text-center text-sm opacity-80">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="w-5 h-5"
+          className="h-5 w-5"
         >
           <path
             fillRule="evenodd"
@@ -7319,7 +7344,7 @@ export default function Home() {
             clipRule="evenodd"
           ></path>
         </svg>
-        <p className="s">There&apos;s an easier way</p>
+        <p>There&apos;s an easier way</p>
       </div>
     </section>
   );
@@ -7434,12 +7459,12 @@ const CountdownTimer = ({ initialTimeLeft }) => {
   }, [timeLeft]);
 
   return (
-    <div className="flex justify-center items-center gap-4 text-center">
+    <div className="flex items-center justify-center gap-4 text-center">
       <div>
-        <p className="text-base text-gray-600 dark:text-gray-400 mb-2">
+        <p className="mb-2 text-base text-gray-600 dark:text-gray-400">
           The Starter Kit is launching soon...
         </p>
-        <div className="flex gap-4 text-center bg-white dark:bg-primary shadow-lg rounded-lg p-3 md:p-4">
+        <div className="flex gap-4 rounded-lg bg-white p-3 text-center shadow-lg md:p-4 dark:bg-primary">
           <div>
             <p className="text-lg font-extrabold text-gray-900 dark:text-gray-100">
               {timeLeft.days}
@@ -7554,20 +7579,20 @@ export default Pricing;`}</CodeBlock>
 const BuiltWithShipFast = () => {
   return (
     <a
-      className="inline-block mt-4 text-sm border border-base-content/20 hover:border-base-content/40 hover:text-base-content/90 hover:bg-base-300 duration-200 cursor-pointer rounded text-base-content/80 px-2 py-1"
+      className="mt-4 inline-block cursor-pointer rounded border border-base-content/20 px-2 py-1 text-sm text-base-content/80 duration-200 hover:border-base-content/40 hover:bg-base-300 hover:text-base-content/90"
       href="https://shipfa.st/?via=YOUR_AFFILIATE_HERE"
       target="_blank"
     >
-      <div className="flex gap-1 items-center">
+      <div className="flex items-center gap-1">
         <span>Built with</span>
-        <span className="font-bold text-base-content flex gap-0.5 items-center tracking-tight">
+        <span className="flex items-center gap-0.5 font-bold tracking-tight text-base-content">
           <Image
             alt="ShipFast logo"
             fetchPriority="high"
             width="20"
             height="20"
             decoding="async"
-            className="w-5 h-5"
+            className="h-5 w-5"
             style={{
               color: "transparent",
             }}
