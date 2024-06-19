@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import config from "@/config";
 import Icons from "@/components/Icons";
 import logo from "@/app/icon.png";
 import { jsdocs, external } from "../content";
@@ -44,7 +43,7 @@ const Sidebar = () => {
             >
               <Image
                 src={logo}
-                alt={`${config.appName} logo`}
+                alt={"ShipFast Guide Logo"}
                 loading="lazy"
                 width={24}
                 height={24}

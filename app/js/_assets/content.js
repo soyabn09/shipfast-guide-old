@@ -6030,7 +6030,7 @@ const Sidebar = () => {
             >
               <Image
                 src={logo}
-                alt={\`\${config.appName} logo\`}
+                alt={"ShipFast Guide Logo"}
                 loading="lazy"
                 width={24}
                 height={24}

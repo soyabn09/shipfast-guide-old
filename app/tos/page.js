@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { getSEOTags } from "@/libs/seo";
-import config from "@/config";
 
 export const metadata = getSEOTags({
-  title: `Terms and Conditions | ${config.appName}`,
+  title: "Terms and Conditions | ShipFast Guide",
   canonicalUrlRelative: "/tos",
 });
 
@@ -27,7 +26,7 @@ const TOS = () => {
           Back
         </Link>
         <h1 className="pb-6 text-3xl font-extrabold">
-          Terms and Conditions for {config.appName}
+          Terms and Conditions for ShipFast Guide
         </h1>
 
         <pre

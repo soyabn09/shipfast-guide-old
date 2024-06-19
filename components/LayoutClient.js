@@ -3,12 +3,11 @@
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "react-hot-toast";
 import { Tooltip } from "react-tooltip";
-import config from "@/config";
 
 const ClientLayout = ({ children }) => {
   return (
     <>
-      <NextTopLoader color={config.colors.main} showSpinner={false} />
+      <NextTopLoader color={"#ffbe1a"} height={3} />
 
       {children}
 

@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { getSEOTags } from "@/libs/seo";
-import config from "@/config";
 
 export const metadata = getSEOTags({
-  title: `Privacy Policy | ${config.appName}`,
+  title: "Privacy Policy | ShipFast Guide",
   canonicalUrlRelative: "/privacy-policy",
 });
 
@@ -27,7 +26,7 @@ const PrivacyPolicy = () => {
           Back
         </Link>
         <h1 className="pb-6 text-3xl font-extrabold">
-          Privacy Policy for {config.appName}
+          Privacy Policy for ShipFast Guide
         </h1>
 
         <pre
