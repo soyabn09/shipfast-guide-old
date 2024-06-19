@@ -1414,9 +1414,9 @@ export default function Page() {
                   </li>
                   <li className="list-item">
                     Create a <CodeInline>robots.js</CodeInline> &{" "}
-                    <CodeInline>sitemap.js</CodeInline> file in the root folder
-                    and it will generate when people visit{" "}
-                    <CodeInline>/robots.txt</CodeInline> &{" "}
+                    <CodeInline>sitemap.js</CodeInline> file in the{" "}
+                    <CodeInline>/app</CodeInline> folder and it will generate
+                    when people visit <CodeInline>/robots.txt</CodeInline> &{" "}
                     <CodeInline>/sitemap.xml</CodeInline>.
                   </li>
                 </ul>
@@ -1668,8 +1668,78 @@ alter table public.profiles enable row level security;`}</CodeBlock>
 alter table public.leads enable row level security;`}</CodeBlock>
               </ul>
               <h3 id="supabase-migrate" className={styles.h3}>
-                Migrate to SSR
+                Migrate to SSR (WIP)
               </h3>
+              <ul className="mb-4 list-inside list-decimal space-y-6 leading-relaxed">
+                <li className="list-item">
+                  Delete the <CodeInline>/app/api/callback/route.js</CodeInline>{" "}
+                  API endpoint and replace it with the{" "}
+                  <CodeInline>/app/api/auth/confirm/route.js</CodeInline> API
+                  endpoint.
+                </li>
+                <CodeBlock
+                  lang="javascript"
+                  title="/app/api/auth/confirm/route.js"
+                >{`import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
+
+import { createClient } from "@/libs/supabase-server";
+import config from "@/config";
+
+export async function GET(request) {
+	const { searchParams, origin } = new URL(request.url);
+
+	const code = searchParams.get("code");
+	const token_hash = searchParams.get("token_hash");
+	const type = searchParams.get("type");
+
+	try {
+		const cookieStore = cookies();
+		const supabase = createClient(cookieStore);
+
+		// For OAuth
+		if (code) {
+			const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+			if (error) throw error;
+
+			return NextResponse.redirect(\`\${origin}\${config.auth.callbackUrl}\`);
+		}
+
+		// For Magic Link
+		if (token_hash && type) {
+			console.log("type & token_hash");
+
+			const { error } = await supabase.auth.verifyOtp({
+				type,
+				token_hash,
+			});
+
+			if (error) throw error;
+
+			return NextResponse.redirect(\`\${origin}\${config.auth.callbackUrl}\`);
+		}
+
+		throw new Error(
+			"Something went wrong while signing in! Please try again or contact support if the issue persists."
+		);
+	} catch (error) {
+		console.log(error);
+
+		// Redirect back to login page with error message
+		const redirectTo = request.nextUrl.clone();
+		redirectTo.pathname = config.auth.loginUrl;
+
+		redirectTo.searchParams.delete("code");
+		redirectTo.searchParams.delete("token_hash");
+		redirectTo.searchParams.delete("type");
+
+		redirectTo.searchParams.set("error", error.message);
+
+		return NextResponse.redirect(redirectTo);
+	}
+}`}</CodeBlock>
+              </ul>
             </div>
           </>
         ),

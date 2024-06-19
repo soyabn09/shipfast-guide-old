@@ -1410,9 +1410,9 @@ export default function Page() {
                   </li>
                   <li className="list-item">
                     Create a <CodeInline>robots.ts</CodeInline> &{" "}
-                    <CodeInline>sitemap.ts</CodeInline> file in the root folder
-                    and it will generate when people visit{" "}
-                    <CodeInline>/robots.txt</CodeInline> &{" "}
+                    <CodeInline>sitemap.ts</CodeInline> file in the{" "}
+                    <CodeInline>/app</CodeInline> folder and it will generate
+                    when people visit <CodeInline>/robots.txt</CodeInline> &{" "}
                     <CodeInline>/sitemap.xml</CodeInline>.
                   </li>
                 </ul>
