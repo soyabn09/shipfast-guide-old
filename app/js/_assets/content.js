@@ -8189,6 +8189,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
               href="https://logofa.st/?ref=shipfast_guide"
               target="_blank"
+              id="logofast"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8207,6 +8208,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-blue-500/50 duration-100 hover:border-blue-500"
               href="https://undraw.co/?ref=shipfast_guide"
               target="_blank"
+              id="undraw"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8225,6 +8227,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-purple-500/50 duration-100 hover:border-purple-500"
               href="https://heropatterns.com/?ref=shipfast_guide"
               target="_blank"
+              id="hero-patterns"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8243,6 +8246,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-purple-500/50 duration-100 hover:border-purple-500"
               href="https://heroicons.com/?ref=shipfast_guide"
               target="_blank"
+              id="hero-icons"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8261,6 +8265,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-red-500/50 duration-100 hover:border-red-500"
               href="https://lucide.dev/icons/?ref=shipfast_guide"
               target="_blank"
+              id="lucide-icons"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8279,6 +8284,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-pink-500/50 duration-100 hover:border-pink-500"
               href="https://www.figma.com/community/file/1019353050314527791?ref=shipfast_guide"
               target="_blank"
+              id="doodle-icons"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8297,6 +8303,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-blue-500/50 duration-100 hover:border-blue-500"
               href="https://app.haikei.app/?ref=shipfast_guide"
               target="_blank"
+              id="haikei"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8315,6 +8322,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
               href="https://snippets.alexandru.so/?ref=shipfast_guide"
               target="_blank"
+              id="tailwind-snippets"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8333,6 +8341,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-yellow-500/50 duration-100 hover:border-yellow-500"
               href="https://overflow-design.lemonsqueezy.com/?aff=m7pRK&ref=shipfast_guide"
               target="_blank"
+              id="overflow-design"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8351,6 +8360,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-green-500/50 duration-100 hover:border-green-500"
               href="https://www.nichetools.net/?ref=shipfast_guide"
               target="_blank"
+              id="niche-tools"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8367,8 +8377,9 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
             </Link>
             <Link
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-purple-500/50 duration-100 hover:border-purple-500"
-              href="http://screen.studio/@m7pRK?ref=shipfast_guide"
+              href="http://screen.studio/?aff=m7pRK&ref=shipfast_guide"
               target="_blank"
+              id="screen-studio"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8387,6 +8398,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
               href="https://shipfast.beehiiv.com/?ref=shipfast_guide"
               target="_blank"
+              id="shipfast-newsletter"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8405,6 +8417,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
               href="https://marclou.beehiiv.com/?ref=shipfast_guide"
               target="_blank"
+              id="marc-lou-newsletter"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
@@ -8423,6 +8436,7 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
               href="https://billnalen.beehiiv.com/?ref=shipfast_guide"
               target="_blank"
+              id="bill-nalen-newsletter"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
