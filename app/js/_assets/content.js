@@ -3930,8 +3930,6 @@ export async function POST(req) {
                 // ✅ Grant access to the product
                 const userId = payload.meta?.custom_data?.userId;
 
-                const email = payload.data.attributes.user_email;
-                const name = payload.data.attributes.user_name;
                 const variantId =
                     payload.data.attributes.first_order_item.variant_id.toString();
 
@@ -3942,12 +3940,10 @@ export async function POST(req) {
                     throw new Error("Plan not found for variantId:", variantId);
                 }
 
-                // Update the profile where id equals the userId (in table called 'profiles') and update the customer_id, price_id, and has_access (provisioning)
+                // Update the profile where id equals the userId (in table called 'profiles') and update the customer_id, variant_id, and has_access (provisioning)
                 await supabase
                     .from("profiles")
                     .update({
-                        name: name,
-                        email: email,
                         customer_id: customerId,
                         variant_id: variantId,
                         has_access: true,
