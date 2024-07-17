@@ -5,6 +5,7 @@ import Link from "next/link";
 import CodeInline from "@/components/CodeInline";
 import Image from "next/image";
 import Icons from "@/components/Icons";
+import Embed from "@/components/Embed";
 
 export const styles = {
   h2: "mb-6 text-3xl font-bold text-base-content",
@@ -8235,272 +8236,93 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
             Useful Resources
           </h2>
           <div className="flex max-w-xl flex-col space-y-12 text-base-content/80">
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
-              href="https://logofa.st/?ref=shipfast_guide"
-              target="_blank"
+            <Embed
+              url="https://logofa.st/?ref=shipfast_guide"
               id="logofast"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  LogoFast
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/logofast.png"
-                alt="LogoFast"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-blue-500/50 duration-100 hover:border-blue-500"
-              href="https://undraw.co/?ref=shipfast_guide"
-              target="_blank"
+              border="border-gray-500/50 hover:border-gray-500"
+              bg="bg-gray-950/70"
+            />
+            <Embed
+              url="https://undraw.co/?ref=shipfast_guide"
               id="undraw"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Undraw
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/undraw.png"
-                alt="Undraw"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-purple-500/50 duration-100 hover:border-purple-500"
-              href="https://heropatterns.com/?ref=shipfast_guide"
-              target="_blank"
+              border="border-blue-500/50 hover:border-blue-500"
+              bg="bg-blue-950/70"
+            />
+            <Embed
+              url="https://heropatterns.com/?ref=shipfast_guide"
               id="hero-patterns"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Hero Patterns
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/hero-patterns.png"
-                alt="Hero Patterns"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-purple-500/50 duration-100 hover:border-purple-500"
-              href="https://heroicons.com/?ref=shipfast_guide"
-              target="_blank"
+              border="border-purple-500/50 hover:border-purple-500"
+              bg="bg-purple-950/70"
+              image="/hero-patterns.png"
+            />
+            <Embed
+              url="https://heroicons.com/?ref=shipfast_guide"
               id="hero-icons"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Hero Icons
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/hero-icons.jpg"
-                alt="Hero Icons"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-red-500/50 duration-100 hover:border-red-500"
-              href="https://lucide.dev/icons/?ref=shipfast_guide"
-              target="_blank"
+              border="border-purple-500/50 hover:border-purple-500"
+              bg="bg-purple-950/70"
+            />
+            <Embed
+              url="https://lucide.dev/icons/?ref=shipfast_guide"
               id="lucide-icons"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Lucide Icons
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-red-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/lucide-icons.png"
-                alt="Lucide Icons"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-pink-500/50 duration-100 hover:border-pink-500"
-              href="https://www.figma.com/community/file/1019353050314527791?ref=shipfast_guide"
-              target="_blank"
+              border="border-red-500/50 hover:border-red-500"
+              bg="bg-red-950/70"
+            />
+            <Embed
+              url="https://www.figma.com/community/file/1019353050314527791?ref=shipfast_guide"
               id="doodle-icons"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Doodle Icons
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/doodle-icons.png"
-                alt="Doodle Icons"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-blue-500/50 duration-100 hover:border-blue-500"
-              href="https://app.haikei.app/?ref=shipfast_guide"
-              target="_blank"
+              border="border-pink-500/50 hover:border-pink-500"
+              bg="bg-pink-950/70"
+              image="/doodle-icons.png"
+            />
+            <Embed
+              url="https://app.haikei.app/?ref=shipfast_guide"
               id="haikei"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Haikei
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/haikei.png"
-                alt="Haikei"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
-              href="https://snippets.alexandru.so/?ref=shipfast_guide"
-              target="_blank"
+              border="border-blue-500/50 hover:border-blue-500"
+              bg="bg-blue-950/70"
+            />
+            <Embed
+              url="https://snippets.alexandru.so/?ref=shipfast_guide"
               id="tailwind-snippets"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Tailwind Snippets
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/tailwind-snippets.png"
-                alt="Tailwind Snippets"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-yellow-500/50 duration-100 hover:border-yellow-500"
-              href="https://overflow-design.lemonsqueezy.com/?aff=m7pRK&ref=shipfast_guide"
-              target="_blank"
+              border="border-gray-500/50 hover:border-gray-500"
+              bg="bg-gray-950/70"
+            />
+            <Embed
+              url="https://www.overflow.design/?aff=m7pRK&ref=shipfast_guide"
               id="overflow-design"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Overflow Design
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/overflow-design.jpg"
-                alt="Overflow Design"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-green-500/50 duration-100 hover:border-green-500"
-              href="https://www.nichetools.net/?ref=shipfast_guide"
-              target="_blank"
+              border="border-yellow-500/50 hover:border-yellow-500"
+              bg="bg-yellow-950/70"
+            />
+            <Embed
+              url="https://www.nichetools.net/?ref=shipfast_guide"
               id="niche-tools"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Niche Tools
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-green-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/niche-tools.png"
-                alt="Niche Tools"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-purple-500/50 duration-100 hover:border-purple-500"
-              href="http://screen.studio/?aff=m7pRK&ref=shipfast_guide"
-              target="_blank"
+              border="border-green-500/50 hover:border-green-500"
+              bg="bg-green-950/70"
+              image="/niche-tools.png"
+            />
+            <Embed
+              url="http://screen.studio/?aff=m7pRK&ref=shipfast_guide"
               id="screen-studio"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Screen Studio
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/screen-studio.png"
-                alt="Screen Studio"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
-              href="https://shipfast.beehiiv.com/?ref=shipfast_guide"
-              target="_blank"
+              border="border-purple-500/50 hover:border-purple-500"
+              bg="bg-purple-950/70"
+            />
+            <Embed
+              url="https://shipfast.beehiiv.com/?ref=shipfast_guide"
               id="shipfast-newsletter"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  ShipFast Newsletter
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/shipfast-newsletter.png"
-                alt="ShipFast Newsletter"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
-              href="https://marclou.beehiiv.com/?ref=shipfast_guide"
-              target="_blank"
+              border="border-gray-500/50 hover:border-gray-500"
+              bg="bg-gray-950/70"
+            />
+            <Embed
+              url="https://marclou.beehiiv.com/?ref=shipfast_guide"
               id="marc-lou-newsletter"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Marc Lou Newsletter
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/marc-lou-newsletter.png"
-                alt="Marc Lou Newsletter"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
-              href="https://billnalen.beehiiv.com/?ref=shipfast_guide"
-              target="_blank"
+              border="border-gray-500/50 hover:border-gray-500"
+              bg="bg-gray-950/70"
+            />
+            <Embed
+              url="https://billnalen.beehiiv.com/?ref=shipfast_guide"
               id="bill-nalen-newsletter"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Bill Nalen Newsletter
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/bill-nalen-newsletter.png"
-                alt="Bill Nalen Newsletter"
-                fill={true}
-              />
-            </Link>
+              border="border-gray-500/50 hover:border-gray-500"
+              bg="bg-gray-950/70"
+            />
           </div>
         </div>
       </>
