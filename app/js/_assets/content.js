@@ -7769,8 +7769,8 @@ export default BuiltWithShipFast;`}</CodeBlock>
               <li className="list-item">
                 You can add <CodeInline>?ref=whatever</CodeInline>
                 or <CodeInline>?ref=1</CodeInline> to the end of the URL when
-                sharing. Example:
-                <CodeInline>https://shipfast.guide/?ref=1</CodeInline>
+                sharing. Example:{" "}
+                <CodeInline>https://shipfast.guide/?ref=1</CodeInline>.
               </li>
             </ul>
           </p>
