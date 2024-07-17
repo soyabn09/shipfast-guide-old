@@ -7759,7 +7759,7 @@ export default BuiltWithShipFast;`}</CodeBlock>
           <h2 id="cache-issues" className={styles.h2}>
             Cache Issues
           </h2>
-          <p className="font-medium text-base-content">
+          <p className="space-y-8 font-medium text-base-content">
             If you are having issues with the cache, for example opengraph
             images not showing up, you can do either of the following:
             <ul className="mb-4 list-inside list-disc space-y-6 leading-relaxed">
@@ -7767,8 +7767,8 @@ export default BuiltWithShipFast;`}</CodeBlock>
                 You can go to Vercel and redeploy without build cache.
               </li>
               <li className="list-item">
-                You can add <CodeInline>?ref=whatever</CodeInline>
-                or <CodeInline>?ref=1</CodeInline> to the end of the URL when
+                You can add <CodeInline>?ref=whatever</CodeInline> or{" "}
+                <CodeInline>?ref=1</CodeInline> to the end of the URL when
                 sharing. Example:{" "}
                 <CodeInline>https://shipfast.guide/?ref=1</CodeInline>.
               </li>
