@@ -52,6 +52,41 @@ const nextConfig = {
         hostname: "*.beehiiv.com",
         pathname: "**",
       },
+      {
+        protocol: "https",
+        hostname: "byedispute.com",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "zenvoice.io",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "marvinbot.com",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "indiepa.ge",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "launchvir.al",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "tailwindui.com",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "*.gstatic.com",
+        pathname: "**",
+      },
     ],
   },
 };

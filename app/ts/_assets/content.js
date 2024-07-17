@@ -2234,69 +2234,24 @@ export default async function Dashboard() {
               </ul>
               <div className="divider"></div>
               <div className="flex max-w-xl flex-col space-y-12 text-base-content/80">
-                <Link
-                  className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-blue-500/50 duration-100 hover:border-blue-500"
-                  href="https://byedispute.com/?via=shipfast_guide&ref=shipfast_guide"
-                  target="_blank"
-                >
-                  <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      ByeDispute
-                    </p>
-                    <p className="text-gray-300 drop-shadow">
-                      Don&apos;t get banned from Stripe for 1 dispute.
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
-                  <Image
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/byedispute.png"
-                    alt="ByeDispute"
-                    fill={true}
-                  />
-                </Link>
-                <Link
-                  className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-green-500/50 duration-100 hover:border-green-500"
-                  href="https://zenvoice.io/?ref=shipfast_guide"
-                  target="_blank"
-                >
-                  <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      ZenVoice
-                    </p>
-                    <p className="text-gray-300 drop-shadow">
-                      Save money by not giving Stripe 0.4% per invoice.
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 z-10 bg-green-950/70"></div>
-                  <Image
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/zenvoice.png"
-                    alt="ZenVoice"
-                    fill={true}
-                  />
-                </Link>
-                <Link
-                  className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-red-500/50 duration-100 hover:border-red-500"
-                  href="https://www.marvinbot.com/?ref=shipfast_guide"
-                  target="_blank"
-                >
-                  <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      Marvin
-                    </p>
-                    <p className="text-gray-300 drop-shadow">
-                      Tired of filling in Stripe test cards?
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 z-10 bg-red-950/70"></div>
-                  <Image
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/marvin.png"
-                    alt="Marvin"
-                    fill={true}
-                  />
-                </Link>
+                <Embed
+                  url="https://byedispute.com/?via=shipfast_guide&ref=shipfast_guide"
+                  id="byedispute"
+                  border="border-blue-500/50 hover:border-blue-500"
+                  bg="bg-blue-950/70"
+                />
+                <Embed
+                  url="https://zenvoice.io/?ref=shipfast_guide"
+                  id="zenvoice"
+                  border="border-green-500/50 hover:border-green-500"
+                  bg="bg-green-950/70"
+                />
+                <Embed
+                  url="https://www.marvinbot.com/?ref=shipfast_guide"
+                  id="marvinbot"
+                  border="border-red-500/50 hover:border-red-500"
+                  bg="bg-red-950/70"
+                />
               </div>
             </div>
           </>
@@ -4842,42 +4797,18 @@ export default function Home() {
                 Examples
               </h3>
               <div className="flex max-w-xl flex-col space-y-12 text-base-content/80">
-                <Link
-                  className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-blue-500/50 duration-100 hover:border-blue-500"
-                  href="https://byedispute.com/blog?via=shipfast_guide&ref=shipfast_guide"
-                  target="_blank"
-                >
-                  <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      ByeDispute Blog
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
-                  <Image
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/byedispute.png"
-                    alt="ByeDispute"
-                    fill={true}
-                  />
-                </Link>
-                <Link
-                  className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-purple-500/50 duration-100 hover:border-purple-500"
-                  href="https://www.saylo.io/blog?aff=m7pRK&ref=shipfast_guide"
-                  target="_blank"
-                >
-                  <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      Saylo Blog
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
-                  <Image
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/saylo.png"
-                    alt="Saylo"
-                    fill={true}
-                  />
-                </Link>
+                <Embed
+                  url="https://byedispute.com/blog?via=shipfast_guide&ref=shipfast_guide"
+                  id="byedispute-blog"
+                  border="border-blue-500/50 hover:border-blue-500"
+                  bg="bg-blue-950/70"
+                />
+                <Embed
+                  url="https://www.saylo.io/blog?aff=m7pRK&ref=shipfast_guide"
+                  id="saylo-blog"
+                  border="border-purple-500/50 hover:border-purple-500"
+                  bg="bg-purple-950/70"
+                />
               </div>
               <ul className="mb-4 list-inside list-decimal space-y-6 leading-relaxed">
                 <li className="list-item">
@@ -5738,78 +5669,31 @@ const Hero = () => {
 export default Hero;`}</CodeBlock>
               <div className="divider"></div>
               <div className="flex max-w-3xl flex-col space-y-12 text-base-content/80">
-                <Link
-                  className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-purple-500/50 duration-100 hover:border-purple-500"
-                  href="https://heroicons.com/?ref=shipfast_guide"
-                  target="_blank"
-                >
-                  <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      Hero Icons
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 z-10 bg-purple-950/70"></div>
-                  <Image
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/hero-icons.jpg"
-                    alt="Hero Icons"
-                    fill={true}
-                  />
-                </Link>
-                <Link
-                  className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-red-500/50 duration-100 hover:border-red-500"
-                  href="https://lucide.dev/icons/?ref=shipfast_guide"
-                  target="_blank"
-                >
-                  <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      Lucide Icons
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 z-10 bg-red-950/70"></div>
-                  <Image
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/lucide-icons.png"
-                    alt="Lucide Icons"
-                    fill={true}
-                  />
-                </Link>
-                <Link
-                  className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-yellow-500/50 duration-100 hover:border-yellow-500"
-                  href="https://overflow-design.lemonsqueezy.com/?aff=m7pRK&ref=shipfast_guide"
-                  target="_blank"
-                >
-                  <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      Overflow Design
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
-                  <Image
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/overflow-design.jpg"
-                    alt="Overflow Design"
-                    fill={true}
-                  />
-                </Link>
-                <Link
-                  className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-pink-500/50 duration-100 hover:border-pink-500"
-                  href="https://www.figma.com/community/file/1019353050314527791?ref=shipfast_guide"
-                  target="_blank"
-                >
-                  <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                    <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                      Doodle Icons
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
-                  <Image
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/doodle-icons.png"
-                    alt="Doodle Icons"
-                    fill={true}
-                  />
-                </Link>
+                <Embed
+                  url="https://heroicons.com/?ref=shipfast_guide"
+                  id="hero-icons"
+                  border="border-purple-500/50 hover:border-purple-500"
+                  bg="bg-purple-950/70"
+                />
+                <Embed
+                  url="https://lucide.dev/icons/?ref=shipfast_guide"
+                  id="lucide-icons"
+                  border="border-red-500/50 hover:border-red-500"
+                  bg="bg-red-950/70"
+                />
+                <Embed
+                  url="https://www.overflow.design/?aff=m7pRK&ref=shipfast_guide"
+                  id="overflow-design"
+                  border="border-yellow-500/50 hover:border-yellow-500"
+                  bg="bg-yellow-950/70"
+                />
+                <Embed
+                  url="https://www.figma.com/community/file/1019353050314527791?ref=shipfast_guide"
+                  id="doodle-icons"
+                  border="border-pink-500/50 hover:border-pink-500"
+                  bg="bg-pink-950/70"
+                  image="/doodle-icons.png"
+                />
               </div>
             </div>
           </>
@@ -7935,42 +7819,18 @@ export default BuiltWithShipFast;`}</CodeBlock>
           </p>
           <div className="divider"></div>
           <div className="flex max-w-xl flex-col space-y-12 text-base-content/80">
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-yellow-500/50 duration-100 hover:border-yellow-500"
-              href="https://indiepa.ge/?ref=shipfast_guide"
-              target="_blank"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Indie Page
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/indie-page.png"
-                alt="Indie Page"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-pink-500/50 duration-100 hover:border-pink-500"
-              href="https://launchvir.al/?ref=shipfast_guide"
-              target="_blank"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Launch Viral
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-pink-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/launch-viral.png"
-                alt="Launch Viral"
-                fill={true}
-              />
-            </Link>
+            <Embed
+              url="https://indiepa.ge/?ref=shipfast_guide"
+              id="indie-page"
+              border="border-yellow-500/50 hover:border-yellow-500"
+              bg="bg-yellow-950/70"
+            />
+            <Embed
+              url="https://launchvir.al/?ref=shipfast_guide"
+              id="launch-viral"
+              border="border-pink-500/50 hover:border-pink-500"
+              bg="bg-pink-950/70"
+            />
           </div>
         </div>
       </>
@@ -8010,42 +7870,19 @@ export default BuiltWithShipFast;`}</CodeBlock>
             Templates
           </h2>
           <div className="flex max-w-xl flex-col space-y-12 text-base-content/80">
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-blue-500/50 duration-100 hover:border-blue-500"
-              href="https://tailwindui.com/templates?ref=shipfast_guide"
-              target="_blank"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Tailwind UI
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/tailwindui.png"
-                alt="Tailwind UI"
-                fill={true}
-              />
-            </Link>
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-yellow-500/50 duration-100 hover:border-yellow-500"
-              href="https://daisyui.com/store/?aff=m7pRK&ref=shipfast_guide"
-              target="_blank"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Daisy UI
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/daisyui.jpg"
-                alt="Daisy UI"
-                fill={true}
-              />
-            </Link>
+            <Embed
+              url="https://tailwindui.com/templates?ref=shipfast_guide"
+              id="tailwindui"
+              border="border-blue-500/50 hover:border-blue-500"
+              bg="bg-blue-950/70"
+            />
+            <Embed
+              url="https://daisyui.com/store/?aff=m7pRK&ref=shipfast_guide"
+              id="daisyui"
+              border="border-yellow-500/50 hover:border-yellow-500"
+              bg="bg-yellow-950/70"
+              image="/daisyui.jpg"
+            />
           </div>
           <div className="divider"></div>
           <h2 id="themes" className={styles.h2}>
@@ -8055,24 +7892,13 @@ export default BuiltWithShipFast;`}</CodeBlock>
             ShipFast uses DaisyUI for it’s themes.
           </p>
           <div className="flex max-w-xl flex-col space-y-12 text-base-content/80">
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-yellow-500/50 duration-100 hover:border-yellow-500"
-              href="https://daisyui.com/docs/themes/?ref=shipfast_guide"
-              target="_blank"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Daisy UI Themes
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-yellow-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/daisyui.jpg"
-                alt="Daisy UI"
-                fill={true}
-              />
-            </Link>
+            <Embed
+              url="https://daisyui.com/docs/themes/?ref=shipfast_guide"
+              id="daisyui-themes"
+              border="border-yellow-500/50 hover:border-yellow-500"
+              bg="bg-yellow-950/70"
+              image="/daisyui.jpg"
+            />
           </div>
           <p className="font-medium text-base-content">
             To edit the theme in ShipFast you have have to first add the theme
@@ -8122,24 +7948,12 @@ export default BuiltWithShipFast;`}</CodeBlock>
             ShipFast by default uses Google Fonts which is free.
           </p>
           <div className="flex max-w-xl flex-col space-y-12 text-base-content/80">
-            <Link
-              className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-blue-500/50 duration-100 hover:border-blue-500"
-              href="https://fonts.google.com/?ref=shipfast_guide"
-              target="_blank"
-            >
-              <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-                <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Google Fonts
-                </p>
-              </div>
-              <div className="absolute inset-0 z-10 bg-blue-950/70"></div>
-              <Image
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src="/googlefonts.png"
-                alt="Google Fonts"
-                fill={true}
-              />
-            </Link>
+            <Embed
+              url="https://fonts.google.com/?ref=shipfast_guide"
+              id="google-fonts"
+              border="border-blue-500/50 hover:border-blue-500"
+              bg="bg-blue-950/70"
+            />
           </div>
           <p className="font-medium text-base-content">
             ShipFast website and documentation uses{" "}
