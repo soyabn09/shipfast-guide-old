@@ -18,19 +18,25 @@ export const getSEOTags = ({
         ? "http://localhost:3000/"
         : `https://${config.domainName}/`,
     ),
-
     openGraph: {
       title: openGraph?.title || config.appName,
       description: openGraph?.description || config.appDescription,
       url: openGraph?.url || `https://${config.domainName}/`,
-      siteName: openGraph?.title || config.appName,
+      siteName: config.appName,
+      images: [
+        {
+          url: `https://${config.domainName}/opengraph-image.png`,
+          width: 1200,
+          height: 660,
+        },
+      ],
       locale: "en_US",
       type: "website",
     },
-
     twitter: {
       title: openGraph?.title || config.appName,
       description: openGraph?.description || config.appDescription,
+      images: [`https://${config.domainName}/twitter-image.png`],
       card: "summary_large_image",
       creator: "@soyabn9",
     },
