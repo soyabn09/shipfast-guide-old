@@ -5352,7 +5352,7 @@ export default Hero;`}</CodeBlock>
                 or{" "}
                 <Link
                   className="link link-primary"
-                  href="/js/guides/lemon-squeezy-payments"
+                  href="/js/guides/lemonsqueezy-payments"
                 >
                   Lemon Squeezy
                 </Link>{" "}
@@ -5493,7 +5493,7 @@ export default Hero;`}</CodeBlock>
                 or{" "}
                 <Link
                   className="link link-primary"
-                  href="/js/guides/lemon-squeezy-payments"
+                  href="/js/guides/lemonsqueezy-payments"
                 >
                   Lemon Squeezy
                 </Link>{" "}
