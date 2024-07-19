@@ -120,7 +120,7 @@ export const tsdocs = [
             Installation
           </h2>
           <div>
-            <h3 className={styles.h3}>TS with Next Auth & Mongo</h3>
+            <h3 id="nextauth-mongo" className={styles.h3}>TS with Next Auth & Mongo</h3>
             <div className="space-y-6">
               <CodeBlock
                 lang="shell"
@@ -179,7 +179,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
           </div>
           <div className="divider"></div>
           <div>
-            <h3 className={styles.h3}>TS with Supabase</h3>
+            <h3 id="supabase" className={styles.h3}>TS with Supabase</h3>
             <div className="space-y-6">
               <CodeBlock
                 lang="shell"
