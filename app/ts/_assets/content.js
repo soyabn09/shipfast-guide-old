@@ -22,13 +22,7 @@ export const external = [
     text: "Buy ShipFast",
     icon: "ShoppingCart",
     target: "_blank",
-  },
-  {
-    href: "https://soyabnandhla.beehiiv.com/subscribe?ref=shipfast_guide",
-    text: "Newsletter",
-    icon: "Newspaper",
-    target: "_blank",
-  },
+  }
 ];
 
 export const tsdocs = [
