@@ -12,6 +12,10 @@ async function getData(url) {
   return res.json();
 }
 
+function valid(url) {
+  return /\.(png|jpg|jpeg|svg|gif)$/i.test(url);
+}
+
 const Embed = async ({ url, id, border, bg, image }) => {
   const data = await getData(url);
 
@@ -36,7 +40,7 @@ const Embed = async ({ url, id, border, bg, image }) => {
       ></div>
       <Image
         className="absolute inset-0 h-full w-full object-cover object-center"
-        src={image || data.image}
+        src={valid(data.image) ? data.image : image}
         alt={data.siteName}
         fill={true}
       />

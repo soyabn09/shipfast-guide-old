@@ -4796,12 +4796,14 @@ export default function Home() {
                   id="byedispute-blog"
                   border="border-blue-500/50 hover:border-blue-500"
                   bg="bg-blue-950/70"
+                  image="/byedispute.png"
                 />
                 <Embed
                   url="https://www.saylo.io/blog?aff=m7pRK&ref=shipfast_guide"
                   id="saylo-blog"
                   border="border-purple-500/50 hover:border-purple-500"
                   bg="bg-purple-950/70"
+                  image="/saylo.png"
                 />
               </div>
               <ul className="mb-4 list-inside list-decimal space-y-6 leading-relaxed">

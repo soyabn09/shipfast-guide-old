@@ -4809,6 +4809,7 @@ export default function Home() {
                   id="saylo-blog"
                   border="border-purple-500/50 hover:border-purple-500"
                   bg="bg-purple-950/70"
+                  image="/saylo.png"
                 />
               </div>
               <ul className="mb-4 list-inside list-decimal space-y-6 leading-relaxed">
