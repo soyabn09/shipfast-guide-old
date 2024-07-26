@@ -22,7 +22,7 @@ export const external = [
     text: "Buy ShipFast",
     icon: "ShoppingCart",
     target: "_blank",
-  }
+  },
 ];
 
 export const jsdocs = [
