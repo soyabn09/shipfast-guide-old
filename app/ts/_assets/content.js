@@ -31,7 +31,7 @@ export const tsdocs = [
     title: "Get Started",
     href: "/ts/get-started",
     icon: "Play",
-    edited: "2024-05-22",
+    edited: "2024-07-27",
     keywords: ["shipfast guide", "get started", "typescript"],
     content: (
       <>
@@ -246,7 +246,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     title: "Tutorials",
     href: "/ts/tutorials",
     icon: "GraduationCap",
-    edited: "2024-05-22",
+    edited: "2024-07-27",
     keywords: ["shipfast guide", "tutorials", "typescript"],
     content: (
       <>
@@ -302,7 +302,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
     title: "Guides",
     href: "/ts/guides",
     icon: "Book",
-    edited: "2024-05-22",
+    edited: "2024-07-27",
     keywords: ["shipfast guide", "guides", "typescript"],
     content: (
       <>
@@ -323,7 +323,7 @@ STRIPE_WEBHOOK_SECRET=`}</CodeBlock>
         slug: "ship-in-5-minutes",
         title: "Ship In 5 Minutes",
         href: "/ts/guides/ship-in-5-minutes",
-        edited: "2024-05-22",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "shipin5minutes", "typescript"],
         content: (
           <>
@@ -433,7 +433,7 @@ export default function Home() {
         slug: "page-types",
         title: "Page Types",
         href: "/ts/guides/page-types",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "page types", "typescript"],
         content: (
           <>
@@ -628,7 +628,7 @@ export default async function Dashboard() {
         slug: "user-auth",
         title: "User Authentication",
         href: "/ts/guides/user-auth",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "user auth", "typescript"],
         content: (
           <>
@@ -1022,7 +1022,7 @@ NEXTAUTH_SECRET=4348yhu34h3ui4ofjndfsdfeirh4b637u5sfd3`}</CodeBlock>
         slug: "api-call",
         title: "API Call",
         href: "/ts/guides/api-call",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "api call", "typescript"],
         content: (
           <>
@@ -1284,7 +1284,7 @@ export async function POST(req: NextRequest) {
         slug: "privacy-policy-gpt",
         title: "Privacy Policy with GPT",
         href: "/ts/guides/privacy-policy-gpt",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "guides",
@@ -1316,7 +1316,7 @@ export async function POST(req: NextRequest) {
         slug: "seo",
         title: "SEO",
         href: "/ts/guides/seo",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "seo", "typescript"],
         content: (
           <>
@@ -1490,7 +1490,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         slug: "database",
         title: "Database",
         href: "/ts/guides/database",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "database", "typescript"],
         content: (
           <>
@@ -1676,7 +1676,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "emails",
         title: "Emails",
         href: "/ts/guides/emails",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "emails", "typescript"],
         content: (
           <>
@@ -1948,7 +1948,7 @@ alter table public.leads enable row level security;`}</CodeBlock>
         slug: "stripe-payments",
         title: "Stripe",
         href: "/ts/guides/stripe-payments",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "stripe payments", "typescript"],
         content: (
           <>
@@ -2259,7 +2259,7 @@ export default async function Dashboard() {
         slug: "lemonsqueezy-payments",
         title: "Lemon Squeezy",
         href: "/ts/guides/lemonsqueezy-payments",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "guides",
@@ -3938,7 +3938,7 @@ export async function POST(req) {
         slug: "customer-support",
         title: "Customer Support",
         href: "/ts/guides/customer-support",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "guides",
@@ -3982,7 +3982,7 @@ export async function POST(req) {
         slug: "error-handling",
         title: "Error Handling",
         href: "/ts/guides/error-handling",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "error handling", "typescript"],
         content: (
           <>
@@ -4027,7 +4027,7 @@ export async function POST(req) {
         slug: "analytics",
         title: "Analytics",
         href: "/ts/guides/analytics",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "guides", "analytics", "typescript"],
         content: (
           <>
@@ -4207,7 +4207,7 @@ export default function Fathom() {
     title: "Components",
     href: "/ts/components",
     icon: "Blocks",
-    edited: "2024-05-27",
+    edited: "2024-07-27",
     keywords: ["shipfast guide", "components", "typescript"],
     content: (
       <>
@@ -4224,7 +4224,7 @@ export default function Fathom() {
         slug: "header",
         title: "Header",
         href: "/ts/components/header",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "header", "typescript"],
         content: (
           <>
@@ -4297,7 +4297,7 @@ export default function Home() {
         slug: "hero",
         title: "Hero",
         href: "/ts/components/hero",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "hero", "typescript"],
         content: (
           <>
@@ -4363,7 +4363,7 @@ export default function Home() {
         slug: "problem",
         title: "Problem",
         href: "/ts/components/problem",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "problem", "typescript"],
         content: (
           <>
@@ -4428,7 +4428,7 @@ export default function Home() {
         slug: "withwithout",
         title: "WithWithout",
         href: "/ts/components/withwithout",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "withwithout", "typescript"],
         content: (
           <>
@@ -4480,7 +4480,7 @@ export default function Home() {
         slug: "features-listicle",
         title: "Features Listicle",
         href: "/ts/components/features-listicle",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -4537,7 +4537,7 @@ export default function Home() {
         slug: "features-accordion",
         title: "Features Accordion",
         href: "/ts/components/features-accordion",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -4606,7 +4606,7 @@ export default function Home() {
         slug: "features-grid",
         title: "Features Grid",
         href: "/ts/components/features-grid",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -4676,7 +4676,7 @@ export default function Home() {
         slug: "cta",
         title: "CTA",
         href: "/ts/components/cta",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "cta", "typescript"],
         content: (
           <>
@@ -4729,7 +4729,7 @@ export default function Home() {
         slug: "pricing",
         title: "Pricing",
         href: "/ts/components/pricing",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "pricing", "typescript"],
         content: (
           <>
@@ -4783,7 +4783,7 @@ export default function Home() {
         slug: "blog",
         title: "Blog",
         href: "/ts/components/blog",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "blog", "typescript"],
         content: (
           <>
@@ -4881,7 +4881,7 @@ export default function Home() {
         slug: "faq",
         title: "FAQ",
         href: "/ts/components/faq",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "faq", "typescript"],
         content: (
           <>
@@ -4929,7 +4929,7 @@ export default function Home() {
         slug: "testimonial-small",
         title: "Testimonial Small",
         href: "/ts/components/testimonial-small",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -4985,7 +4985,7 @@ export default function Home() {
         slug: "testimonial-single",
         title: "Testimonial Single",
         href: "/ts/components/testimonial-single",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -5041,7 +5041,7 @@ export default function Home() {
         slug: "testimonial-triple",
         title: "Testimonial Triple",
         href: "/ts/components/testimonial-triple",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -5096,7 +5096,7 @@ export default function Home() {
         slug: "testimonial-grid",
         title: "Testimonial Grid",
         href: "/ts/components/testimonial-grid",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -5156,7 +5156,7 @@ export default function Home() {
         slug: "testimonial-avatar",
         title: "Testimonial Avatar",
         href: "/ts/components/testimonial-avatar",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -5203,7 +5203,7 @@ export default Hero;`}</CodeBlock>
         slug: "footer",
         title: "Footer",
         href: "/ts/components/footer",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "footer", "typescript"],
         content: (
           <>
@@ -5241,7 +5241,7 @@ export default function Home() {
         slug: "button-lead",
         title: "Button Lead",
         href: "/ts/components/button-lead",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "button lead", "typescript"],
         content: (
           <>
@@ -5307,7 +5307,7 @@ export default Hero;`}</CodeBlock>
         slug: "button-checkout",
         title: "Button Checkout",
         href: "/ts/components/button-checkout",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -5384,7 +5384,7 @@ export default Pricing;`}</CodeBlock>
         slug: "button-sign-in",
         title: "Button Sign In",
         href: "/ts/components/button-sign-in",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -5443,7 +5443,7 @@ export default Hero;`}</CodeBlock>
         slug: "button-account",
         title: "Button Account",
         href: "/ts/components/button-account",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -5525,7 +5525,7 @@ export default async function Dashboard() {
         slug: "button-gradient",
         title: "Button Gradient",
         href: "/ts/components/button-gradient",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -5572,7 +5572,7 @@ export default Hero;`}</CodeBlock>
         slug: "button-popover",
         title: "Button Popover",
         href: "/ts/components/button-popover",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -5619,7 +5619,7 @@ export default async function Dashboard() {
         slug: "better-icon",
         title: "Better Icon",
         href: "/ts/components/better-icon",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "better icon", "typescript"],
         content: (
           <>
@@ -5703,7 +5703,7 @@ export default Hero;`}</CodeBlock>
         slug: "rating",
         title: "Rating",
         href: "/ts/components/rating",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "rating", "typescript"],
         content: (
           <>
@@ -5744,7 +5744,7 @@ export default Hero;`}</CodeBlock>
         slug: "docs",
         title: "Docs",
         href: "/ts/components/docs",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "docs", "typescript"],
         content: (
           <>
@@ -6423,7 +6423,7 @@ export default Search;`}</CodeBlock>
         slug: "demo",
         title: "Demo",
         href: "/ts/components/demo",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "demo", "typescript"],
         content: (
           <>
@@ -6545,7 +6545,7 @@ export default function Home() {
         slug: "story-telling",
         title: "Story Telling",
         href: "/ts/components/story-telling",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -6708,7 +6708,7 @@ export default Demo;`}</CodeBlock>
         slug: "testimonial-card",
         title: "Testimonial Card",
         href: "/ts/components/testimonial-card",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -6841,7 +6841,7 @@ export default Demo;`}</CodeBlock>
         slug: "discount-banner",
         title: "Discount Banner",
         href: "/ts/components/discount-banner",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -6957,7 +6957,7 @@ export default Pricing;`}</CodeBlock>
         slug: "featured-on",
         title: "Featured On",
         href: "/ts/components/featured-on",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "featured on", "typescript"],
         content: (
           <>
@@ -7217,7 +7217,7 @@ export default function Home() {
         slug: "pain-points",
         title: "Pain Points",
         href: "/ts/components/pain-points",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: ["shipfast guide", "components", "pain points", "typescript"],
         content: (
           <>
@@ -7372,7 +7372,7 @@ export default function Home() {
         slug: "countdown-timer",
         title: "Countdown Timer",
         href: "/ts/components/countdown-timer",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -7530,7 +7530,7 @@ export default Pricing;`}</CodeBlock>
         slug: "built-with-shipfast",
         title: "Built With ShipFast",
         href: "/ts/components/built-with-shipfast",
-        edited: "2024-05-27",
+        edited: "2024-07-27",
         keywords: [
           "shipfast guide",
           "components",
@@ -7646,7 +7646,7 @@ export default BuiltWithShipFast;`}</CodeBlock>
     title: "Templates",
     href: "/ts/templates",
     icon: "Rocket",
-    edited: "2024-05-27",
+    edited: "2024-07-27",
     keywords: ["shipfast guide", "templates", "typescript"],
     content: (
       <>
@@ -7715,7 +7715,7 @@ export default BuiltWithShipFast;`}</CodeBlock>
     title: "Deployment",
     href: "/ts/deployment",
     icon: "Rocket",
-    edited: "2024-05-27",
+    edited: "2024-07-27",
     keywords: ["shipfast guide", "deployment", "typescript"],
     content: (
       <>
@@ -7853,7 +7853,7 @@ export default BuiltWithShipFast;`}</CodeBlock>
     title: "Extras",
     href: "/ts/extras",
     icon: "Cherry",
-    edited: "2024-05-27",
+    edited: "2024-07-27",
     keywords: ["shipfast guide", "extras", "typescript"],
     content: (
       <>
