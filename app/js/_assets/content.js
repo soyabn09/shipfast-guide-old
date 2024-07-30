@@ -7602,11 +7602,11 @@ export default BuiltWithShipFast;`}</CodeBlock>
             </h3>
             <Link
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
-              href="https://shipfast.guide/?msopen=/content/shipfast-guide-js-zip"
+              href="https://store.soyabnandhla.me/l/shipfast-guide-template"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Download ShipFast Guide Template
+                  Buy ShipFast Guide Template
                 </p>
               </div>
               <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
@@ -7632,11 +7632,11 @@ export default BuiltWithShipFast;`}</CodeBlock>
             </h3>
             <Link
               className="relative block cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-gray-500/50 duration-100 hover:border-gray-500"
-              href="https://shipfast.guide/?msopen=/content/dashboard-js-zip"
+              href="https://store.soyabnandhla.me/"
             >
               <div className="relative z-20 space-y-6 px-16 py-16 text-center">
                 <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
-                  Download Dashboard Template
+                  Buy Dashboard Template
                 </p>
               </div>
               <div className="absolute inset-0 z-10 bg-gray-950/70"></div>
