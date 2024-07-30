@@ -13,7 +13,7 @@ async function getData(url) {
 }
 
 function valid(url) {
-  return /\.(png|jpg|jpeg|svg|gif)$/i.test(url);
+  return /\.(png|jpg|jpeg|svg|gif)(\?.*)?$/i.test(url);
 }
 
 const Embed = async ({ url, id, border, bg, image }) => {
