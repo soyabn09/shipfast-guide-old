@@ -14,7 +14,8 @@ async function getData(url) {
 
 function valid(url) {
   const testing = /\.(png|jpg|jpeg|svg|gif)(\?.*)?$/i.test(url);
-  console.log(testing);
+  const test = { testing, url };
+  console.log(test);
   return testing;
 }
 
