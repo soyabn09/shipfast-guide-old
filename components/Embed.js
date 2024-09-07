@@ -21,8 +21,6 @@ function valid(url) {
   if (check.includes(domain)) {
     testing = false;
   }
-  const test = { testing, url, check, domain };
-  console.log(test);
   return testing;
 }
 

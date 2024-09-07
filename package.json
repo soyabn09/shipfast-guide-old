@@ -9,29 +9,29 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@headlessui/react": "^2.1.2",
+    "@headlessui/react": "^2.1.5",
     "@stianlarsen/copy-to-clipboard": "^1.0.4",
     "@vercel/speed-insights": "^1.0.12",
-    "lucide-react": "^0.408.0",
-    "next": "^14.2.5",
-    "next-plausible": "^3.12.0",
-    "nextjs-toploader": "^1.6.12",
+    "lucide-react": "^0.439.0",
+    "next": "^14.2.8",
+    "next-plausible": "^3.12.2",
+    "nextjs-toploader": "^3.6.15",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hot-toast": "^2.4.1",
     "react-syntax-highlighter": "^15.5.0",
-    "react-tooltip": "^5.27.1",
-    "sharp": "^0.33.4",
-    "tailwind-merge": "^2.4.0"
+    "react-tooltip": "^5.28.0",
+    "sharp": "^0.33.5",
+    "tailwind-merge": "^2.5.2"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.19",
+    "autoprefixer": "^10.4.20",
     "daisyui": "^4.12.10",
     "eslint": "^8.57.0",
-    "eslint-config-next": "^14.2.5",
-    "postcss": "^8.4.39",
+    "eslint-config-next": "^14.2.8",
+    "postcss": "^8.4.45",
     "prettier": "^3.3.3",
-    "prettier-plugin-tailwindcss": "^0.6.5",
-    "tailwindcss": "^3.4.6"
+    "prettier-plugin-tailwindcss": "^0.6.6",
+    "tailwindcss": "^3.4.10"
   }
 }
