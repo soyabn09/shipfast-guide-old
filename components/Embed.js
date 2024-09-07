@@ -14,8 +14,11 @@ async function getData(url) {
 
 function valid(url) {
   let testing = /\.(png|jpg|jpeg|svg|gif)(\?.*)?$/i.test(url);
-  const check = ["imgur", "giphy", "figma"];
-  if (check.includes(url)) {
+  const check = ["s3-alpha.figma.com", "i.imgur.com"];
+  let domain = /^(?:https?:\/\/)?(?:[^@/\n]+@)?(?:www\.)?([^:/\n]+)/gim.test(
+    url,
+  );
+  if (check.includes(domain)) {
     testing = false;
   }
   const test = { testing, url };
