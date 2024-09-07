@@ -1508,6 +1508,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
                     <li className="list-item">
                       <Link href="#mongoose">Mongoose (Optional)</Link>
                     </li>
+                    <li className="list-item">
+                      <Link href="#mongoserverselectionerror">
+                        MongoServerSelectionError
+                      </Link>
+                    </li>
                   </ul>
                   <li className="list-item">
                     <Link href="#supabase">Supabase</Link>
@@ -1586,6 +1591,48 @@ export default function sitemap(): MetadataRoute.Sitemap {
                 removed from the response. I.e. make email private so it&apos;s
                 not sent to the front-end.
               </p>
+              <h3 id="mongoserverselectionerror" className={styles.h3}>
+                MongoServerSelectionError
+              </h3>
+              <p className="font-medium text-base-content">
+                Change the <CodeInline>mongo.ts</CodeInline> file to:
+              </p>
+              <CodeBlock
+                lang="typescript"
+                title="mongo.ts"
+              >{`import { MongoClient } from "mongodb";
+
+// This lib is use just to connect to the database in next-auth.
+// We don't use it anywhere else in the API routes—we use mongoose.ts instead (to be able to use models)
+// See /libs/next-auth.ts file.
+
+const uri = process.env.MONGODB_URI;
+const options = {};
+
+let client: MongoClient;
+
+if (!uri) {
+  console.group("⚠️ MONGODB_URI missing from .env");
+  console.error(
+    "It's not mandatory but a database is required for Magic Links."
+  );
+  console.error(
+    "If you don't need it, remove the code from /libs/next-auth.js (see connectMongo())"
+  );
+  console.groupEnd();
+} else if (process.env.NODE_ENV === "development") {
+  let globalWithMongo = global as typeof globalThis & {
+    _mongoClient?: MongoClient;
+  };
+
+  if (!globalWithMongo._mongoClient) {
+    globalWithMongo._mongoClient = new MongoClient(uri, options);
+  }
+  client = globalWithMongo._mongoClient;
+} else {
+  client = new MongoClient(uri, options);
+}
+export default client;`}</CodeBlock>
               <div className="divider"></div>
               <h2 id="supabase" className={styles.h2}>
                 Supabase
