@@ -13,7 +13,11 @@ async function getData(url) {
 }
 
 function valid(url) {
-  const testing = /\.(png|jpg|jpeg|svg|gif)(\?.*)?$/i.test(url);
+  let testing = /\.(png|jpg|jpeg|svg|gif)(\?.*)?$/i.test(url);
+  const check = ["imgur", "giphy", "figma"];
+  if (check.includes(url)) {
+    testing = false;
+  }
   const test = { testing, url };
   console.log(test);
   return testing;
