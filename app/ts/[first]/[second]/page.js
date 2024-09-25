@@ -2,8 +2,6 @@ import { tsdocs } from "../../_assets/content";
 import { getSEOTags } from "@/libs/seo";
 import { notFound } from "next/navigation";
 
-export const dynamic = "force-dynamic";
-
 export async function generateMetadata({ params }) {
   const previous = tsdocs.find((doc) => doc.slug === params.first);
   const current = previous?.sub.find((doc) => doc.slug === params.second);
