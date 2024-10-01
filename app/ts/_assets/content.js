@@ -8116,6 +8116,12 @@ const font = Bricolage_Grotesque({ subsets: ["latin"] });`}</CodeBlock>
               bg="bg-gray-950/70"
             />
             <Embed
+              url="https://datafa.st/?via=shipfast-guide"
+              id="datafast"
+              border="border-gray-500/50 hover:border-gray-500"
+              bg="bg-gray-950/70"
+            />
+            <Embed
               url="https://undraw.co/?ref=shipfast_guide"
               id="undraw"
               border="border-blue-500/50 hover:border-blue-500"
