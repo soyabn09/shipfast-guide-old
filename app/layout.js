@@ -22,18 +22,18 @@ export default function RootLayout({ children }) {
       <head>
         <PlausibleProvider
           domain={config.domainName}
-          revenue={true}
-          trackOutboundLinks={true}
-          trackFileDownloads={true}
-          taggedEvents={true}
-          enabled={true}
+          revenue
+          trackOutboundLinks
+          trackFileDownloads
+          taggedEvents
+          enabled
           scriptProps={{
             src: "https://tesco.soyabnandhla.me/js/scripts.js",
             defer: true,
           }}
         />
       </head>
-      <body>
+      <body className="flex min-h-screen flex-col">
         <ClientLayout>{children}</ClientLayout>
         <SpeedInsights />
       </body>

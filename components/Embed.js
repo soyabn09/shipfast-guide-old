@@ -2,30 +2,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { twMerge } from "tailwind-merge";
 
-async function getData(url) {
+async function fetchMetadata(url) {
   const res = await fetch(`https://metatags.io/api/hello?url=${url}`);
-
   if (!res.ok) {
-    throw new Error("Failed to fetch data");
+    throw new Error("Failed to fetch metadata");
   }
-
   return res.json();
 }
 
-function valid(url) {
-  let testing = /\.(png|jpg|jpeg|svg|gif)(\?.*)?$/i.test(url);
-  const check = ["s3-alpha.figma.com", "i.imgur.com"];
-  const domain = [
-    ...url.matchAll(/^(?:https?:\/\/)?(?:[^@/\n]+@)?(?:www\.)?([^:/\n]+)/gim),
-  ][0][1];
-  if (check.includes(domain)) {
-    testing = false;
-  }
-  return testing;
+function isValidImageUrl(url) {
+  const imageExtensionRegex = /\.(png|jpg|jpeg|svg|gif)(\?.*)?$/i;
+  const excludedDomains = ["s3-alpha.figma.com", "i.imgur.com"];
+  const domain = new URL(url).hostname.replace(/^www\./, "");
+  return imageExtensionRegex.test(url) && !excludedDomains.includes(domain);
 }
 
 const Embed = async ({ url, id, border, bg, image }) => {
-  const data = await getData(url);
+  const data = await fetchMetadata(url);
 
   return (
     <Link
@@ -38,19 +31,18 @@ const Embed = async ({ url, id, border, bg, image }) => {
       id={id}
     >
       <div className="relative z-20 space-y-6 px-16 py-16 text-center">
-        <p className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
+        <h2 className="text-lg font-bold tracking-tight text-gray-200 drop-shadow">
           {data.title}
-        </p>
+        </h2>
         <p className="text-gray-300 drop-shadow">{data.description}</p>
       </div>
-      <div
-        className={twMerge("absolute inset-0 z-10 bg-gray-950/70", bg)}
-      ></div>
+      <div className={twMerge("absolute inset-0 z-10 bg-gray-950/70", bg)} />
       <Image
         className="absolute inset-0 h-full w-full object-cover object-center"
-        src={valid(data.image) ? data.image : image}
-        alt={data.siteName}
+        src={isValidImageUrl(data.image) ? data.image : image}
+        alt={data.siteName || "Embedded content"}
         fill={true}
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       />
     </Link>
   );

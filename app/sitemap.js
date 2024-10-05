@@ -15,7 +15,7 @@ export default function sitemap() {
     docsArray.forEach((option) => {
       extra.push({
         url: `https://shipfast.guide${option.href}`,
-        lastModified: new Date().toISOString(),
+        lastModified: option.edited,
         changeFrequency: "daily",
         priority: 0.8,
       });

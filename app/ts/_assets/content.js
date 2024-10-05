@@ -16,15 +16,6 @@ export const styles = {
   li: "list-item",
 };
 
-export const external = [
-  {
-    href: "https://shipfa.st/?via=shipfast-guide&ref=shipfast_guide",
-    text: "Buy ShipFast",
-    icon: "ShoppingCart",
-    target: "_blank",
-  },
-];
-
 export const tsdocs = [
   {
     slug: "get-started",

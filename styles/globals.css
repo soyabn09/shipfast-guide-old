@@ -18,7 +18,7 @@ progress::-webkit-progress-value {
   }
 }
 
-/* .sidebar::-webkit-scrollbar {
+.sidebar::-webkit-scrollbar {
   width: 10px;
 }
 
@@ -40,4 +40,4 @@ progress::-webkit-progress-value {
 .sidebar {
   scrollbar-width: thin;
   scrollbar-color: grey transparent;
-} */
+}

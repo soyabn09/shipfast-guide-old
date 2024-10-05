@@ -24,25 +24,15 @@ module.exports = {
           "100%": { opacity: 1 },
         },
         appearFromRight: {
-          "0%": { opacity: 0.3, transform: "translate(15%, 0px);" },
-          "100%": { opacity: 1, transform: "translate(0);" },
+          "0%": { opacity: 0.3, transform: "translate(15%, 0)" },
+          "100%": { opacity: 1, transform: "translate(0)" },
         },
         wiggle: {
-          "0%, 20%, 80%, 100%": {
-            transform: "rotate(0deg)",
-          },
-          "30%, 60%": {
-            transform: "rotate(-2deg)",
-          },
-          "40%, 70%": {
-            transform: "rotate(2deg)",
-          },
-          "45%": {
-            transform: "rotate(-4deg)",
-          },
-          "55%": {
-            transform: "rotate(4deg)",
-          },
+          "0%, 20%, 80%, 100%": { transform: "rotate(0deg)" },
+          "30%, 60%": { transform: "rotate(-2deg)" },
+          "40%, 70%": { transform: "rotate(2deg)" },
+          "45%": { transform: "rotate(-4deg)" },
+          "55%": { transform: "rotate(4deg)" },
         },
         popup: {
           "0%": { transform: "scale(0.8)", opacity: 0.8 },

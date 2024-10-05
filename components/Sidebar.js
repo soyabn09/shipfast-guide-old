@@ -6,9 +6,19 @@ import Image from "next/image";
 import Link from "next/link";
 import Icons from "@/components/Icons";
 import logo from "@/app/icon.png";
-import { jsdocs, external } from "../content";
+import { jsdocs } from "@/app/js/_assets/content";
+import { tsdocs } from "@/app/ts/_assets/content";
 
-const Sidebar = () => {
+const external = [
+  {
+    href: "https://shipfa.st/?via=shipfast-guide&ref=shipfast_guide",
+    text: "Buy ShipFast",
+    icon: "ShoppingCart",
+    target: "_blank",
+  },
+];
+
+const Sidebar = ({ language }) => {
   const [isOpen, setIsOpen] = useState(true);
   const pathname = usePathname() ?? "/";
 
@@ -19,6 +29,8 @@ const Sidebar = () => {
   useEffect(() => {
     setIsOpen(true);
   }, [pathname]);
+
+  const docs = language === "ts" ? tsdocs : jsdocs;
 
   return (
     <>
@@ -54,7 +66,7 @@ const Sidebar = () => {
               />
             </Link>
           </div>
-          {jsdocs.map((item, index) => (
+          {docs.map((item, index) => (
             <div key={index}>
               <NavLink href={item.href} isActive={pathname === item.href}>
                 <Icons name={item.icon} />

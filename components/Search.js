@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import React, { useState, useEffect, useCallback } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import {
   Combobox,
   ComboboxInput,
@@ -9,41 +9,53 @@ import {
   ComboboxOptions,
   ComboboxOption,
 } from "@headlessui/react";
-import { jsdocs } from "../content";
+import { jsdocs } from "@/app/js/_assets/content";
+import { tsdocs } from "@/app/ts/_assets/content";
 
 const Search = () => {
   const { push } = useRouter();
+  const pathname = usePathname();
+  const [query, setQuery] = useState("");
   const [options, setOptions] = useState([]);
+  const [language, setLanguage] = useState("js");
+
+  useEffect(() => {
+    setLanguage(pathname.startsWith("/ts") ? "ts" : "js");
+  }, [pathname]);
+
+  const filterOptions = useCallback(
+    (query) => {
+      const filteredOptions = [];
+      const docsArray = language === "ts" ? tsdocs : jsdocs;
+
+      const filterRecursively = (docsArray, isSubOption = false) => {
+        docsArray.forEach((option) => {
+          if (
+            query === "" ||
+            option.title.toLowerCase().includes(query.toLowerCase()) ||
+            option.slug.toLowerCase().includes(query.toLowerCase())
+          ) {
+            filteredOptions.push({ ...option, isSubOption });
+          }
+          if (option.sub) {
+            filterRecursively(option.sub, true);
+          }
+        });
+      };
+
+      filterRecursively(docsArray);
+
+      setOptions(filteredOptions);
+    },
+    [language],
+  );
+
+  useEffect(() => {
+    filterOptions(query);
+  }, [query, language, filterOptions]);
 
   const handleInputChange = (e) => {
-    filterOptions(e.target.value);
-  };
-
-  const filterOptions = (query) => {
-    if (query == undefined || query == "") {
-      setOptions([]); // Clear options if query is empty or undefined
-      return;
-    }
-
-    const filteredOptions = [];
-
-    const filterRecursively = (docsArray, isSubOption = false) => {
-      docsArray.forEach((option) => {
-        if (
-          option.title.toLowerCase().includes(query.toLowerCase()) ||
-          option.slug.toLowerCase().includes(query.toLowerCase())
-        ) {
-          filteredOptions.push({ ...option, isSubOption });
-        }
-        if (option.sub) {
-          filterRecursively(option.sub, true);
-        }
-      });
-    };
-
-    filterRecursively(jsdocs);
-
-    setOptions(filteredOptions);
+    setQuery(e.target.value);
   };
 
   const handleSelectionChange = (change) => {
@@ -60,6 +72,7 @@ const Search = () => {
             <div className="group relative w-full cursor-default rounded-lg bg-base-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-base-100/20 focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm">
               <Combobox onChange={handleSelectionChange}>
                 <ComboboxInput
+                  value={query}
                   onChange={handleInputChange}
                   className="w-full rounded-lg border border-base-content/20 bg-base-100 py-3 pl-10 pr-3 text-sm leading-5 text-base-content focus:outline-primary focus:ring-0"
                   placeholder="Search"
